@@ -1,4 +1,5 @@
 ---
+import { FENDER_680, FENDER_MEASURE } from "../components/fender-photo-sizes";
 /**
  * Fender pot codes spoke, CONDENSED REBUILD.
  *
@@ -215,7 +216,7 @@ const breadcrumbSchema = {
           <span>Joe Dampt</span><span>12 years buying vintage Fenders full-time</span><span>10,000+ appraised</span>
         </div>
         <figure class="sfig herofig">
-          <LicensedImage src={meta("fender-1965-potentiometer.jpg")} alt="A CTS potentiometer inside a 1965 Fender, its casing stamped with the code 137 6518" width={1600} loading="eager" />
+          <LicensedImage src={meta("fender-1965-potentiometer.jpg")} alt="A CTS potentiometer inside a 1965 Fender, its casing stamped with the code 137 6518" width={1600} loading="eager" sizes={FENDER_MEASURE} />
           <figcaption>A pot in a 1965 Fender, stamped 137 6518. That reads as maker 137 for CTS, then 65 for 1965 and 18 for the 18th week.</figcaption>
         </figure>
       </div>
@@ -298,9 +299,9 @@ const breadcrumbSchema = {
         </table></div>
         <p class="secintro"><b>Worked example.</b> A pot stamped 3046403 breaks down as 304 for Stackpole, 64 for 1964, and 03 for the third week. So that pot was made in the third week of 1964, and the guitar was built no earlier than that. Here are real pots showing the maker and date codes up close:</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("stackpole-potentiometer-decoder.jpg")} alt="A Stackpole potentiometer code 3046403 decoded: maker 304, year 1964, week 3" width={1280} /><figcaption>Stackpole code 3046403: maker 304, year 1964, week 3.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("cts-pot-code-for-fender-guitars-rotated.jpg")} alt="A CTS potentiometer on a vintage Fender, maker code 137, with the date code showing 1958" width={1280} /><figcaption>A CTS pot. Maker code 137, dated to 1958.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("fender-stackpole-potentiometer-decoder.jpg")} alt="A Stackpole potentiometer on a vintage Fender, maker code 304, with the date code showing 1958" width={1024} /><figcaption>A Stackpole pot. Maker code 304, dated to 1958.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("stackpole-potentiometer-decoder.jpg")} alt="A Stackpole potentiometer code 3046403 decoded: maker 304, year 1964, week 3" width={1280} sizes={FENDER_680} /><figcaption>Stackpole code 3046403: maker 304, year 1964, week 3.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("cts-pot-code-for-fender-guitars-rotated.jpg")} alt="A CTS potentiometer on a vintage Fender, maker code 137, with the date code showing 1958" width={1280} sizes={FENDER_680} /><figcaption>A CTS pot. Maker code 137, dated to 1958.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-stackpole-potentiometer-decoder.jpg")} alt="A Stackpole potentiometer on a vintage Fender, maker code 304, with the date code showing 1958" width={1024} sizes={FENDER_680} /><figcaption>A Stackpole pot. Maker code 304, dated to 1958.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>Watch the decade on short codes.</b> A three-digit date code gives only one year digit, so it tells you the year within a decade but not which decade. In practice a single year digit points to the 1950s, because Fender's suppliers moved to the two-digit year format with the 1960s. Confirm the decade against the rest of the guitar rather than assuming it.</p>
@@ -380,15 +381,15 @@ const breadcrumbSchema = {
         <p>Here is what three of those eras actually look like, from guitars that came across my bench:</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={meta("1952-fender-telecaster-capacitor.jpg")} alt="The tubular Cornell Dubilier waxed paper capacitor in a 1952 Fender Telecaster, marked C-D, with yellow and white cloth wire" width={1280} />
+            <LicensedImage src={meta("1952-fender-telecaster-capacitor.jpg")} alt="The tubular Cornell Dubilier waxed paper capacitor in a 1952 Fender Telecaster, marked C-D, with yellow and white cloth wire" width={1280} sizes={FENDER_680} />
             <figcaption>A 1952 Telecaster, and a textbook blackguard cap: a round Cornell Dubilier tube, marked C-D and 150 VDC, still in its waxed paper. Compare the shape to the 1956 below. The wire is cloth in yellow and white, and the pot on the right carries its markings in blue ink rather than a stamp pressed into the metal.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={meta("1956-fender-stratocaster-capacitor.jpg")} alt="The square wax-dipped phone book capacitor sitting on the tone pot of a 1956 blonde Fender Stratocaster, next to a pot stamped 250K LIN 304605" width={1280} />
+            <LicensedImage src={meta("1956-fender-stratocaster-capacitor.jpg")} alt="The square wax-dipped phone book capacitor sitting on the tone pot of a 1956 blonde Fender Stratocaster, next to a pot stamped 250K LIN 304605" width={1280} sizes={FENDER_680} />
             <figcaption>A 1956 blonde Stratocaster, and the square phone book cap the Strat era is known for: a flat, squared-off paper-in-oil block dipped in wax, sitting right on top of the tone pot. Two years on from the Telecaster above and the shape has changed completely. Worth noting how the guard lifts away with the pots still attached, and that the lower pot is stamped 250K LIN with code 304605, or Stackpole, 1956, week 5.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={meta("1965-fender-stratocaster-capacitor.jpg")} alt="The orange ceramic disc capacitor in a 1965 Fender Stratocaster, marked .1X 50V, sitting on top of the tone pot" width={1280} />
+            <LicensedImage src={meta("1965-fender-stratocaster-capacitor.jpg")} alt="The orange ceramic disc capacitor in a 1965 Fender Stratocaster, marked .1X 50V, sitting on top of the tone pot" width={1280} sizes={FENDER_680} />
             <figcaption>A 1965 Stratocaster. The ceramic disc has replaced the waxed paper entirely, and it sits right on top of the tone pot. The marking reads .1X 50V, the 0.1 MFD value Fender ran through most of the 1960s.</figcaption>
           </figure>
         </div>
@@ -417,7 +418,7 @@ const breadcrumbSchema = {
         <p>A pot code dates the pot and nothing else. It only speaks for the guitar when the pots are original, so look for fresh solder or a code that sits ten or more years off from the others. Either one points to a replaced pot.</p>
         <p>It helps to know what original looks like too. On an untouched harness everything ages together: the solder joints sit clean and a little dull with a ring of flux still around the edge, and the wire and capacitor match the era the pots point to. That's the whole reason to read <a class="spoke" href="#cavity">the rest of the cavity</a> before you decide.</p>
         <figure class="sfig">
-          <LicensedImage src={meta("1965-fender-jaguar-wiring-harness.jpg")} alt="The original wiring harness of a 1965 Fender Jaguar, showing clean factory solder joints with flux around the edges, cloth covered wire, and a period capacitor" width={1600} />
+          <LicensedImage src={meta("1965-fender-jaguar-wiring-harness.jpg")} alt="The original wiring harness of a 1965 Fender Jaguar, showing clean factory solder joints with flux around the edges, cloth covered wire, and a period capacitor" width={1600} sizes={FENDER_MEASURE} />
           <figcaption>An original, untouched <a class="spoke" href="/post/vintage-fender-jaguar-guide/">1965 Fender Jaguar</a> harness. The solder joints are clean with flux still around the edges, the wire is cloth covered, and nothing has been resoldered or swapped.</figcaption>
         </figure>
         <p>A correct pot code also doesn't prove a guitar is all original. That's a whole-instrument call that weighs the neck date, the pickups, the tuners, the hardware, and the finish together. Treat the pot code as one strong input, then line it up with everything else.</p>

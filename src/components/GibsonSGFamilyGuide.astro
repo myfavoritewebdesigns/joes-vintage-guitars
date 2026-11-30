@@ -1,4 +1,5 @@
 ---
+import { SGF_HERO, SGF_MODEL, SGF_DOSSIER, SGF_DOSSIER_REVERSE } from "./story-photo-sizes";
 import GuideActions from "./GuideActions.astro";
 import type { ImageMetadata } from "astro";
 import LicensedImage from "./primitives/LicensedImage.astro";
@@ -195,7 +196,7 @@ const faqSchema = {
         <div class="sgf-byline"><span>JD</span><p><strong>By <a href="/about-me/">Joe Dampt</a></strong><small>Vintage Gibson specialist</small></p></div>
       </div>
       <figure class="sgf-hero__image">
-        <LicensedImage src={heroPhoto} alt="1962 Gibson SG Standard with original nickel hardware" width={1400} loading="eager" fetchpriority="high" decoding="async" />
+        <LicensedImage src={heroPhoto} alt="1962 Gibson SG Standard with original nickel hardware" width={1400} loading="eager" fetchpriority="high" decoding="async" sizes={SGF_HERO} />
         <figcaption>1962 SG/Les Paul Standard with nickel hardware.</figcaption>
       </figure>
     </header>
@@ -230,7 +231,7 @@ const faqSchema = {
             {models.map((model, index) => (
               <article class="sgf-model-card">
                 <figure>
-                  <LicensedImage src={model.src} alt={model.alt} width={900} loading="lazy" decoding="async" />
+                  <LicensedImage src={model.src} alt={model.alt} width={900} loading="lazy" decoding="async" sizes={SGF_MODEL} />
                   <figcaption>{model.caption}</figcaption>
                 </figure>
                 <div class="sgf-model-card__copy"><span>{index + 1}</span><h3>{model.name}</h3><strong>{model.signal}</strong><p>{model.details}</p></div>
@@ -267,7 +268,7 @@ const faqSchema = {
                 <div><dt>1975 to 1984</dt><dd>Some three-piece maple necks; TP-6 fine-tuner tailpiece from 1977</dd></div>
               </dl>
             </div>
-            <figure class="sgf-model-photo"><LicensedImage src={cherryPhoto} alt="Vintage Gibson SG Standard cherry finish close-up" width={900} loading="lazy" decoding="async" /><figcaption><strong>Finish Evidence</strong> Transparent cherry lets the mahogany grain remain visible. Protected areas often retain the strongest red.</figcaption></figure>
+            <figure class="sgf-model-photo"><LicensedImage src={cherryPhoto} alt="Vintage Gibson SG Standard cherry finish close-up" width={900} loading="lazy" decoding="async" sizes={SGF_DOSSIER} /><figcaption><strong>Finish Evidence</strong> Transparent cherry lets the mahogany grain remain visible. Protected areas often retain the strongest red.</figcaption></figure>
           </div>
           <div class="sgf-subsection-heading"><p class="sgf-kicker">Finish Atlas</p><h3>Color Can Rule an Era In or Out</h3><p>Cherry spans the whole story, so it can’t date a guitar by itself. Rarer colors are more useful once I’ve confirmed the original lacquer.</p></div>
           <div class="sgf-photo-grid sgf-photo-grid--three">
@@ -284,7 +285,7 @@ const faqSchema = {
         <section id="custom" class="sgf-section sgf-model-section">
           <div class="sgf-dossier-heading"><span>2</span><div><p class="sgf-kicker">Three Humbuckers</p><h2>Gibson SG Custom</h2></div></div>
           <div class="sgf-dossier-layout sgf-dossier-layout--reverse">
-            <figure class="sgf-model-photo sgf-model-photo--tall"><LicensedImage src={customPhoto} alt="1972 Gibson SG Custom with three pickups and gold hardware" width={900} loading="lazy" decoding="async" /><figcaption><strong>1972 SG Custom</strong> Three pickups, gold hardware, and deluxe trim identify the Custom before the serial number is read.</figcaption></figure>
+            <figure class="sgf-model-photo sgf-model-photo--tall"><LicensedImage src={customPhoto} alt="1972 Gibson SG Custom with three pickups and gold hardware" width={900} loading="lazy" decoding="async" sizes={SGF_DOSSIER_REVERSE} /><figcaption><strong>1972 SG Custom</strong> Three pickups, gold hardware, and deluxe trim identify the Custom before the serial number is read.</figcaption></figure>
             <div>
               <p>I identify the top-line SG by its three humbuckers, gold-plated hardware, ebony fingerboard with block inlays, multi-ply binding, and split-diamond headstock ornament. Gibson introduced it in 1961 as the Les Paul Custom. Early Polaris White examples are easy to recognize, while walnut and ebony appear later.</p>
               <h3>The Fastest Custom Checks</h3>

@@ -1,4 +1,5 @@
 ---
+import { SMALL_BODY_BAND } from "./guide-photo-sizes";
 import FAQ from "./FAQ.astro";
 import smallBodyValues from "../data/model-guides/martin-values.json";
 import LicensedImage from "./primitives/LicensedImage.astro";
@@ -88,9 +89,9 @@ const checks = [
   </section>
 
   <section class="mg-photo-band">
-    <figure><LicensedImage src={martin21} alt="1956 Martin 000-21 from the Joe's Vintage Guitars archive" width={800} /><figcaption>1956 000-21 · Rosewood, Modest Trim</figcaption></figure>
+    <figure><LicensedImage src={martin21} alt="1956 Martin 000-21 from the Joe's Vintage Guitars archive" width={800} sizes={SMALL_BODY_BAND} /><figcaption>1956 000-21 · Rosewood, Modest Trim</figcaption></figure>
     <blockquote>Size predicts feel and air volume. Style predicts wood and ornament. <em>Year predicts structure.</em></blockquote>
-    <figure><LicensedImage src={martin18} alt="1960 Martin 000-18 from the Joe's Vintage Guitars archive" width={800} /><figcaption>1960 000-18 · Spruce and Mahogany</figcaption></figure>
+    <figure><LicensedImage src={martin18} alt="1960 Martin 000-18 from the Joe's Vintage Guitars archive" width={800} sizes={SMALL_BODY_BAND} /><figcaption>1960 000-18 · Spruce and Mahogany</figcaption></figure>
   </section>
 
   <section class="mg-section mg-wrap mg-split" id="geometry">

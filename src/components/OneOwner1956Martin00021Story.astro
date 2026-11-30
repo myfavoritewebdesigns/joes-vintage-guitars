@@ -1,4 +1,5 @@
 ---
+import { M56_WIDE } from "./story-photo-sizes";
 import { Image } from "astro:assets";
 import daughter from "../assets/blog/one-owner-1956-martin-000-21/original-owner-daughter-with-1956-martin-000-21.jpg";
 import front from "../assets/blog/one-owner-1956-martin-000-21/1956-martin-000-21-front-in-case.jpg";
@@ -86,7 +87,7 @@ const resources = [
         alt="Full front view of the 1956 Martin 000-21 in its burgundy-lined hardshell case"
         width={Math.min(front.width, 1200)}
         loading="lazy"
-        decoding="async"
+        decoding="async" sizes={M56_WIDE}
       />
       <figcaption>The 1956 000-21 as it arrived, resting in its brown hardshell case.</figcaption>
     </figure>
@@ -125,7 +126,7 @@ const resources = [
         alt="Full back view of the 1956 Martin 000-21 showing its figured dark rosewood and decorative center seam"
         width={Math.min(rosewoodBack.width, 1200)}
         loading="lazy"
-        decoding="async"
+        decoding="async" sizes={M56_WIDE}
       />
       <figcaption>The rosewood back and narrow center strip are characteristic Style 21 details.</figcaption>
     </figure>
@@ -140,7 +141,7 @@ const resources = [
         alt="The neck block inside the 1956 Martin showing model 000-21 and serial number 152698"
         width={Math.min(neckBlock.width, 1200)}
         loading="lazy"
-        decoding="async"
+        decoding="async" sizes={M56_WIDE}
       />
       <figcaption>The neck-block stamp: 000-21, serial number 152698.</figcaption>
     </figure>

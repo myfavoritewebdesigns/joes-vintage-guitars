@@ -1,4 +1,5 @@
 ---
+import { SELL_SHIPPING } from "./selling-photo-sizes";
 import LicensedImage from "./primitives/LicensedImage.astro";
 import Button from "./primitives/Button.astro";
 import LeadForm from "./LeadForm.astro";
@@ -243,7 +244,7 @@ const lymanPhoto = resolveImage("images/sell-gibson/vintage-gibson-guitar-seller
         <div class="smg-shipping__included"><strong>There's no shipping cost to you.</strong> Through my special FedEx account, the box, professional packing, fully insured shipping and tracking are all provided at the FedEx location.</div>
       </div>
       <figure class="smg-shipping__photo">
-        <LicensedImage src={shippingPhoto} alt="Two Gibson guitars and two vintage amplifiers at a FedEx counter for packing and insured shipping" width={720} loading="lazy" />
+        <LicensedImage src={shippingPhoto} alt="Two Gibson guitars and two vintage amplifiers at a FedEx counter for packing and insured shipping" width={720} loading="lazy" sizes={SELL_SHIPPING} />
         <figcaption>Two Gibson guitars and two vintage amps at the FedEx counter.</figcaption>
       </figure>
     </div>
