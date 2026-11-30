@@ -541,7 +541,7 @@ const schema = {
           <div class="lp-branch-list">
             {norlinModels.map((model, index) => (
               <article>
-                <div class="lp-branch-list__number">{String(index + 1).padStart(2, '0')}</div>
+                <div class="lp-branch-list__number">{index + 1}</div>
                 <div><p class="lp-branch-list__years">{model.years}</p><h3>{model.name}</h3><p>{model.copy}</p><ul>{model.clues.map((clue) => <li>{clue}</li>)}</ul></div>
               </article>
             ))}
