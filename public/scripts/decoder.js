@@ -3,12 +3,14 @@
 // - decodeLetterStamp (1970s letter stamps, 2026-11-24) and the line in decodeStandard that routes to it;
 // - decodeA no longer reads A + six or more digits by value (A006875 is not A6875), 2026-11-30;
 // - rare late-1958 four-digit ink stamps, 6000 to 7000 (isLate1958Stamp), 2026-11-30;
-// - A numbers pressed in without "Made in USA" have no known dating system (pressedANoUsa), 2026-11-30.
+// - A numbers pressed in without "Made in USA" have no known dating system (pressedANoUsa), 2026-11-30;
+// - A numbers ink-stamped on the headstock get no chart year; the chart is label-only, 2026-11-30.
 // The old form UI was replaced by public/scripts/gibson-lookup.js, which calls these through
 // globalThis.GibsonDecoder.
 (() => {
   const clean = (value) => value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
   const makeResult = (title, copy, href, certainty = 'Estimated') => ({ title, copy, href, certainty });
+  const noDate = (...args) => ({ ...makeResult(...args), noDate: true });
   const ordinal = (number) => {
     const suffixes = ['th', 'st', 'nd', 'rd'];
     const remainder = number % 100;
@@ -147,7 +149,7 @@
   const seenEarlier = 'Joe has seen a few factory Gibson acoustics from the late 1960s and early 1970s with an impressed A-prefix number, and those have no known dating system.';
   // The page's A-prefix section: impressed A numbers have no known dating system, and the 1947 to
   // 1961 chart covers interior labels only.
-  const pressedANoUsa = (raw) => makeResult('No Known Dating System', `Serial <strong>A ${raw.slice(1)}</strong> is pressed into the headstock without “Made in USA” under it. ${seenEarlier} Date this guitar by its original parts.`, '#a-prefix', 'Check details');
+  const pressedANoUsa = (raw) => noDate('No Known Dating System', `Serial <strong>A ${raw.slice(1)}</strong> is pressed into the headstock without “Made in USA” under it. ${seenEarlier} Date this guitar by its original parts.`, '#a-prefix', 'Check details');
 
   const decodeLetterStamp = (raw, location) => {
     const [, letter, digits] = /^(LE|[A-F])(\d{6})$/.exec(raw);
@@ -167,6 +169,7 @@
 
   const decodeStandard = (raw, location) => {
     if (location === 'wood-no-usa' && /^A\d{1,6}$/.test(raw)) return pressedANoUsa(raw);
+    if (location === 'ink' && /^A\d{1,5}$/.test(raw)) return noDate('Not Covered by the A-Prefix Chart', `Serial <strong>A ${raw.slice(1)}</strong> is ink-stamped on the headstock. The 1947 to 1961 A-prefix chart covers interior labels only, so it does not date this number. Check the number and model, then date the guitar by its original parts.`, '#a-prefix', 'Check details');
     if (/^(LE|[B-F])\d{6}$/.test(raw) || (/^A\d{6}$/.test(raw) && ['wood-usa', 'unknown'].includes(location))) return decodeLetterStamp(raw, location);
     if (/^A\d+$/.test(raw)) return decodeA(raw);
     if (!/^\d+$/.test(raw)) return makeResult('Unrecognized standard format', 'Standard serials are numeric, except for the documented A-prefix series. Choose a special model format if applicable.', '#special', 'Check number');

@@ -114,7 +114,7 @@
     if (!state.model && /^A\d{6}$/.test(r) && state.where === 'headstock' && state.how === 'pressed') {
       const v = D.decodeStandard(r, location());
       const prelim = state.family !== 'vintage';
-      return { ...v, preliminary: prelim, copy: v.copy + (prelim ? ' This is a preliminary reading. If this is a reissue or special model, choose it below before using the date.' : ''), questions: [] };
+      return { ...v, preliminary: prelim, copy: v.copy + (prelim ? v.noDate ? ' If this is a reissue or special model, choose it below.' : ' This is a preliminary reading. If this is a reissue or special model, choose it below before using the date.' : ''), questions: [] };
     }
     return SF.resolve({ raw: r, model: state.model, location: location(), answers: state.answers, standard: D.decodeStandard, carved: D.decodeCarved });
   };

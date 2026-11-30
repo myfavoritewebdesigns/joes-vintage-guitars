@@ -296,7 +296,7 @@
       const value = standard(raw, placement);
       const preliminary = !model && (!answers.family || answers.family === 'unknown') || (placement === 'label' && !aPrefix && answers.labelKind !== 'white');
       const needsPreliminaryNote = preliminary && !(value.href === '#reused' && /^\d{4}$/.test(value.title));
-      return withQuestions({ ...value, preliminary, copy: value.copy + (needsPreliminaryNote ? ' This is a preliminary vintage-chart reading. If this is a reissue, Classic or special model, choose it below before using the date.' : '') }, questions);
+      return withQuestions({ ...value, preliminary, copy: value.copy + (needsPreliminaryNote ? value.noDate ? ' If this is a reissue, Classic or special model, choose it below.' : ' This is a preliminary vintage-chart reading. If this is a reissue, Classic or special model, choose it below before using the date.' : '') }, questions);
     }
     if (selected) return withQuestions(decodeModel(raw, selected, answers, standard, carved), questions);
     return standard(raw, location);
