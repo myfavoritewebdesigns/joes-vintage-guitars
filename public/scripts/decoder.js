@@ -32,7 +32,7 @@
     const year = thresholdYear(number, [[1305,1947],[2665,1948],[4410,1949],[6596,1950],[9420,1951],[12460,1952],[17435,1953],[18665,1954],[21910,1955],[24755,1956],[26820,1957],[28880,1958],[32285,1959],[34645,1960],[36147,1961]]);
     // Preserve width, as decodeReused does: the run ends at A36147, so six digits (A006875) is another system.
     if (!year || number < 100 || raw.length > 6) return makeResult('Outside the Documented A-Series', `“${raw}” is outside the charted A100 to A36147 run. Check the complete number and whether this is a later reissue.${raw.length === 7 ? ' That run never reached six digits. If the same number is pressed into the back of the headstock with “Made in USA” under it, look it up as a headstock number instead.' : ''}`, '#a-prefix', 'Check details');
-    return makeResult(String(year), `A-prefix serial <strong>${raw}</strong> falls in the ${year} range. This series appears on white or orange interior labels and occasionally on the headstock. Confirm the model and features; label color does not set the year.`, '#a-prefix', 'Chart match');
+    return makeResult(String(year), `A-prefix serial <strong>${raw}</strong> falls in the ${year} range. This series appears on white or orange interior labels. Confirm the model and features; label color does not set the year.`, '#a-prefix', 'Chart match');
   };
 
   const decodeWhiteLabel = (raw) => {
