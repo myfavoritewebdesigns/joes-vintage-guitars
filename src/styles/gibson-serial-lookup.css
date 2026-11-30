@@ -179,15 +179,24 @@
 }
 .gsl .xc__models { margin: 1.1rem 0 0; font-size: .92rem; color: #4a3828; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
 .gsl .xc__help { margin: .8rem 0 0; font-size: .92rem; color: #4a3828; }
-.gsl .ex-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); }
+/* Twelve cards: three rows of four, or six rows of two on phones, so no row is left short. */
+.gsl .ex-grid { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .gsl .ex { text-align: left; background: #fff; border: 1px solid var(--rule); border-radius: 1rem; overflow: hidden; padding: 0; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
 .gsl .ex:hover, .gsl .ex:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(62,42,20,.16); outline: none; }
 .gsl .ex img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.gsl .ex__body { padding: .8rem .95rem 1rem; display: grid; gap: .2rem; }
+.gsl .ex__body { flex: 1; padding: .8rem .95rem 1rem; display: grid; grid-template-rows: auto auto auto 1fr; gap: .2rem; }
 .gsl .ex__num { font-family: var(--mono); font-weight: 800; letter-spacing: .08em; font-size: 1.15rem; color: var(--ink); }
 .gsl .ex__name { font-weight: 800; color: var(--wine-dark); }
 .gsl .ex__era { font-size: .82rem; color: #7a6a54; }
-.gsl .ex__cta { margin-top: .35rem; font-size: .85rem; font-weight: 800; color: var(--wine); }
+.gsl .ex__cta { align-self: end; margin-top: .35rem; font-size: .85rem; font-weight: 800; color: var(--wine); }
+@media (max-width: 1000px) {
+  .gsl .ex-grid { gap: .7rem; }
+  .gsl .ex__body { padding: .6rem .65rem .75rem; }
+  .gsl .ex__num { font-size: .95rem; letter-spacing: .04em; }
+  .gsl .ex__name { font-size: .9rem; line-height: 1.25; }
+  .gsl .ex__era, .gsl .ex__cta { font-size: .75rem; }
+}
+@media (max-width: 680px) { .gsl .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } }
 @media (max-width: 720px) {
   .gsl .entry__row { flex-direction: column; }
   .gsl .entry input { flex: none; height: 4rem; }
@@ -198,15 +207,10 @@
   .gsl .dots { display: none; }
 }
 /* Phones: smaller label and intro so the number box stays on the first screen, and the
-   format gallery runs two cards across instead of ten full-width cards. */
+   format gallery runs two cards across. */
 @media (max-width: 560px) {
   .gsl .lede { font-size: 1rem; }
   .gsl .entry label { font-size: 1.2rem; }
-  .gsl .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-  .gsl .ex__body { padding: .6rem .65rem .75rem; }
-  .gsl .ex__num { font-size: .95rem; letter-spacing: .04em; }
-  .gsl .ex__name { font-size: .9rem; line-height: 1.25; }
-  .gsl .ex__era, .gsl .ex__cta { font-size: .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { .gsl *, .gsl *::before, .gsl *::after { animation: none !important; transition: none !important; } }
