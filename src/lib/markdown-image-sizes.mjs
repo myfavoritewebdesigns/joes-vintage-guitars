@@ -2,6 +2,7 @@
 // Most posts render Markdown in the 820px .bpost__inner column (772px of content). A few posts
 // wrap their Markdown in a wider layout and get their own slot here; the Firebird guide runs
 // photos full-bleed at several widths, so it keeps Astro's default hint.
+import { ACOUSTIC_ARTICLE } from '../layouts/acoustic-photo-sizes.mjs';
 import { fileURLToPath } from 'node:url';
 
 const BLOG_COLUMN = '(min-width: 820px) 772px, calc(100vw - 48px)';
@@ -19,6 +20,10 @@ export function blogImageSizes() {
       visit(node, ctx) {
         if ('sizes' in (node.properties ?? {}) || !ctx.fileURL) return;
         const file = fileURLToPath(ctx.fileURL).replace(/\\/g, '/');
+        if (/\/src\/content\/model-guides\/[^/]+\.mdx?$/.test(file)) {
+          ctx.setProperty(node, 'sizes', ACOUSTIC_ARTICLE);
+          return;
+        }
         const match = file.match(/\/src\/content\/blog\/([^/]+)\.mdx?$/);
         if (!match) return;
         const sizes = match[1] in WIDE_LAYOUTS ? WIDE_LAYOUTS[match[1]] : BLOG_COLUMN;

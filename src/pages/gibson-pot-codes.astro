@@ -1,4 +1,5 @@
 ---
+import { POT_HERO } from "../components/gibson-photo-sizes";
 import GibsonGuideLayout from '../layouts/GibsonGuideLayout.astro';
 import { getImage } from 'astro:assets';
 import PotCodeDiagram from '../components/PotCodeDiagram.astro';
@@ -73,7 +74,7 @@ const schema = {
           </div>
           <figure class="pot-hero__photo" data-pot-photo="pot-1969">
             <a class="serial-photo-link" href={heroFull.src} data-serial-photo data-photo-title="1969 CTS Pot: 137 69" data-photo-caption="The maker and year are visible. The week code is partly hidden, and the same pot also carries a Gibson part number and 500K rating." aria-label="Enlarge photo: 1969 CTS pot code" aria-describedby="pot-1969-caption">
-              <img {...heroAttributes} src={heroPhoto.src} srcset={heroPhoto.srcSet.attribute} sizes="(max-width: 1023px) calc(100vw - 40px), 520px" alt="1969 Gibson control cavity with 13769 visible on a CTS pot" loading="eager" decoding="async" fetchpriority="high" />
+              <img {...heroAttributes} src={heroPhoto.src} srcset={heroPhoto.srcSet.attribute} sizes={POT_HERO} alt="1969 Gibson control cavity with 13769 visible on a CTS pot" loading="eager" decoding="async" fetchpriority="high" />
               <span class="serial-photo-zoom" aria-hidden="true">Enlarge photo</span>
             </a>
             <figcaption id="pot-1969-caption"><strong>1969 CTS Pot: 137 69</strong><span>The maker and year are visible. The week code is partly hidden.</span></figcaption>

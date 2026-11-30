@@ -1,4 +1,5 @@
 ---
+import { BLOG_HERO, BLOG_CAPTIONED_HERO, BLOG_JAGUAR_HERO } from "../../components/content-photo-sizes";
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import { getImage, Image } from "astro:assets";
@@ -728,13 +729,13 @@ const articleSchema = {
         {heroMeta && data.heroImageCaption && data.heroImageLicensed ? (
           <LicensedImage src={heroMeta} alt={data.heroImageAlt || data.title}
             caption={data.heroImageCaption} width={heroRenderWidth} loading="eager" fetchpriority="high"
-            sizes={isNorlinGuide ? "(max-width: 600px) calc(100vw - 24px), (max-width: 1050px) calc(100vw - 48px), 1002px" : isBurstYearGuide ? "(max-width: 820px) calc(100vw - 48px), 772px" : "(max-width: 1200px) 100vw, 1200px"} />
+            sizes={isNorlinGuide ? "(max-width: 600px) calc(100vw - 24px), (max-width: 1050px) calc(100vw - 48px), 1002px" : isBurstYearGuide ? "(max-width: 820px) calc(100vw - 48px), 772px" : BLOG_CAPTIONED_HERO} />
         ) : heroMeta ? (
           <Image
             src={heroMeta}
             alt={data.heroImageAlt || data.title}
             width={heroRenderWidth}
-            priority
+            priority sizes={isNorlinGuide ? "(max-width: 600px) calc(100vw - 24px), (max-width: 1050px) calc(100vw - 48px), 1002px" : isJaguarGuide ? BLOG_JAGUAR_HERO : data.heroImageCaption ? BLOG_CAPTIONED_HERO : BLOG_HERO}
           />
         ) : (
           <img
@@ -743,7 +744,7 @@ const articleSchema = {
             width="1200"
             height="630"
             loading="eager"
-            decoding="async"
+            decoding="async" sizes={isNorlinGuide ? "(max-width: 600px) calc(100vw - 24px), (max-width: 1050px) calc(100vw - 48px), 1002px" : isJaguarGuide ? BLOG_JAGUAR_HERO : data.heroImageCaption ? BLOG_CAPTIONED_HERO : BLOG_HERO}
           />
         )}
       </figure>
