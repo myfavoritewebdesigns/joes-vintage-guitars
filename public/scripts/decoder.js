@@ -1,6 +1,8 @@
 // Gibson serial decoding engine (no DOM except the #reused-range-data chart block it reads).
-// The decode functions below are unchanged from the earlier decoder, except decodeLetterStamp
-// (1970s letter stamps, added 2026-11-24) and the one line in decodeStandard that routes to it.
+// The decode functions below are unchanged from the earlier decoder, except:
+// - decodeLetterStamp (1970s letter stamps, 2026-11-24) and the line in decodeStandard that routes to it;
+// - decodeA no longer reads A + six or more digits by value (A006875 is not A6875), 2026-11-30;
+// - rare late-1958 four-digit ink stamps, 6000 to 7000 (isLate1958Stamp), 2026-11-30.
 // The old form UI was replaced by public/scripts/gibson-lookup.js, which calls these through
 // globalThis.GibsonDecoder.
 (() => {
@@ -25,7 +27,8 @@
   const decodeA = (raw) => {
     const number = Number(raw.slice(1));
     const year = thresholdYear(number, [[1305,1947],[2665,1948],[4410,1949],[6596,1950],[9420,1951],[12460,1952],[17435,1953],[18665,1954],[21910,1955],[24755,1956],[26820,1957],[28880,1958],[32285,1959],[34645,1960],[36147,1961]]);
-    if (!year || number < 100) return makeResult('Outside the Documented A-Series', `“${raw}” is outside the charted A100 to A36147 run. Check the complete number and whether this is a later reissue.`, '#a-prefix', 'Check details');
+    // Preserve width, as decodeReused does: the run ends at A36147, so six digits (A006875) is another system.
+    if (!year || number < 100 || raw.length > 6) return makeResult('Outside the Documented A-Series', `“${raw}” is outside the charted A100 to A36147 run. Check the complete number and whether this is a later reissue.${raw.length === 7 ? ' That run never reached six digits. If the same number is pressed into the back of the headstock with “Made in USA” under it, look it up as a headstock number instead.' : ''}`, '#a-prefix', 'Check details');
     return makeResult(String(year), `A-prefix serial <strong>${raw}</strong> falls in the ${year} range. This series appears on white or orange interior labels and occasionally on the headstock. Confirm the model and features; label color does not set the year.`, '#a-prefix', 'Chart match');
   };
 
@@ -154,6 +157,10 @@
     return makeResult('1974 to 1975', `Serial ${shown} has a letter ${letter} in front of six digits, pressed into the back of the headstock with “Made in USA” under it. Gibson used the letters B through F on some guitars in 1974 and 1975.${letter === 'B' ? '' : ` Some published charts list ${letter} as 1975 only.`} ${confirm}`, '#letter-prefix', 'Date range');
   };
 
+  // The page's ink-stamp section: some late-1958 Les Paul Juniors and Specials have a four-digit
+  // ink stamp, typically 6000 to 7000. The first-digit rule does not apply to them.
+  const isLate1958Stamp = (raw) => /^(6\d{3}|7000)$/.test(raw);
+
   const decodeStandard = (raw, location) => {
     if (/^(LE|[B-F])\d{6}$/.test(raw) || (/^A\d{6}$/.test(raw) && ['wood-usa', 'wood-no-usa', 'unknown'].includes(location))) return decodeLetterStamp(raw, location);
     if (/^A\d+$/.test(raw)) return decodeA(raw);
@@ -169,6 +176,7 @@
       return decodeModern(raw, { allowUsaFormats: true });
     }
     if (/^\d{1,5}$/.test(raw) && location === 'label') return decodeWhiteLabel(raw);
+    if (location === 'ink' && isLate1958Stamp(raw)) return makeResult('Possible Late-1958 Ink Stamp', `Four-digit ink stamps are rare. <strong>${raw}</strong> falls in the 6000 to 7000 range seen on some late-1958 Les Paul Juniors and Specials, where the first digit does not give the year. Accept 1958 only if the guitar is one of those models and its original parts agree.`, '#ink-stamp', 'Low confidence');
     if ((raw.length === 5 || raw.length === 6) && location === 'ink') {
       if (raw[0] === '2') return makeResult('A Leading 2 Needs Verification', 'Do not date this stamp as 1952 from the first digit. Original 1952 Les Pauls normally have no serial number; a later reissue or another numbering system needs a model-specific check.', '#ink-stamp', 'Low confidence');
       if (raw[0] === '1') return makeResult('Possible 1961 Ink Stamp', 'A small number of 1961 instruments have a 1-leading ink stamp. This is a rare exception, so confirm the model, original stamp and construction before accepting 1961.', '#ink-stamp', 'Low confidence');
@@ -207,5 +215,5 @@
     'unknown-special': 'Keep the complete number. A similar-looking pattern may belong to a different model.',
   };
 
-  globalThis.GibsonDecoder = { clean, dateFromDay, ordinal, decodeA, decodeWhiteLabel, decodeReused, decodeNorlin, decodeModern, decodeCarved, decodeFon, decodeLetterStamp, decodeStandard, hints };
+  globalThis.GibsonDecoder = { clean, dateFromDay, ordinal, decodeA, decodeWhiteLabel, decodeReused, decodeNorlin, decodeModern, decodeCarved, decodeFon, decodeLetterStamp, isLate1958Stamp, decodeStandard, hints };
 })();

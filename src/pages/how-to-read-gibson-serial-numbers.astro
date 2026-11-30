@@ -188,7 +188,8 @@ const schema = {
       },
       author: { '@id': personId },
       publisher: { '@id': organizationId },
-      datePublished: '2026-03-12T20:06:33+00:00',
+      // First published at /post/how-to-read-gibson-serial-numbers/ (moved to this URL 2026-03-12).
+      datePublished: '2023-09-21T00:14:39+00:00',
       dateModified: '2026-11-23T00:00:00-07:00',
     },
     {
@@ -247,7 +248,7 @@ const schema = {
   ogImageAlt="Ink-stamped serial number on a 1955 Gibson Les Paul Custom headstock"
   ogImageWidth={2560}
   ogImageHeight={1707}
-  publishedTime="2026-03-12T20:06:33+00:00"
+  publishedTime="2023-09-21T00:14:39+00:00"
   modifiedTime="2026-11-23T00:00:00-07:00"
   structuredData={schema}
   bodyClass="gibson-serial-page"
@@ -262,7 +263,7 @@ const schema = {
         <div class="gsl relative mx-auto max-w-[66rem] px-5 pb-14 pt-40 lg:px-10 lg:pb-20 lg:pt-72">
           <p class="mb-5 flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.24em] text-gold-light"><span class="h-px w-10 bg-gold-light"></span>Free reference tool</p>
           <h1 class="font-display text-[clamp(2.6rem,6.5vw,5.4rem)] leading-[0.93] tracking-[-0.04em] text-white">Gibson Serial <em class="font-normal text-gold-light">Number Lookup</em></h1>
-          <p class="lede mt-5">Look up a Gibson serial number or Factory Order Number (FON) from 1902 to today. Most Gibsons built since 1977 use an eight- or nine-digit number, and its first and fifth digits give the year.</p>
+          <p class="lede mt-5">Look up a Gibson serial number or Factory Order Number (FON) from 1902 to today. Most Gibsons built since 1977 use an eight- or nine-digit number. The first and fifth digits give the year, except on 2014 to mid-2019 model-year numbers, where the first two digits do.</p>
           <p class="byline">Written and reviewed by <a href="/about-me/">Joe Dampt</a>, Vintage Gibson Expert. Updated November 23, 2026.</p>
 
           <div class="tool" id="gsl-tool">
@@ -297,7 +298,7 @@ const schema = {
       <section id="serial-formats" class="gsl border-b border-rule bg-cream py-14 lg:py-16" aria-labelledby="serial-formats-heading">
         <div class="mx-auto max-w-[88rem] px-5 lg:px-10">
           <p class="eyebrow">Know Your Format</p>
-          <h2 id="serial-formats-heading" class="section-title">Every Gibson Serial Format, With A Real Example</h2>
+          <h2 id="serial-formats-heading" class="section-title">Gibson Serial Formats, With Real Examples</h2>
           <p class="mt-4 max-w-3xl text-lg text-ink/70">Find the photo that looks like yours and tap it to run that example through the lookup.</p>
           <div class="ex-grid mt-8">
             {formatExamples.map((example) => (
