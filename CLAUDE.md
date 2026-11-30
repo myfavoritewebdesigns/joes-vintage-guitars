@@ -217,6 +217,8 @@ Stored in `~/.claude/projects/C--Users-noahj/memory/feedback_jvg_design_preferen
 
 ## Decision log
 
+- **2026-11-30, Two missing /post/ redirects published without Joe's preview:** The redirects-kit audit found two old `/post/` addresses that returned 404 while still carrying search history: the Fender amp serial guide (666 clicks, 43,373 impressions, July 2025 to April 2026) and the old Fender dating post (7 clicks, 2,094 impressions). `public/_redirects` now 301s both slash forms: the amp guide to `/vintage-fender-amplifier-serial-numbers-how-to-find-the-year/`, the dating post to `/fender-guitars-serial-number-guide/`. Josh explicitly waived Joe's preview approval for this fix only ("no approval from joe needed for that"). It changes no page content. The publishing approval requirement still applies to every other change.
+
 - **2026-11-23, Guide photo additions preview:** Joe supplied six Drive references for the L-0, a Rickenbacker tremolo-cover serial, a clearer Les Paul pancake body, a National piano finish, a 1967 Jetglo 365 and a 1971 hardtail Stratocaster. Add these as local pipeline assets with descriptive captions. The L-0 filenames use L-0 rather than the archive’s L-00 label. Keep the 1970 Deluxe as the primary pancake example and the existing black low-impedance Les Paul as the painted-finish comparison. The 365 supplements its matching 360/370 family and the relevant dating guides. Existing article text, figures and price tables remain except for the requested caption changes and modification dates. New image/heading counts are intentional. Source files are preserved without cropping or watermark removal. This branch is a review preview pending Joe’s approval.
 
 
