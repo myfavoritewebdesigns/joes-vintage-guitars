@@ -41,7 +41,7 @@ The result is that **a genuine 1959 Telecaster can look dramatically different d
 
 **1\. Maple or slab rosewood neck?** Maple necks run January to approximately March/April 1959; slab rosewood from approximately April onward. Early maple-neck 1959s are exceptionally rare and valuable.
 
-**2\. Top loader or string-through bridge?** Top-loading bridges were standard from mid-1958 through mid-1959. String-through returned in mid-to-late 1959. Many 1959 examples have a bridge with *both sets of holes*, the transition hardware. This is discussed in detail in Section 06.
+**2\. Top loader or string-through bridge?** Top-loading bridges were standard from mid-1958 through mid-1959. String-through returned in mid-to-late 1959. Many 1959 examples have a bridge with *both sets of holes*, the transition hardware. This is discussed in detail in Section 6.
 
 **3\. Is the body ash or alder?** Standard blond Telecasters used ash bodies throughout the 1950s. 1959 models with custom colors or sunburst (including the Telecaster Custom) used alder.
 

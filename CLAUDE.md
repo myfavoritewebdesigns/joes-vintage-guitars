@@ -33,7 +33,7 @@ Before publishing a new page or site changes, prepare a reviewable preview and a
 
 Joe explicitly rejected the repeated contrast pattern “It does X. It doesn't do Y” on October 30, 2026. State the point directly. Avoid equivalent “X, not Y” and “This isn't X, it's Y” framing used for rhetorical emphasis. Keep necessary factual qualifications concise and specific.
 
-On November 2, 2026, Joe requested plain numbering for future lists and section labels: 1, 2, 3. Do not add leading zeros such as 01, 02, 03; Joe considers that an AI tell.
+On November 2, 2026, Joe requested plain numbering for future lists and section labels: 1, 2, 3. Do not add leading zeros such as 01, 02, 03; Joe considers that an AI tell. On November 30, 2026, Joe extended this to every existing page, so never restore padded list or section numbers anywhere (`padStart(2, "0")`, `decimal-leading-zero`, or typed `01`).
 
 ## What this is
 
@@ -216,6 +216,8 @@ Stored in `~/.claude/projects/C--Users-noahj/memory/feedback_jvg_design_preferen
 2. **No background image on the contact section.** User chose solid `#aa3d1c` rust over the heavily-compressed `contact-form-bg.jpg`.
 
 ## Decision log
+
+- **2026-11-30, Plain list numbers on every page (preview):** Joe asked that no list on the site read 01, 02, 03. Removed leading zeros from every section number, step, checklist, table of contents, resource card and prose section reference, including the CSS `decimal-leading-zero` counters. The shared model-guide renderer now prints plain numbers for every brand, which supersedes the 2026-11-02 entry that limited it to Epiphone; `plainNumbers` stays in the guide data type and has no effect. The Firebird guide labels skipped 05, so its last three labels are now 5, 6 and 7. Kept as they are: serial prefixes (00, 06, 99), week and month codes in serials and pot codes, Martin 0/00/000 names, dates and video times, because those zeros are part of the number. Presentation only: ids, links, prices, photos, schema and prose are unchanged.
 
 - **2026-11-30, Bare host and retired test host redirect in one permanent hop (Cloudflare zone, not the repo):** The zone's "www redirect" Single Redirect rule now matches `http.host eq "joesvintageguitarsaz.com"` on http and https and sends it to `https://www.` with path and query in one 301. It had matched only the https form, so http bare links took two or three hops. The `test.joesvintageguitarsaz.com` rule is now a 301 instead of a 302. Josh's go; no page content changed. Do not move these into `_redirects` or `functions/`: host redirects belong at the zone. Record, backup and undo: mfwd-server-kb `improvements-applied.md`, 2026-11-30.
 
