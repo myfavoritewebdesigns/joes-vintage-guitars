@@ -69,21 +69,21 @@ const FEATURED_IMG = img("Sell-Your-Vintage-Guitar.jpg");
 // 3-step process: content from live .hiw-section
 const hiwSteps = [
   {
-    n: "01",
+    n: "1",
     label: "Discovery & Valuation",
     title: "We Document & Value Your Collection Together",
     desc: "We start with a conversation, by phone, email, or text. You send photos and details of your instruments, and I document and appraise some or all of the collection remotely. We talk pricing openly so the value is clear before I ever travel. That means little back-and-forth when it’s time to buy: no surprises, no lowball offers on arrival, no drawn-out negotiation.",
     keywords: ["Collection Appraisal", "Remote Valuation", "No Obligation"],
   },
   {
-    n: "02",
+    n: "2",
     label: "On-Site Collection Purchasing",
     title: "I Come To You, Anywhere In The U.S.",
     desc: "For large instrument collections, I come to you. Depending on distance, I either drive out in my own box truck or fly to your location and rent a truck on-site. Either way, the goal is the same: buy the entire collection in a single visit. No multiple trips, no partial purchases, no leaving instruments behind. One transaction, handled completely.",
     keywords: ["Nationwide Collection Buying", "Estate Liquidation", "On-Site Purchase"],
   },
   {
-    n: "03",
+    n: "3",
     label: "Same-Day Payment",
     title: "We Load Up And You Get Paid The Same Day",
     desc: "Once we’ve gone through the collection, we load everything into the truck and get you paid on the spot. No waiting on wire transfers, no payment holds, no “we’ll send a check.” Collection liquidation shouldn’t drag on, and it doesn’t. You walk away paid the same day your instruments leave.",
@@ -129,7 +129,7 @@ const featureCols = [
 // Items 2 and 5 include embedded YouTube videos in addition to copy.
 const pastPurchases = [
   {
-    n: "01",
+    n: "1",
     location: "Tucson, Arizona",
     title: "700+ Guitars & Amps From A Retiring Collector",
     desc: "One of our biggest single buys ever. A lifelong collector in Tucson had spent decades putting together a huge range of guitars and amps, and he trusted us with the whole inventory when he retired. Every piece was hand-inspected and brought back to the shop.",
@@ -138,7 +138,7 @@ const pastPurchases = [
     video: null,
   },
   {
-    n: "02",
+    n: "2",
     location: "New Jersey",
     title: "100+ Rare 1950s To 1960s Instruments",
     desc: `We flew out to New Jersey, rented a box truck, and loaded it with over 100 instruments from the golden era of American lutherie. A great run of mid-century pieces from a collector named Art. See the haul in the video below. One highlight: a <a href="/post/gretsch-6120-history-value/" class="smc-link">1960 Gretsch 6120</a> that became the centerpiece of our guide to the model.`,
@@ -147,7 +147,7 @@ const pastPurchases = [
     video: { id: "NTw8EcrS5Y8", title: "I Spent $100,000 On Guitars In One Week!" },
   },
   {
-    n: "03",
+    n: "3",
     location: "Santa Fe, New Mexico",
     title: "100+ Premium Archtop Jazz Guitars",
     desc: "A private collector in Santa Fe had put together a remarkable personal archtop collection. Over 100 premium jazz guitars, carved tops, big names, and rare finds, all in a single purchase. A once-in-a-career buy.",
@@ -156,7 +156,7 @@ const pastPurchases = [
     video: null,
   },
   {
-    n: "04",
+    n: "4",
     location: "Connecticut",
     title: "80+ High-End Acoustic Guitars",
     desc: `We flew to Connecticut and rented a truck on-site to haul back more than 80 acoustic guitars, a deep collection of high-end flat-tops from some of the most sought-after builders in American history. One standout was a Gibson J-45 that we later featured in our <a href="/post/identify-vintage-gibson-j45-j50-sj/" class="smc-link">complete guide to identifying vintage Gibson J-45s, J-50s, and SJs</a>.`,
@@ -165,7 +165,7 @@ const pastPurchases = [
     video: null,
   },
   {
-    n: "05",
+    n: "5",
     location: "Southern Arizona",
     title: "100+ Rare Vintage Fender Amps, Bought In A Single Day",
     desc: "A memorable single-day haul. Over 100 rare vintage Fender amplifiers, plus several guitars, all bought in one visit in Southern Arizona. Every amp loaded up and gone the same day. See the haul in the video below.",
@@ -408,7 +408,7 @@ const structuredData = [
         <ol class="smc-prep__checklist">
           {appraisalChecklist.map((item, index) => (
             <li>
-              <span class="smc-prep__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span class="smc-prep__number" aria-hidden="true">{index + 1}</span>
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
