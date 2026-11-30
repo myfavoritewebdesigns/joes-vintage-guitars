@@ -84,6 +84,12 @@
 /post/fender-guitars-serial-number-guide/  /fender-guitars-serial-number-guide/  301
 /post/martin-serial-and-model-numbers      /martin-serial-and-model-numbers/     301
 /post/martin-serial-and-model-numbers/     /martin-serial-and-model-numbers/     301
+# Found by the redirects-kit audit (2026-11-24): old /post/ addresses that still had search
+# history and returned 404. The amp guide earned 666 clicks and 43,373 impressions there.
+/post/vintage-fender-amplifier-serial-numbers-how-to-find-the-year    /vintage-fender-amplifier-serial-numbers-how-to-find-the-year/  301
+/post/vintage-fender-amplifier-serial-numbers-how-to-find-the-year/   /vintage-fender-amplifier-serial-numbers-how-to-find-the-year/  301
+/post/how-old-is-your-fender-guitar-factors-you-should-consider-to-date-it    /fender-guitars-serial-number-guide/  301
+/post/how-old-is-your-fender-guitar-factors-you-should-consider-to-date-it/   /fender-guitars-serial-number-guide/  301
 
 # Cutover stragglers found via the GSC "Not found (404)" sweep (2026-06-16).
 # Old slugs / dead links that map cleanly to a current page.
