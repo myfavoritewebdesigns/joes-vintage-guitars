@@ -2,7 +2,8 @@
 // The decode functions below are unchanged from the earlier decoder, except:
 // - decodeLetterStamp (1970s letter stamps, 2026-11-24) and the line in decodeStandard that routes to it;
 // - decodeA no longer reads A + six or more digits by value (A006875 is not A6875), 2026-11-30;
-// - rare late-1958 four-digit ink stamps, 6000 to 7000 (isLate1958Stamp), 2026-11-30.
+// - rare late-1958 four-digit ink stamps, 6000 to 7000 (isLate1958Stamp), 2026-11-30;
+// - A numbers pressed in without "Made in USA" have no known dating system (pressedANoUsa), 2026-11-30.
 // The old form UI was replaced by public/scripts/gibson-lookup.js, which calls these through
 // globalThis.GibsonDecoder.
 (() => {
@@ -143,15 +144,18 @@
   // 1970s letter stamps, pressed into the back of the headstock with "Made in USA" under them:
   // LE or A to F before six digits. An A with six digits and no "Made in USA" keeps the page's
   // own A-prefix wording (no known dating system).
+  const seenEarlier = 'Joe has seen a few factory Gibson acoustics from the late 1960s and early 1970s with an impressed A-prefix number, and those have no known dating system.';
+  // The page's A-prefix section: impressed A numbers have no known dating system, and the 1947 to
+  // 1961 chart covers interior labels only.
+  const pressedANoUsa = (raw) => makeResult('No Known Dating System', `Serial <strong>A ${raw.slice(1)}</strong> is pressed into the headstock without “Made in USA” under it. ${seenEarlier} Date this guitar by its original parts.`, '#a-prefix', 'Check details');
+
   const decodeLetterStamp = (raw, location) => {
     const [, letter, digits] = /^(LE|[A-F])(\d{6})$/.exec(raw);
     const shown = `<strong>${letter} ${digits}</strong>`;
     const confirm = 'The letter narrows the years but does not give an exact one, so date the original pots and parts to pin it down.';
     if (letter === 'LE') return makeResult('1970 to 1975', `Serial ${shown} has the LE prefix. Gibson stamped it into the back of the headstock, with “Made in USA” underneath, on reissue models from 1970 to 1975. ${confirm}`, '#letter-prefix', 'Date range');
     if (letter === 'A') {
-      const earlier = 'Joe has seen a few factory Gibson acoustics from the late 1960s and early 1970s with an impressed A-prefix number, and those have no known dating system.';
-      if (location === 'wood-no-usa') return makeResult('No Known Dating System', `Serial ${shown} is pressed into the headstock without “Made in USA” under it. ${earlier} Date this guitar by its original parts.`, '#a-prefix', 'Check details');
-      if (location === 'unknown') return makeResult('1973 to 1975 or Earlier', `With “Made in USA” under it, an A followed by six digits points to 1973 to 1975. Without it, the number has no known dating system. ${earlier} Look again for the stamp, then date the guitar by its original parts.`, '#letter-prefix', 'Made in USA needed');
+      if (location === 'unknown') return makeResult('1973 to 1975 or Earlier', `With “Made in USA” under it, an A followed by six digits points to 1973 to 1975. Without it, the number has no known dating system. ${seenEarlier} Look again for the stamp, then date the guitar by its original parts.`, '#letter-prefix', 'Made in USA needed');
       return makeResult('1973 to 1975', `Serial ${shown} has a letter A in front of six digits, pressed into the back of the headstock with “Made in USA” under it. Gibson used this on some guitars from 1973 to 1975. Joe has also seen impressed A-prefix numbers on a few late-1960s and early-1970s acoustics, so an A stamp is not always 1973 or later. ${confirm}`, '#letter-prefix', 'Date range');
     }
     return makeResult('1974 to 1975', `Serial ${shown} has a letter ${letter} in front of six digits, pressed into the back of the headstock with “Made in USA” under it. Gibson used the letters B through F on some guitars in 1974 and 1975.${letter === 'B' ? '' : ` Some published charts list ${letter} as 1975 only.`} ${confirm}`, '#letter-prefix', 'Date range');
@@ -162,7 +166,8 @@
   const isLate1958Stamp = (raw) => /^(6\d{3}|7000)$/.test(raw);
 
   const decodeStandard = (raw, location) => {
-    if (/^(LE|[B-F])\d{6}$/.test(raw) || (/^A\d{6}$/.test(raw) && ['wood-usa', 'wood-no-usa', 'unknown'].includes(location))) return decodeLetterStamp(raw, location);
+    if (location === 'wood-no-usa' && /^A\d{1,6}$/.test(raw)) return pressedANoUsa(raw);
+    if (/^(LE|[B-F])\d{6}$/.test(raw) || (/^A\d{6}$/.test(raw) && ['wood-usa', 'unknown'].includes(location))) return decodeLetterStamp(raw, location);
     if (/^A\d+$/.test(raw)) return decodeA(raw);
     if (!/^\d+$/.test(raw)) return makeResult('Unrecognized standard format', 'Standard serials are numeric, except for the documented A-prefix series. Choose a special model format if applicable.', '#special', 'Check number');
     if (location === 'decal') {
