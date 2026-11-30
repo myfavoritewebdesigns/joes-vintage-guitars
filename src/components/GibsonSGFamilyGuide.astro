@@ -201,7 +201,7 @@ const faqSchema = {
     </header>
 
     <section class="sgf-quick-answer" aria-labelledby="sgf-quick-answer-title">
-      <span class="sgf-answer-number">01</span>
+      <span class="sgf-answer-number">1</span>
       <div>
         <p class="sgf-eyebrow">Identify the Family First</p>
         <h2 id="sgf-quick-answer-title">Four Core Models. Four Different Visual Signatures.</h2>
@@ -233,7 +233,7 @@ const faqSchema = {
                   <LicensedImage src={model.src} alt={model.alt} width={900} loading="lazy" decoding="async" />
                   <figcaption>{model.caption}</figcaption>
                 </figure>
-                <div class="sgf-model-card__copy"><span>0{index + 1}</span><h3>{model.name}</h3><strong>{model.signal}</strong><p>{model.details}</p></div>
+                <div class="sgf-model-card__copy"><span>{index + 1}</span><h3>{model.name}</h3><strong>{model.signal}</strong><p>{model.details}</p></div>
               </article>
             ))}
           </div>
@@ -248,7 +248,7 @@ const faqSchema = {
         </section>
 
         <section id="standard" class="sgf-section sgf-model-section">
-          <div class="sgf-dossier-heading"><span>01</span><div><p class="sgf-kicker">Two Humbuckers</p><h2>Gibson SG Standard</h2></div></div>
+          <div class="sgf-dossier-heading"><span>1</span><div><p class="sgf-kicker">Two Humbuckers</p><h2>Gibson SG Standard</h2></div></div>
           <p class="sgf-lead">The Standard is the guitar most players picture when someone says “vintage SG”: two full-size humbuckers, four controls, a bound rosewood fingerboard with crown inlays, and cherry-finished mahogany. I use the hardware and neck details to separate one decade from another, then compare them with my <a href="/how-to-read-gibson-serial-numbers/">SG Standard dating charts</a> before assigning a year.</p>
           <div class="sgf-dossier-layout">
             <div>
@@ -282,7 +282,7 @@ const faqSchema = {
         </section>
 
         <section id="custom" class="sgf-section sgf-model-section">
-          <div class="sgf-dossier-heading"><span>02</span><div><p class="sgf-kicker">Three Humbuckers</p><h2>Gibson SG Custom</h2></div></div>
+          <div class="sgf-dossier-heading"><span>2</span><div><p class="sgf-kicker">Three Humbuckers</p><h2>Gibson SG Custom</h2></div></div>
           <div class="sgf-dossier-layout sgf-dossier-layout--reverse">
             <figure class="sgf-model-photo sgf-model-photo--tall"><LicensedImage src={customPhoto} alt="1972 Gibson SG Custom with three pickups and gold hardware" width={900} loading="lazy" decoding="async" /><figcaption><strong>1972 SG Custom</strong> Three pickups, gold hardware, and deluxe trim identify the Custom before the serial number is read.</figcaption></figure>
             <div>
@@ -295,7 +295,7 @@ const faqSchema = {
         </section>
 
         <section id="special" class="sgf-section sgf-model-section">
-          <div class="sgf-dossier-heading"><span>03</span><div><p class="sgf-kicker">Two Pickups, Simpler Trim</p><h2>Gibson SG Special</h2></div></div>
+          <div class="sgf-dossier-heading"><span>3</span><div><p class="sgf-kicker">Two Pickups, Simpler Trim</p><h2>Gibson SG Special</h2></div></div>
           <p class="sgf-lead">I place the classic SG Special between the Junior and Standard. It has two pickups and four controls, but it keeps dot inlays and simpler trim. Early examples use two soapbar P-90s. Some early 1970s Specials received mini-humbuckers, as documented in my <a href="/how-to-read-gibson-serial-numbers/">Gibson SG model guide</a>.</p>
           <div class="sgf-photo-grid sgf-photo-grid--two">
             <figure class="sgf-evidence-photo"><LicensedImage src={p90SpecialPhoto} alt="Vintage Gibson SG Special with two soapbar P-90 pickups" width={900} loading="lazy" decoding="async" /><figcaption><strong>The Classic Special</strong><span>Two soapbar P-90s, a selector switch, and four controls. The Junior uses one dog-ear P-90 instead.</span></figcaption></figure>
@@ -305,7 +305,7 @@ const faqSchema = {
         </section>
 
         <section id="junior" class="sgf-section sgf-model-section">
-          <div class="sgf-dossier-heading"><span>04</span><div><p class="sgf-kicker">One Pickup, One Purpose</p><h2>Gibson SG Junior</h2></div></div>
+          <div class="sgf-dossier-heading"><span>4</span><div><p class="sgf-kicker">One Pickup, One Purpose</p><h2>Gibson SG Junior</h2></div></div>
           <div class="sgf-junior-panel"><div><p class="sgf-kicker">The Quickest SG to Recognize</p><h3>One Dog-Ear P-90. Two Knobs. No Binding.</h3><p>Gibson’s student model entered the SG shape in 1961 but kept the Les Paul Junior name through 1962. In my <a href="/post/gibson-les-paul-junior-guide/">complete Gibson Les Paul Junior guide</a>, I follow that evolution from the 1954 slab body into the SG transition. I identify an SG Junior by its thin pointed body, single bridge-position dog-ear P-90, wrapover bridge, dot markers, and two-control layout.</p></div><div class="sgf-junior-facts"><span><strong>1961 to 1963</strong>Thinnest body, Les Paul-to-SG naming transition, one-piece mahogany neck</span><span><strong>1963 to 1965</strong>SG name established; some guitars use a small vibrato</span><span><strong>1966 to 1969</strong>Thicker neck feel; white joins cherry; still no volute</span><span><strong>1969 to 1971</strong>Three-piece mahogany neck and volute before discontinuation</span></div></div>
           <div class="sgf-photo-grid sgf-photo-grid--two"><figure class="sgf-evidence-photo"><LicensedImage src={juniorPhoto} alt="1960s Gibson SG Junior body with one dog-ear P-90 and two controls" width={900} loading="lazy" decoding="async" /><figcaption><strong>The Junior Layout</strong><span>One bridge-position dog-ear P-90, one volume, and one tone control make the model readable before the serial number is checked.</span></figcaption></figure><figure class="sgf-evidence-photo"><LicensedImage src={juniorBridgePhoto} alt="1960s Gibson SG Junior dog-ear P-90 and compensated lightning-bolt wraparound bridge" width={900} loading="lazy" decoding="async" /><figcaption><strong>Pickup and Bridge Evidence</strong><span>The dog-ear pickup and compensated wraparound bridge belong to the Junior vocabulary; added Tune-o-matic posts would require an explanation.</span></figcaption></figure></div>
           <div class="sgf-note"><strong>Junior Bridge Check</strong><p>A period SG Junior should make sense around a wrapover bridge. An ABR-1 or Tune-o-matic can indicate a conversion, altered body, or misidentified guitar. Look for post holes, plugs, and finish disturbance.</p></div>
@@ -368,7 +368,7 @@ const faqSchema = {
         <section id="value" class="sgf-section">
           <p class="sgf-kicker">Collector Value</p><h2>What Makes One Vintage SG Worth More Than Another?</h2>
           <p>I use the model and year to establish the market category. Finish, originality, condition, repairs, and documentation decide where an individual guitar sits inside it. My <a href="/post/how-the-year-of-manufacture-of-your-vintage-gibson-guitar-affects-its-price/">vintage Gibson value-by-year guide</a> explains the wider market context. If you’re ready for an offer, go directly to <a href="/sell-my-gibson-guitar/">Sell My Gibson</a>.</p>
-          <div class="sgf-value-grid">{valueFactors.map(([title, copy], index) => <article><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+          <div class="sgf-value-grid">{valueFactors.map(([title, copy], index) => <article><span>{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
           <div class="sgf-value-callout"><span aria-hidden="true">✓</span><div><h3>A Repaired SG Can Still Be a Very Good Guitar</h3><p>A stable professional repair and clear pricing can make a broken-and-repaired SG an excellent player. I don’t value it like an otherwise equivalent unbroken collector example.</p></div></div>
         </section>
 
@@ -434,7 +434,7 @@ const faqSchema = {
   .sgf-toc ol { margin: 0; padding: 0; border-top: 1px solid var(--sgf-line); list-style: none; counter-reset: guide; }
   .sgf-toc li { border-bottom: 1px solid var(--sgf-line); counter-increment: guide; }
   .sgf-toc li a { display: grid; grid-template-columns: 24px 1fr; gap: .45rem; padding: .76rem 0; color: #554b46; font-size: .78rem; line-height: 1.35; text-decoration: none; }
-  .sgf-toc li a::before { content: counter(guide, decimal-leading-zero); color: var(--sgf-oxblood); font-family: var(--font-display); font-weight: 700; }
+  .sgf-toc li a::before { content: counter(guide, decimal); color: var(--sgf-oxblood); font-family: var(--font-display); font-weight: 700; }
   .sgf-toc__help { display: block; margin-top: 1.2rem; padding: .9rem; border-radius: 3px; background: var(--sgf-paper-deep); color: var(--sgf-oxblood); font-size: .77rem; font-weight: 800; line-height: 1.35; text-decoration: none; }
   .sgf-article-body { min-width: 0; }
   .sgf-section { padding: 0 0 5.8rem; scroll-margin-top: 100px; }

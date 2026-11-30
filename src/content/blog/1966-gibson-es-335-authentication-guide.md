@@ -46,7 +46,7 @@ CBS acquired Fender in 1965; Gibson's ownership change, to Norlin through Chicag
 
 **1\. Are the bridge saddles nylon?** They should be. Nylon saddles are correct for a 1966, and chrome saddles point to a replaced bridge or a later guitar.
 
-**2\. Are the pickups pre-T-top Patent Number humbuckers?** Gibson moved to the T-top bobbin gradually between 1965 and 1967, so a 1966 can turn up either way and neither is automatically wrong. Most 1966s carry the earlier Patent Number pickups; authenticating these is covered in detail in Section 08.
+**2\. Are the pickups pre-T-top Patent Number humbuckers?** Gibson moved to the T-top bobbin gradually between 1965 and 1967, so a 1966 can turn up either way and neither is automatically wrong. Most 1966s carry the earlier Patent Number pickups; authenticating these is covered in detail in Section 8.
 
 **3\. Does the serial number confirm 1966?** Gibson's 1960s serial system has quirks and overlaps. Knowing what a genuine 1966 number looks like, and why it can appear faint, helps a lot.
 

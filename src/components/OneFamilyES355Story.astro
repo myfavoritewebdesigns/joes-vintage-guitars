@@ -66,7 +66,7 @@ const details = [
       {details.map(([src, alt], index) => (
         <figure>
           <Image src={src} alt={alt} width={1200} />
-          <span>{String(index + 1).padStart(2, "0")}</span>
+          <span>{index + 1}</span>
         </figure>
       ))}
     </div>
@@ -76,9 +76,9 @@ const details = [
     <p class="es-kicker">Collector's Notes</p>
     <h2>The Guitar, the Changes, and the Family Record</h2>
     <div class="es-note-grid">
-      <div><strong>01</strong><h3>Golden-Year Gibson</h3><p>The ES-355 was Gibson's top semi-hollow electric in 1959, one of the most closely watched years in the company's history.</p></div>
-      <div><strong>02</strong><h3>One-Family History</h3><p>The guitar came directly from the original owner's son. That clear line of ownership is rare and worth preserving.</p></div>
-      <div><strong>03</strong><h3>Original Where It Counts</h3><p>The stereo wiring was changed to mono. The rest of the guitar has stayed original, including its finish and hardware.</p></div>
+      <div><strong>1</strong><h3>Golden-Year Gibson</h3><p>The ES-355 was Gibson's top semi-hollow electric in 1959, one of the most closely watched years in the company's history.</p></div>
+      <div><strong>2</strong><h3>One-Family History</h3><p>The guitar came directly from the original owner's son. That clear line of ownership is rare and worth preserving.</p></div>
+      <div><strong>3</strong><h3>Original Where It Counts</h3><p>The stereo wiring was changed to mono. The rest of the guitar has stayed original, including its finish and hardware.</p></div>
     </div>
     <a class="es-archive" href="/category/museum-original-owners/">Explore the JVG Museum and Original Owners Archive</a>
   </section>
