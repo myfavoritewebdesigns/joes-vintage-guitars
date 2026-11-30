@@ -173,7 +173,7 @@ const schema = {
     {
       '@type': 'Article', '@id': `${canonical}#article`, headline: title, description, mainEntityOfPage: canonical,
       author: { '@type': 'Person', '@id': 'https://www.joesvintageguitarsaz.com/about-me/#person', name: 'Joe Dampt', url: 'https://www.joesvintageguitarsaz.com/about-me/' },
-      publisher: { '@type': 'Organization', name: 'Joe’s Vintage Guitars', url: 'https://www.joesvintageguitarsaz.com/' },
+      publisher: { '@id': 'https://www.joesvintageguitarsaz.com/' },
       datePublished: '2026-09-10',
       dateModified: '2026-11-23',
       image: new URL(hero.src, 'https://www.joesvintageguitarsaz.com').href,

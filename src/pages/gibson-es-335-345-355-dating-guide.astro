@@ -75,7 +75,7 @@ const schema = {
   '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: title, description, mainEntityOfPage: canonical,
       author: { '@type': 'Person', name: 'Joe Dampt', url: 'https://www.joesvintageguitarsaz.com/about-me/' },
-      publisher: { '@type': 'Organization', name: 'Joe’s Vintage Guitars', url: 'https://www.joesvintageguitarsaz.com/' },
+      publisher: { '@id': 'https://www.joesvintageguitarsaz.com/' },
       datePublished: '2026-09-10', dateModified: '2026-09-15', image: heroUrl },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.joesvintageguitarsaz.com/' },

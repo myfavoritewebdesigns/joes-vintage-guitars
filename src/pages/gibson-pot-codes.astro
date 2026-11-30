@@ -31,7 +31,7 @@ const schema = {
     { '@type': 'Article', '@id': `${canonical}#article`, headline: title, description, mainEntityOfPage: canonical,
       image: { '@id': heroImageId }, datePublished: '2026-09-08', dateModified: '2026-09-15',
       author: { '@type': 'Person', '@id': 'https://www.joesvintageguitarsaz.com/about-me/#person', name: 'Joe Dampt', url: 'https://www.joesvintageguitarsaz.com/about-me/' },
-      publisher: { '@type': 'Organization', name: 'Joe’s Vintage Guitars', url: 'https://www.joesvintageguitarsaz.com/' } },
+      publisher: { '@id': 'https://www.joesvintageguitarsaz.com/' } },
     { '@type': 'ImageObject', '@id': heroImageId, contentUrl: heroImageUrl, url: heroImageUrl,
       width: heroPhoto.attributes.width, height: heroPhoto.attributes.height,
       caption: '1969 Gibson control cavity with the maker and year portion of a CTS pot code visible',
