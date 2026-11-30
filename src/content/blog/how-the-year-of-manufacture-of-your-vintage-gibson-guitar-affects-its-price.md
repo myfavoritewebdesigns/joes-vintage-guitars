@@ -293,7 +293,7 @@ Both are simplified versions of the Les Paul platform introduced in the 1950s. T
 
 How do I find out what year my Gibson was made?
 
-The most reliable starting point is the serial number on the back of the headstock. For guitars made after 1977, the 8-digit number encodes both the year and day of manufacture. For older guitars, the system is more complex and may require cross-referencing pot codes and model-specific production records. Use our [free Gibson serial number decoder](/how-to-read-gibson-serial-numbers/) or contact us directly and we'll help you date it at no charge.
+The most reliable starting point is the serial number on the back of the headstock. On most regular-production guitars made since 1977, the first and fifth digits give the year and the second through fourth digits give the day. Numbers from 1994 and from 2014 to mid-2019 work differently. For older guitars, the system is more complex and may require cross-referencing pot codes and model-specific production records. Use our [free Gibson serial number decoder](/how-to-read-gibson-serial-numbers/) or contact us directly and we'll help you date it at no charge.
 
 Does a Gibson serial number prove authenticity?
 
