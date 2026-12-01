@@ -163,6 +163,24 @@
 
   // ---------- Guitar map ----------
   const guitarSvg = $('#gsl-guitar-template').innerHTML;
+  // ---------- Joe's "where to look" video ----------
+  // Server-rendered in #gsl-video so it is in the page; shown inside the map panel and parked again when the panel
+  // changes. A playing video is swapped for a fresh one, so leaving the panel also stops the sound.
+  const videoHome = $('#gsl-video');
+  const videoCard = videoHome.firstElementChild;
+  const parkVideo = () => {
+    const yt = $('lite-youtube', videoCard);
+    if (yt.classList.contains('lyt-activated')) {
+      const again = document.createElement('lite-youtube');
+      ['videoid', 'params', 'playlabel'].forEach((a) => again.setAttribute(a, yt.getAttribute(a)));
+      yt.replaceWith(again);
+    }
+    if (videoCard.parentElement !== videoHome) videoHome.append(videoCard);
+  };
+  const openVideo = () => { const slot = $('[data-video-slot]', stage); if (slot) slot.append(videoCard); };
+  const clearStage = () => { parkVideo(); stage.innerHTML = ''; stage.hidden = true; };
+  const openExplore = () => { explore = true; render(true); };
+
   const renderMap = (opts = {}) => {
     const selected = opts.selected;
     return `
@@ -181,6 +199,7 @@
               ${img(w.photo, 'opt__img')}
               <span class="opt__text"><strong><span class="opt__n">${w.n}</span>${esc(w.label)}</strong><small>${esc(w.copy)}</small></span>
             </button>`).join('')}
+          <div class="tool-video-slot" data-video-slot></div>
         </div>
       </div>`;
   };
@@ -254,6 +273,7 @@
 
   // ---------- Rendering ----------
   const setStage = (html, focus = true) => {
+    parkVideo();
     stage.innerHTML = html;
     stage.classList.remove('enter'); void stage.offsetWidth; stage.classList.add('enter');
     if (focus) {
@@ -293,7 +313,7 @@
       body = renderMap({ selected: state.where }) + `
         <div class="step__foot">
           <button type="button" class="link-btn" data-answer="unknown">I’m not sure</button>
-          <a class="link-btn" href="#find-number">▶ Watch Joe show where to look (1:48)</a>
+          <button type="button" class="link-btn" data-video aria-expanded="false">▶ Watch Joe show where to look (1:48)</button>
         </div>`;
     } else if (step === 'how') {
       const options = needsHow8(state.raw) ? STEP.how.options.filter((o) => o.value !== 'ink') : STEP.how.options;
@@ -313,7 +333,15 @@
     }
     setStage(`<div class="step">${header(step)}${body}</div>`, focus);
     const root = stage;
-    if (step === 'where') wireMap(root, { onPick: (v) => answer('where', v) });
+    if (step === 'where') {
+      wireMap(root, { onPick: (v) => answer('where', v) });
+      const watch = $('[data-video]', root);
+      watch.addEventListener('click', () => {
+        const opening = videoCard.parentElement === videoHome;
+        if (opening) { openVideo(); videoCard.scrollIntoView({ block: 'center', behavior: 'smooth' }); } else parkVideo();
+        watch.setAttribute('aria-expanded', String(opening));
+      });
+    }
     root.querySelectorAll('[data-answer]').forEach((b) => b.addEventListener('click', () => answer(step, b.dataset.answer)));
     $('[data-back]', root)?.addEventListener('click', back);
     $('[data-open-special]', root)?.addEventListener('click', () => { state.specialOpen = !state.specialOpen; renderStep('family', false); $('.special', stage)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
@@ -342,7 +370,7 @@
     const steps = plan();
     const now = current();
     const index = now ? steps.indexOf(now) : steps.length;
-    if (index <= 0) { state = fresh(); input.focus(); input.select(); stage.innerHTML = ''; stage.hidden = true; return; }
+    if (index <= 0) { state = fresh(); input.focus(); input.select(); clearStage(); return; }
     clearFrom(steps[index - 1]);
     render(true);
   };
@@ -503,7 +531,7 @@
           ${state.fonShape ? `<p class="res__alt"><button type="button" class="link-btn" data-toggle-kind>${state.asSerial ? 'Read it as a Factory Order Number instead' : 'Is this a serial number, not a FON? Read it as a serial'}</button></p>` : ''}
           <div class="res__actions">
             <a class="btn btn--gold" href="#gsl-xcheck" data-jump>Cross-check it <span aria-hidden="true">↓</span></a>
-            <a class="btn btn--ghost" href="${d.href}">See the matching chart</a>
+            ${d.href === '#find-number' ? '<button type="button" class="btn btn--ghost" data-explore>See where to look</button>' : `<a class="btn btn--ghost" href="${d.href}">See the matching chart</a>`}
             <button type="button" class="link-btn" data-again>Look up another number</button>
           </div>
         </div>
@@ -526,7 +554,8 @@
       </section>`, focus);
     const root = stage;
     $('[data-back]', root).addEventListener('click', back);
-    $('[data-again]', root).addEventListener('click', () => { state = fresh(); input.value = ''; chip.hidden = true; stage.innerHTML = ''; stage.hidden = true; input.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    $('[data-explore]', root)?.addEventListener('click', openExplore);
+    $('[data-again]', root).addEventListener('click', () => { state = fresh(); input.value = ''; chip.hidden = true; clearStage(); input.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     $('[data-jump]', root).addEventListener('click', (e) => { e.preventDefault(); $('#gsl-xcheck').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('[data-toggle-kind]', root)?.addEventListener('click', () => { state.asSerial = !state.asSerial; state.where = null; render(true); });
     root.querySelectorAll('[data-special]').forEach((b) => b.addEventListener('click', () => { state.specialOpen = true; setFamily(b.dataset.special); render(false); }));
@@ -553,10 +582,10 @@
         <h2 class="step__title" tabindex="-1" data-focus>Where to look on a Gibson</h2>
         <p class="step__help">Hover over or tap the numbered spots. Found it? Type it in the box above. Some Gibson guitars do not have a serial number; if yours does not, look inside for a Factory Order Number.</p>
         ${renderMap()}
-        <div class="step__foot"><a class="link-btn" href="#find-number">▶ Watch Joe show where to look (1:48)</a></div>
       </div>`);
     wireMap(stage, {});
-    $('[data-close]', stage).addEventListener('click', () => { explore = false; stage.innerHTML = ''; stage.hidden = true; input.focus(); });
+    openVideo();
+    $('[data-close]', stage).addEventListener('click', () => { explore = false; if (state.raw) { render(true); return; } clearStage(); input.focus(); });
   };
 
   // ---------- Start ----------
@@ -588,7 +617,11 @@
     start(b.dataset.try, preset);
     $('#gsl-tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
-  $('#gsl-find-link').addEventListener('click', (e) => { e.preventDefault(); explore = true; render(true); });
+  $('#gsl-find-link').addEventListener('click', (e) => { e.preventDefault(); openExplore(); });
+  // Old links to the removed "Where to Find" section open the same panel here.
+  const fromHash = () => { if (window.location.hash === '#find-number') openExplore(); };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 
   // Expose for testing in the console.
   globalThis.__gibsonLookup = { start, state: () => state, decode: () => decode() };
