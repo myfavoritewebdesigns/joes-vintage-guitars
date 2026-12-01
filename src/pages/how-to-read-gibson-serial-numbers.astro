@@ -124,20 +124,23 @@ const lookupPhotos = {
 // percentages of this image.
 const guitarMap = await getImage({ src: byrdlandMap, width: 512, widths: [256, 384, 512, 768], format: 'webp', quality: 82 });
 // "Know your format" gallery. Tapping a card runs that number with these answers pre-filled.
+// `year` is what the lookup returns for that exact number (846395 is the one exception: the number fits two
+// years and Joe dated this guitar to 1966). `era` is when the format was used; formats with no printed range
+// say what they were `usedOn` instead.
 // The three serial-photos originals already carry their ImageObject in the chart sections below.
 const formatExamples = [
-  { n: '846395', name: 'Pressed into the wood', era: '1961 to 1970, reused ranges', image: impressedPhoto, alt: 'Serial 846395 pressed into a Gibson headstock', ownSchema: false, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'vintage' } },
-  { n: '513053', name: 'Ink stamp on the headstock', era: '1953 to 1961', image: inkCloseUp, alt: 'Ink-stamped serial 513053 on a 1955 Les Paul Custom headstock', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'vintage' } },
-  { n: 'A 34043', name: 'A-prefix on an interior label', era: '1947 to 1961', image: orangeLabelPhoto, alt: 'Orange label with serial A 34043', ownSchema: false, preset: { where: 'label', family: 'vintage' } },
-  { n: 'Z 1603 6', name: 'Factory Order Number on bare wood', era: '1902 to 1961', image: fonPhoto, alt: 'FON Z 1603 6 stamped on bare wood', ownSchema: false, preset: {} },
-  { n: '745104', name: 'Pressed in, with Made in USA', era: '1970 to 1977', image: usaCloseUp, alt: 'Serial 745104 with Made in USA pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
-  { n: 'A 006875', name: 'Impressed with a letter prefix', era: '1970 to 1975', image: aPrefixCloseUp, alt: 'Impressed serial A006875 with Made in U.S.A. pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
-  { n: '00115029', name: 'Gold decal serial', era: '1975 to 1977', image: decalCloseUp, alt: 'Gold decal serial 00115029 on a Les Paul Custom headstock', ownSchema: true, preset: { how: 'decal' } },
-  { n: '81006505', name: 'Eight-digit date code', era: '1977 to today', image: modernCloseUp, alt: 'Eight-digit serial 81006505 on a J-200 headstock', ownSchema: true, preset: {} },
-  { n: 'CS62763', name: 'Custom Shop CS prefix', era: 'Custom Shop', image: csCloseUp, alt: 'CS62763 Custom Shop serial on a Les Paul Custom headstock', ownSchema: true, preset: {} },
-  { n: '9 3681', name: 'Historic Les Paul reissue', era: 'Reissue', image: historicCloseUp, alt: 'Historic Les Paul reissue serial 9 3681', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-reissue' } },
-  { n: '001282', name: 'Impressed Historic reissue', era: 'SG, Firebird and other reissues', image: impressedHistoricCloseUp, alt: 'Serial 001282 pressed into the headstock of a Gibson SG reissue', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'sg-reissue' } },
-  { n: '060187', name: 'Les Paul Classic', era: '1989 to 2014', image: classicCloseUp, alt: 'Les Paul Classic serial 060187', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-classic' } },
+  { n: '846395', name: 'Pressed into the wood', year: '1966 (also fits 1969)', era: '1961 to 1970, reused ranges', image: impressedPhoto, alt: 'Serial 846395 pressed into a Gibson headstock', ownSchema: false, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'vintage' } },
+  { n: '513053', name: 'Ink stamp on the headstock', year: '1955', era: '1953 to 1961', image: inkCloseUp, alt: 'Ink-stamped serial 513053 on a 1955 Les Paul Custom headstock', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'vintage' } },
+  { n: 'A 34043', name: 'A-prefix on an interior label', year: '1960', era: '1947 to 1961', image: orangeLabelPhoto, alt: 'Orange label with serial A 34043', ownSchema: false, preset: { where: 'label', family: 'vintage' } },
+  { n: 'Z 1603 6', name: 'Factory Order Number on bare wood', year: '1952', era: '1902 to 1961', image: fonPhoto, alt: 'FON Z 1603 6 stamped on bare wood', ownSchema: false, preset: {} },
+  { n: '745104', name: 'Pressed in, with Made in USA', year: '1970 to 1972', era: '1970 to 1975', image: usaCloseUp, alt: 'Serial 745104 with Made in USA pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
+  { n: 'A 006875', name: 'Impressed with a letter prefix', year: '1973 to 1975', era: '1970 to 1975', image: aPrefixCloseUp, alt: 'Impressed serial A006875 with Made in U.S.A. pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
+  { n: '00115029', name: 'Gold decal serial', year: '1976', era: '1975 to 1977', image: decalCloseUp, alt: 'Gold decal serial 00115029 on a Les Paul Custom headstock', ownSchema: true, preset: { how: 'decal' } },
+  { n: '81006505', name: 'Eight-digit date code', year: '1986', era: '1977 to today', image: modernCloseUp, alt: 'Eight-digit serial 81006505 on a J-200 headstock', ownSchema: true, preset: {} },
+  { n: 'CS62763', name: 'Custom Shop CS prefix', year: 'Year ends in 6', usedOn: 'Custom Shop models', image: csCloseUp, alt: 'CS62763 Custom Shop serial on a Les Paul Custom headstock', ownSchema: true, preset: {} },
+  { n: '9 3681', name: 'Historic Les Paul reissue', year: '1959 reissue, year ends in 3', usedOn: 'Historic Les Pauls', image: historicCloseUp, alt: 'Historic Les Paul reissue serial 9 3681', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-reissue' } },
+  { n: '001282', name: 'Impressed Historic reissue', year: '2000, 2010 or 2020', usedOn: 'SG, Firebird and other reissues', image: impressedHistoricCloseUp, alt: 'Serial 001282 pressed into the headstock of a Gibson SG reissue', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'sg-reissue' } },
+  { n: '060187', name: 'Les Paul Classic', year: '2006', era: '1989 to 2014', image: classicCloseUp, alt: 'Les Paul Classic serial 060187', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-classic' } },
 ];
 
 const schema = {
@@ -306,7 +309,7 @@ const schema = {
             {formatExamples.map((example) => (
               <button type="button" class="ex" data-try={example.n} data-preset={JSON.stringify(example.preset)}>
                 <LicensedImage src={example.image} alt={example.alt} emitSchema={example.ownSchema} widths={[360, 720]} sizes="(max-width: 639px) calc(100vw - 40px), 320px" />
-                <span class="ex__body"><span class="ex__num">{example.n}</span><span class="ex__name">{example.name}</span><span class="ex__era">{example.era}</span><span class="ex__cta">Try this example →</span></span>
+                <span class="ex__body"><span class="ex__num">{example.n}</span><span class="ex__name">{example.name}</span><span class="ex__year"><b>This example:</b> {example.year}</span><span class="ex__era"><b>{example.era ? 'Format used:' : 'Used on:'}</b> {example.era ?? example.usedOn}</span><span class="ex__cta">Try this example →</span></span>
               </button>
             ))}
           </div>
