@@ -39,7 +39,13 @@
         { value: 'yes', label: 'Yes, “Made in USA” is under it', photo: 'madeInUsa', copy: 'Like this Les Paul Custom, with MADE IN U.S.A. pressed in below the number.' },
         { value: 'no', label: 'No, just the number', photo: 'impressed', copy: 'Like 846395 here, with nothing stamped underneath.' },
       ] },
-    labelColor: { title: 'What does the label look like?', help: 'The early white-label chart only applies to an original white oval label. A modern or replacement label needs a different check.',
+    // Six-digit label number with no prefix: it reads like the number pressed into the headstock.
+    labelUsa: { title: 'Is “Made in USA” pressed into the back of the headstock?', help: 'A six-digit label number with no prefix reads the same as one pressed into the headstock, and most models from this era have both. Turn the guitar over and look.',
+      options: [
+        { value: 'yes', label: 'Yes, “Made in USA” is there', photo: 'madeInUsa', copy: 'Like this Les Paul Custom, with MADE IN U.S.A. pressed in below the number.' },
+        { value: 'no', label: 'No “Made in USA”', photo: 'impressed', copy: 'Like 846395 here, with nothing stamped underneath, or no number at all.' },
+      ] },
+    labelColor: { title: 'What does the label look like?', help: 'The early white-label chart only applies to an original white oval label. On an orange label, five digits with no prefix read the same as a number pressed into the headstock. A modern or replacement label needs a different check.',
       options: [
         { value: 'white', label: 'An older white oval label', photo: 'white', copy: 'Check the paper color as well as whether the number has a letter in front.' },
         { value: 'orange', label: 'An orange oval label', photo: 'orange', copy: 'Orange labels are a different series from the early white labels.' },
@@ -79,13 +85,15 @@
       steps.push('where');
       if (state.where === 'fon') return steps;
       if (state.where === 'headstock' && !state.model) { steps.push('how'); if (state.how === 'pressed') steps.push('usa'); }
+      if (state.where === 'label' && !state.model && /^\d{6}$/.test(r)) steps.push('usa');
     } else if (needsHow8(r)) steps.push('how');
     if (needsFamily(r)) {
       steps.push('family');
-      if (state.where === 'label' && /^\d+$/.test(r) && !state.model && state.family !== null) steps.push('labelColor');
+      if (state.where === 'label' && /^\d{1,5}$/.test(r) && !state.model && state.family !== null) steps.push('labelColor');
     }
     return steps;
   };
+  const stepInfo = (step) => STEP[step === 'usa' && state.where === 'label' ? 'labelUsa' : step];
   const answerOf = (step) => ({ where: state.where, how: state.how, usa: state.usa, family: state.family, labelColor: state.answers.labelKind }[step]);
   const current = () => plan().find((s) => answerOf(s) == null);
 
@@ -106,7 +114,7 @@
     const r = state.raw;
     // "Can't tell" on Made in USA for a six-digit number: the current tool's own
     // two-system answer for exactly this case (decodeStandard with location unknown).
-    if (!state.model && state.usa === 'unsure' && /^\d{6}$/.test(r) && ['vintage', 'unknown'].includes(state.family)) {
+    if (!state.model && state.where !== 'label' && state.usa === 'unsure' && /^\d{6}$/.test(r) && ['vintage', 'unknown'].includes(state.family)) {
       return { ...D.decodeStandard(r, 'unknown'), questions: [] };
     }
     // A plus six digits pressed into the headstock: the 1970s letter-stamp reading. special-formats.js
@@ -116,7 +124,8 @@
       const prelim = state.family !== 'vintage';
       return { ...v, preliminary: prelim, copy: v.copy + (prelim ? v.noDate ? ' If this is a reissue or special model, choose it below.' : ' This is a preliminary reading. If this is a reissue or special model, choose it below before using the date.' : ''), questions: [] };
     }
-    return SF.resolve({ raw: r, model: state.model, location: location(), answers: state.answers, standard: D.decodeStandard, carved: D.decodeCarved });
+    const answers = state.where === 'label' && state.usa ? { ...state.answers, headstockUsa: state.usa } : state.answers;
+    return SF.resolve({ raw: r, model: state.model, location: location(), answers, standard: D.decodeStandard, carved: D.decodeCarved });
   };
 
   const setFamily = (value) => {
@@ -266,8 +275,8 @@
         <span class="dots">${steps.map((s, i) => `<i class="${i < index ? 'done' : i === index ? 'now' : ''}"></i>`).join('')}</span>
       </div>
       ${summaryChips(step)}
-      <h2 class="step__title" tabindex="-1" data-focus>${esc(STEP[step].title)}</h2>
-      <p class="step__help">${esc(STEP[step].help)}</p>`;
+      <h2 class="step__title" tabindex="-1" data-focus>${esc(stepInfo(step).title)}</h2>
+      <p class="step__help">${esc(stepInfo(step).help)}</p>`;
   };
 
   const photoCards = (options, selected) => `
@@ -290,7 +299,7 @@
       const options = needsHow8(state.raw) ? STEP.how.options.filter((o) => o.value !== 'ink') : STEP.how.options;
       body = photoCards(options, state.how) + `<div class="step__foot"><button type="button" class="link-btn" data-answer="unknown">Not sure</button></div>`;
     } else if (step === 'usa') {
-      body = photoCards(STEP.usa.options, state.usa) + `<div class="step__foot"><button type="button" class="link-btn" data-answer="unsure">I can’t tell</button></div>`;
+      body = photoCards(stepInfo('usa').options, state.usa) + `<div class="step__foot"><button type="button" class="link-btn" data-answer="unsure">I can’t tell</button></div>`;
     } else if (step === 'labelColor') {
       body = photoCards(STEP.labelColor.options, state.answers.labelKind) + `<div class="step__foot"><button type="button" class="link-btn" data-answer="unknown">Not sure</button></div>`;
     } else if (step === 'family') {
@@ -359,7 +368,7 @@
     if (state.fonShape && !state.asSerial) chips.push('<span class="chip">Read as a Factory Order Number</span>');
     if (state.where && ORDER.indexOf('where') < stop) chips.push(`<button type="button" class="chip" data-edit="where">${esc(WHERE_NAME[state.where])}</button>`);
     if (state.how && ORDER.indexOf('how') < stop) chips.push(`<button type="button" class="chip" data-edit="how">${esc(HOW_NAME[state.how])}</button>`);
-    if (state.usa && ORDER.indexOf('usa') < stop) chips.push(`<button type="button" class="chip" data-edit="usa">${esc(USA_NAME[state.usa])}</button>`);
+    if (state.usa && ORDER.indexOf('usa') < stop) chips.push(`<button type="button" class="chip" data-edit="usa">${esc(state.where === 'label' && state.usa === 'yes' ? 'Made in USA on the headstock' : USA_NAME[state.usa])}</button>`);
     if (state.family && ORDER.indexOf('family') < stop) chips.push(`<button type="button" class="chip" data-edit="family">${esc(state.model ? SPECIAL_NAME[state.model] : state.family === 'vintage' ? 'Regular production' : 'Reissue? Not sure')}</button>`);
     if (state.answers.labelKind && ORDER.indexOf('labelColor') < stop) chips.push(`<button type="button" class="chip" data-edit="labelColor">${esc(LABEL_NAME[state.answers.labelKind])}</button>`);
     return `<div class="chips" aria-label="Your answers. Select one to change it.">${chips.join('')}</div>`;
@@ -444,6 +453,7 @@
     const hidden = new Set();
     if (state.family && state.family !== 'unknown') hidden.add('family');
     if (state.answers.labelKind && state.answers.labelKind !== 'unknown') hidden.add('labelKind');
+    if (state.usa === 'yes' || state.usa === 'no') hidden.add('headstockUsa');
     const qs = (d.questions || []).filter((q) => !hidden.has(q.key));
     if (!qs.length) return '';
     return `<div class="fu"><p class="fu__title">Narrow it down</p>${qs.map((q) => {
@@ -461,6 +471,7 @@
       [state.where = null, state.how = null, state.usa = null] = m;
       return;
     }
+    if (key === 'headstockUsa') { state.usa = value; return; }
     // Same answer-reset rules as the current decoder.js follow-up handler.
     if (['artist', 'earlyModel', 'numberKind', 'heritageKind', 'artistStandard', 'slashRun', 'signedPage', 'impressedModel'].includes(key)) {
       state.answers = { family: state.answers.family, artist: state.answers.artist, earlyModel: state.answers.earlyModel, labelKind: state.answers.labelKind };

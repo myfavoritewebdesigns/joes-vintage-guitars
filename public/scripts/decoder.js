@@ -167,12 +167,29 @@
   // ink stamp, typically 6000 to 7000. The first-digit rule does not apply to them.
   const isLate1958Stamp = (raw) => /^(6\d{3}|7000)$/.test(raw);
 
+  // Joe's rule: a five- or six-digit label number with no prefix reads the same as the number pressed into the
+  // back of the headstock, and most models from that era have it in both places. Five digits can also be an
+  // early white-label serial, so without the label color both readings are given.
+  const decodeLabelNumber = (raw, location) => {
+    const match = 'Most models from this era have the number both on the label and pressed into the back of the headstock, so check that they match.';
+    if (location === 'label-usa') { const value = decodeNorlin(raw); return { ...value, copy: `${value.copy} Check that the label and the headstock have the same number.` }; }
+    if (raw.length === 6 && location === 'label-either') { const value = decodeStandard(raw, 'unknown'); return { ...value, copy: `${value.copy} ${match}` }; }
+    const pressed = decodeReused(raw);
+    if (location === 'label-either') {
+      const white = decodeWhiteLabel(raw);
+      if (!/^\d{4}/.test(white.title) || !/^\d{4}/.test(pressed.title)) return makeResult('Check the Label Color', `A five-digit label number with no prefix fits two systems. On an early white oval label, use the white-label chart. On an orange label it reads the same as a number pressed into the headstock. ${match}`, '#white-label', 'Label color needed');
+      return makeResult(`${white.title} or ${pressed.title}`, `A five-digit label number with no prefix fits two systems. On an early white oval label, <strong>${raw}</strong> reads as <strong>${white.title}</strong>. On an orange label it reads the same as a number pressed into the headstock, <strong>${pressed.title}</strong>. ${match}`, '#reused', 'Label color needed');
+    }
+    return { ...pressed, copy: `${pressed.copy.replace('Impressed serial', 'Label serial')} A label number with no prefix reads the same as one pressed into the headstock. ${match}` };
+  };
+
   const decodeStandard = (raw, location) => {
     if (location === 'wood-no-usa' && /^A\d{1,6}$/.test(raw)) return pressedANoUsa(raw);
     if (location === 'ink' && /^A\d{1,5}$/.test(raw)) return noDate('Not Covered by the A-Prefix Chart', `Serial <strong>A ${raw.slice(1)}</strong> is ink-stamped on the headstock. The 1947 to 1961 A-prefix chart covers interior labels only, so it does not date this number. Check the number and model, then date the guitar by its original parts.`, '#a-prefix', 'Check details');
     if (/^(LE|[B-F])\d{6}$/.test(raw) || (/^A\d{6}$/.test(raw) && ['wood-usa', 'unknown'].includes(location))) return decodeLetterStamp(raw, location);
     if (/^A\d+$/.test(raw)) return decodeA(raw);
     if (!/^\d+$/.test(raw)) return makeResult('Unrecognized standard format', 'Standard serials are numeric, except for the documented A-prefix series. Choose a special model format if applicable.', '#special', 'Check number');
+    if (/^label-/.test(location)) return decodeLabelNumber(raw, location);
     if (location === 'decal') {
       const prefixYears = {'99':'1975','00':'1976','06':'1977'};
       if (raw.length === 8 && prefixYears[raw.slice(0, 2)]) return makeResult(prefixYears[raw.slice(0, 2)], `Eight-digit decal serial <strong>${raw}</strong> uses the ${raw.slice(0, 2)} prefix.`, '#norlin', 'Strong match');
