@@ -24,7 +24,7 @@ import classicCloseUp from '../assets/serial-lookup/gibson-les-paul-classic-seri
 import csCloseUp from '../assets/serial-lookup/gibson-custom-shop-cs62763-serial-close-up.jpg';
 import historicCloseUp from '../assets/serial-lookup/gibson-historic-reissue-serial-9-3681-close-up.jpg';
 import impressedHistoricCloseUp from '../assets/serial-lookup/gibson-historic-reissue-impressed-serial-001282-close-up.jpg';
-import usaCloseUp from '../assets/serial-lookup/gibson-serial-745104-made-in-usa-close-up.jpg';
+import modernCloseUp from '../assets/serial-lookup/gibson-eight-digit-serial-81006505-close-up.jpg';
 import madeInUsaCloseUp from '../assets/serial-lookup/gibson-les-paul-custom-serial-80483613-made-in-usa.jpg';
 import leCloseUp from '../assets/serial-lookup/gibson-les-paul-le890141-serial-made-in-usa-close-up.jpg';
 import aPrefixCloseUp from '../assets/serial-lookup/gibson-impressed-a-prefix-serial-a006875-made-in-usa-close-up.jpg';
@@ -126,17 +126,17 @@ const guitarMap = await getImage({ src: byrdlandMap, width: 512, widths: [256, 3
 // `year` is what the lookup returns for that exact number (846395 is the one exception: the number fits two
 // years and Joe dated this guitar to 1966). `era` is when the format was used; formats with no printed range
 // say what they were `usedOn` instead. `chart` is the chart that format is read with;
-// interior labels have three, so that card lists them in `charts`.
+// the Made in USA card has two and interior labels have three, listed in `charts`.
 // The three serial-photos originals already carry their ImageObject in the chart sections below.
 const formatExamples = [
   { n: '846395', chart: '#reused', name: 'Pressed in, no Made in USA', year: '1966 (also fits 1969)', era: '1961 to 1970, reused ranges', image: impressedPhoto, alt: 'Serial 846395 pressed into a Gibson headstock', ownSchema: false, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'vintage' } },
   { n: '513053', chart: '#ink-stamp', name: 'Ink stamp on the headstock', year: '1955', era: '1953 to 1961', image: inkCloseUp, alt: 'Ink-stamped serial 513053 on a 1955 Les Paul Custom headstock', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'vintage' } },
   { n: 'A 34043', charts: [['#white-label', 'White label'], ['#a-prefix', 'A-prefix'], ['#reused', 'No prefix']], name: 'Number on an interior label', year: '1960', era: 'White label 1903 to 1947, A‑prefix 1947 to 1961, no prefix 1961 to 1970', image: orangeLabelPhoto, alt: 'Orange label with serial A 34043', ownSchema: false, preset: { where: 'label', family: 'vintage' } },
   { n: 'Z 1603 6', chart: '#fon', name: 'Factory Order Number on bare wood', year: '1952', era: '1902 to 1961', image: fonPhoto, alt: 'FON Z 1603 6 stamped on bare wood', ownSchema: false, preset: {} },
-  { n: '745104', chart: '#norlin', name: 'Pressed in, with Made in USA', year: '1970 to 1972', era: '1970 to 1975', image: usaCloseUp, alt: 'Serial 745104 with Made in USA pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
+  { n: '80483613', charts: [['#norlin', 'Six digits'], ['#modern', 'Eight digits']], name: 'Pressed in, with Made in USA', year: '1983', era: 'Six digits 1970 to 1975, eight digits since 1977', image: madeInUsaCloseUp, alt: 'Serial 80483613 with Made in U.S.A. pressed in below it on a Les Paul Custom headstock', ownSchema: true, preset: {} },
   { n: 'A 006875', chart: '#letter-prefix', name: 'Impressed with a letter prefix', year: '1973 to 1975', era: '1970 to 1975', image: aPrefixCloseUp, alt: 'Impressed serial A006875 with Made in U.S.A. pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
   { n: '00115029', chart: '#decal-prefixes', name: 'Gold decal serial', year: '1976', era: '1975 to 1977', image: decalCloseUp, alt: 'Gold decal serial 00115029 on a Les Paul Custom headstock', ownSchema: true, preset: { how: 'decal' } },
-  { n: '80483613', chart: '#modern', name: 'Eight-digit date code', year: '1983', era: '1977 to today', image: madeInUsaCloseUp, alt: 'Eight-digit serial 80483613 with Made in U.S.A. pressed in below it on a Les Paul Custom headstock', ownSchema: true, preset: {} },
+  { n: '81006505', chart: '#modern', name: 'Eight-digit date code', year: '1986', era: '1977 to today', image: modernCloseUp, alt: 'Eight-digit serial 81006505 on a J-200 headstock', ownSchema: true, preset: {} },
   { n: 'CS62763', chart: '#format-cs-prefix', name: 'Custom Shop CS prefix', year: 'Year ends in 6', usedOn: 'Custom Shop models', image: csCloseUp, alt: 'CS62763 Custom Shop serial on a Les Paul Custom headstock', ownSchema: true, preset: {} },
   { n: '9 3681', chart: '#format-historic', name: 'Historic Les Paul reissue', year: '1959 reissue, year ends in 3', usedOn: 'Historic Les Pauls', image: historicCloseUp, alt: 'Historic Les Paul reissue serial 9 3681', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-reissue' } },
   { n: '001282', chart: '#format-impressed-reissues', name: 'Impressed Historic reissue', year: '2000, 2010 or 2020', usedOn: 'SG, Firebird and other reissues', image: impressedHistoricCloseUp, alt: 'Serial 001282 pressed into the headstock of a Gibson SG reissue', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'sg-reissue' } },
