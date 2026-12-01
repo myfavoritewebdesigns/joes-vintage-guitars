@@ -13,6 +13,7 @@ import doubleRingButtons from '../assets/tuners/gibson-double-ring-kluson-button
 import wafflebackTuners from '../assets/tuners/1972-gibson-sg-custom-waffleback-klusons.jpg';
 import sealfastTuners from '../assets/tuners/gibson-kluson-sealfast-tuners.jpg';
 import groverTuners from '../assets/tuners/1959-gibson-es-355-grover-rotomatics.jpg';
+import flipOutTuners from '../assets/blog/norlin-les-paul-custom-year-guide/1983-gibson-les-paul-custom-flip-out-tuners.jpg';
 
 const title = 'Gibson Tuner Dating Guide: Kluson, Grover And More';
 const description = 'Date a vintage Gibson by its tuners: single-line and double-line Klusons, one or two button rings, Gibson Deluxe stamps, wafflebacks and Grovers.';
@@ -119,7 +120,7 @@ const schema = {
       publisher: { '@type': 'Organization', name: 'Joe’s Vintage Guitars', url: 'https://www.joesvintageguitarsaz.com/' },
       image: shareImageUrl,
       datePublished: '2026-09-09',
-      dateModified: '2026-09-15',
+      dateModified: '2026-12-01',
     },
     {
       '@type': 'BreadcrumbList', itemListElement: [
@@ -158,7 +159,7 @@ const schema = {
             <p class="tuner-lede">Compare real Kluson, Gibson Deluxe, waffleback, Sealfast and Grover tuners, then check the button and mounting evidence to see whether the hardware fits the guitar.</p>
         <p class="jvg-guide-context">I explain how hardware supports a date in <a class="underline underline-offset-4" href="/how-old-is-my-guitar/">how to find a guitar's age</a>.</p>
             <a class="tuner-hero__jump" href="#tuner-chart">Jump Straight To The Tuner Chart</a>
-            <p class="tuner-byline">By <a href="https://www.joesvintageguitarsaz.com/about-me/">Joe Dampt</a> · Updated September 9, 2026</p>
+            <p class="tuner-byline">By <a href="https://www.joesvintageguitarsaz.com/about-me/">Joe Dampt</a> · Updated December 1, 2026</p>
           </div>
           <aside class="tuner-read-card" aria-labelledby="read-tuner-title">
             <img {...{ ...shareImage.attributes, sizes: TUNER_HERO }} src={shareImage.src} alt="Double-line Kluson Deluxe tuners on a vintage Gibson ES-335" loading="eager" fetchpriority="high" />
@@ -293,6 +294,18 @@ const schema = {
           <h2>Gibson Tuners After The Mid-1970s</h2>
           <p>There isn’t one factory-wide tuner timeline for late-1970s and early-1980s Gibsons. Gibson used model-dependent combinations of Gibson-branded enclosed tuners supplied by Schaller, Grover Rotomatics and remaining Kluson-style units. Some Gibson-branded Schallers have a flower or leaf motif, while other enclosed versions use a plainer casing.</p>
           <p>Read the maker mark, country stamp, mounting screw position, bushing and footprint before assigning a date. Reverse Firebirds are another separate family: the 1963 to 1965 reverse models used rear-projecting planetary banjo-style tuners, while the later non-reverse guitars used conventional tuners. See the <a href="https://www.joesvintageguitarsaz.com/post/gibson-firebird-history-authentication-value/">Gibson Firebird guide</a> for that model-specific construction.</p>
+          <article class="tuner-era tuner-era--portrait" id="flip-out-tuners">
+            <TunerPhoto src={flipOutTuners} id="flip-out-tuners-photo" title="Early 1980s: Flip-Out Crank Tuners" alt="Three gold flip-out crank tuners with their winding levers open on the headstock of a 1983 Gibson Les Paul Custom" caption="Flip-out crank tuners on a 1983 Les Paul Custom with the winding levers open. Each lever turns on a small pin near the edge of the metal button." sizes={ERA_NARROW} />
+            <div class="tuner-era__copy">
+              <p class="tuner-era__period">Early 1980s Examples</p>
+              <h3>Flip-Out Crank Tuners</h3>
+              <p>Some early-1980s Gibsons have a small winding lever built into each metal tuner button. The lever flips out so you can wind a string quickly by hand, then folds away when you’re done.</p>
+              <p>Gibson’s 1980 catalog names Crank tuner buttons in its Les Paul Custom specifications. The <a href="/post/norlin-les-paul-custom-year-guide/#les-paul-custom-tuners">Les Paul Custom guide</a> shows them beside the other tuners found on that model.</p>
+              <h4>Flip-Out Identification Clues</h4>
+              <ul><li>Metal keystone button</li><li>Small pivot pin near the edge</li><li>Folding lever with a round handle</li></ul>
+              <p class="tuner-era__note"><strong>Dating limit:</strong> The levers support an early-1980s date, although a tuner set can be moved to another guitar. Check the mounting holes, serial number and pot codes too. I see a lot of these with broken parts, so go easy on the levers and leave them folded for everyday tuning.</p>
+            </div>
+          </article>
         </section>
 
         <section class="tuner-section" id="original-or-replacement">
@@ -400,6 +413,7 @@ const schema = {
   .tuner-era ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
   .tuner-era li { border: 1px solid var(--color-rule); border-radius: 999px; background: var(--color-cream); padding: .35rem .7rem; color: #4d4039; font-size: .8rem; font-weight: 700; }
   .tuner-era__note { margin: 1.2rem 0 0; border-left: 3px solid var(--color-gold); padding: .7rem 0 .7rem 1rem; color: #5f5149; font-size: .92rem; line-height: 1.65; }
+  .tuner-era--portrait :global(.serial-photo-link img) { aspect-ratio: auto; }
   .tuner-photo-grid, .tuner-combination-grid, .tuner-check-grid, .tuner-related-grid { display: grid; gap: 1rem; margin-top: 1.5rem; }
   .tuner-combination-grid > div, .tuner-check-grid > div { border: 1px solid var(--color-rule); border-radius: .75rem; background: var(--color-cream); padding: 1.2rem; }
   .tuner-combination-grid h3 { margin: 0 0 .55rem; font-family: var(--font-display); font-size: 1.3rem; }
@@ -434,6 +448,9 @@ const schema = {
     .tuner-era { grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .9fr); gap: 2.5rem; }
     .tuner-era:nth-child(even) :global(.tuner-photo) { order: 2; }
     .tuner-era:nth-child(even) .tuner-era__copy { order: 1; }
+    .tuner-section > .tuner-era--portrait { grid-template-columns: minmax(0, .9fr) minmax(18rem, 1.25fr); }
+    .tuner-section > .tuner-era--portrait :global(.tuner-photo) { order: 0; }
+    .tuner-section > .tuner-era--portrait .tuner-era__copy { order: 1; }
   }
   @media (min-width: 1024px) {
     .tuner-hero { padding-top: 18rem; padding-bottom: 4rem; }
