@@ -4,6 +4,7 @@ import '../styles/gibson-serial-lookup.css';
 import SerialPhotos from '../components/SerialPhotos.astro';
 import GibsonYearChecks from '../components/GibsonYearChecks.astro';
 import { versionedScript } from '../lib/script-version';
+import { partPhotos } from '../cross-check-photos';
 import SerialGuideLinks from '../components/SerialGuideLinks.astro';
 import SerialCrossCheckHub from '../components/SerialCrossCheckHub.astro';
 import { imageLicense } from '../config/site';
@@ -34,16 +35,6 @@ import orangeLabelPhoto from '../assets/serial-photos/gibson-a-prefix-serial-num
 import whiteLabelPhoto from '../assets/serial-photos/gibson-white-label-serial-number-scaled.jpg';
 import fonPhoto from '../assets/serial-photos/gibson-factory-order-number-ink-stamp-bare-wood.jpg';
 // Cross-check card thumbnails: each guide's own main photo.
-import potsPhoto from '../assets/pots/gibson-1969-cts-pot-code.jpg';
-import knobsPhoto from '../assets/knobs/1956-gibson-les-paul-bonnet-knob.jpg';
-import tunersPhoto from '../assets/tuners/1966-gibson-es-335-double-line-klusons.jpg';
-import logoPhoto from '../assets/logos/2000-gibson-logo-modern-logo.jpg';
-import pickupsPhoto from '../assets/blog/gibson-paf-patent-number-pickup-guide/gibson-paf-sticker-oxidized-solder-joints.jpg';
-import neckPhoto from '../assets/features-hardware/Gibson-one-piece-mahogany-neck.jpg';
-import volutePhoto from '../assets/features-hardware/gibson-sg-custom-volute-1972-scaled.jpg';
-import bridgePhoto from '../assets/features-hardware/gibson-es-335-tune-o-matic-and-stop-bar-tailpiece-scaled.jpg';
-import casesPhoto from '../assets/blog/1956-les-paul-goldtop-authentication-guide/1956-gibson-lifton-california-girl-case-1024x683.jpg';
-import physicalPhoto from '../assets/features-hardware/gibson-nickel-hardware-1962-gibson-sg-standard-scaled.jpg';
 
 const siteUrl = 'https://www.joesvintageguitarsaz.com';
 const canonicalUrl = `${siteUrl}/how-to-read-gibson-serial-numbers/`;
@@ -106,16 +97,12 @@ const lookupPhotoSources: Record<string, [ImageMetadata, string]> = {
   lePrefix: [leCloseUp, 'Serial LE890141 with Made in U.S.A. pressed into a black Les Paul headstock'],
   aPrefix: [aPrefixCloseUp, 'Impressed serial A006875 with Made in U.S.A. pressed in below it'],
 };
-const crossCheckSources: Record<string, ImageMetadata> = {
-  pots: potsPhoto, knobs: knobsPhoto, tuners: tunersPhoto, logo: logoPhoto, pickups: pickupsPhoto,
-  neck: neckPhoto, volute: volutePhoto, bridge: bridgePhoto, cases: casesPhoto, physical: physicalPhoto,
-};
 const lookupPhotos = {
   photos: Object.fromEntries(await Promise.all(Object.entries(lookupPhotoSources).map(async ([key, [image, alt]]) => {
     const built = await getImage({ src: image, width: Math.min(720, image.width), format: 'webp', quality: 82 });
     return [key, [built.src, alt]];
   }))),
-  xc: Object.fromEntries(await Promise.all(Object.entries(crossCheckSources).map(async ([key, image]) => {
+  xc: Object.fromEntries(await Promise.all(Object.entries(partPhotos).map(async ([key, image]) => {
     const built = await getImage({ src: image, width: 560, height: 373, fit: 'cover', format: 'webp', quality: 78 });
     return [key, built.src];
   }))),
