@@ -1,4 +1,4 @@
-// Pop-ups for the "Narrow Down The Year" guitar (src/components/GibsonYearChecks.astro). Every check is already
+// Pop-ups for the worked-example guitar (src/components/GibsonYearChecks.astro). Every check is already
 // written out in the page; hovering, focusing or tapping a spot shows its photo and headline over the guitar.
 (() => {
   const root = document.getElementById('narrow-the-year');

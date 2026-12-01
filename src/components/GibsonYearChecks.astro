@@ -1,5 +1,5 @@
 ---
-// "Narrow Down The Year" section on the Gibson serial lookup page: Joe's 1966 ES-335 (serial 846395, which fits
+// Worked-example section on the Gibson serial lookup page: Joe's 1966 ES-335 (serial 846395, which fits
 // 1966 or 1969) with a hover/tap spot for each feature that settles it. All text and photos are in the page;
 // public/scripts/gibson-year-checks.js only adds the pop-ups. Styles: src/styles/gibson-serial-lookup.css (.yc).
 import { getImage } from 'astro:assets';
@@ -68,8 +68,8 @@ const checks = [
 
 <section id="narrow-the-year" class="gsl yc scroll-mt-5 bg-ink py-14 text-paper lg:py-16" aria-labelledby="narrow-the-year-heading" tabindex="-1">
   <div class="mx-auto max-w-[88rem] px-5 lg:px-10">
-    <p class="eyebrow">Beyond The Serial Number</p>
-    <h2 id="narrow-the-year-heading" class="section-title">Narrow Down The Year With The Rest Of The Guitar</h2>
+    <p class="eyebrow">Cross-Checking In Practice</p>
+    <h2 id="narrow-the-year-heading" class="section-title">Worked Example: Is This ES-335 From 1966 Or 1969?</h2>
     <div class="yc__intro">
       <img src={serial.src} width={360} height={240} alt="Serial number 846395 pressed into the back of the ES-335 headstock" loading="lazy" decoding="async" />
       <p>The serial number on this ES-335, <strong>846395</strong>, corresponds to either <strong>1966 or 1969</strong>. Hover over or tap the numbered spots to see the five features that point to 1966.</p>

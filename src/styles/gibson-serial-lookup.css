@@ -184,7 +184,7 @@
 }
 .gsl .xc__models { margin: 1.1rem 0 0; font-size: .92rem; color: #4a3828; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
 .gsl .xc__help { margin: .8rem 0 0; font-size: .92rem; color: #4a3828; }
-/* "Narrow Down The Year": Joe's 1966 ES-335 with a spot per check (GibsonYearChecks.astro). */
+/* Worked example: Joe's 1966 ES-335 with a spot per check (GibsonYearChecks.astro). */
 .gsl.yc:focus { outline: none; }
 .gsl.yc .section-title { color: #fff; }
 .gsl .yc__intro { display: flex; align-items: center; gap: 1.1rem; max-width: 52rem; margin: 1.4rem 0 2.6rem; }
