@@ -125,21 +125,21 @@ const guitarMap = await getImage({ src: byrdlandMap, width: 512, widths: [256, 3
 // "Know your format" gallery. Tapping a card runs that number with these answers pre-filled.
 // `year` is what the lookup returns for that exact number (846395 is the one exception: the number fits two
 // years and Joe dated this guitar to 1966). `era` is when the format was used; formats with no printed range
-// say what they were `usedOn` instead.
+// say what they were `usedOn` instead. `chart` is the chart that format is read with.
 // The three serial-photos originals already carry their ImageObject in the chart sections below.
 const formatExamples = [
-  { n: '846395', name: 'Pressed into the wood', year: '1966 (also fits 1969)', era: '1961 to 1970, reused ranges', image: impressedPhoto, alt: 'Serial 846395 pressed into a Gibson headstock', ownSchema: false, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'vintage' } },
-  { n: '513053', name: 'Ink stamp on the headstock', year: '1955', era: '1953 to 1961', image: inkCloseUp, alt: 'Ink-stamped serial 513053 on a 1955 Les Paul Custom headstock', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'vintage' } },
-  { n: 'A 34043', name: 'A-prefix on an interior label', year: '1960', era: '1947 to 1961', image: orangeLabelPhoto, alt: 'Orange label with serial A 34043', ownSchema: false, preset: { where: 'label', family: 'vintage' } },
-  { n: 'Z 1603 6', name: 'Factory Order Number on bare wood', year: '1952', era: '1902 to 1961', image: fonPhoto, alt: 'FON Z 1603 6 stamped on bare wood', ownSchema: false, preset: {} },
-  { n: '745104', name: 'Pressed in, with Made in USA', year: '1970 to 1972', era: '1970 to 1975', image: usaCloseUp, alt: 'Serial 745104 with Made in USA pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
-  { n: 'A 006875', name: 'Impressed with a letter prefix', year: '1973 to 1975', era: '1970 to 1975', image: aPrefixCloseUp, alt: 'Impressed serial A006875 with Made in U.S.A. pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
-  { n: '00115029', name: 'Gold decal serial', year: '1976', era: '1975 to 1977', image: decalCloseUp, alt: 'Gold decal serial 00115029 on a Les Paul Custom headstock', ownSchema: true, preset: { how: 'decal' } },
-  { n: '80483613', name: 'Eight-digit date code', year: '1983', era: '1977 to today', image: madeInUsaCloseUp, alt: 'Eight-digit serial 80483613 with Made in U.S.A. pressed in below it on a Les Paul Custom headstock', ownSchema: true, preset: {} },
-  { n: 'CS62763', name: 'Custom Shop CS prefix', year: 'Year ends in 6', usedOn: 'Custom Shop models', image: csCloseUp, alt: 'CS62763 Custom Shop serial on a Les Paul Custom headstock', ownSchema: true, preset: {} },
-  { n: '9 3681', name: 'Historic Les Paul reissue', year: '1959 reissue, year ends in 3', usedOn: 'Historic Les Pauls', image: historicCloseUp, alt: 'Historic Les Paul reissue serial 9 3681', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-reissue' } },
-  { n: '001282', name: 'Impressed Historic reissue', year: '2000, 2010 or 2020', usedOn: 'SG, Firebird and other reissues', image: impressedHistoricCloseUp, alt: 'Serial 001282 pressed into the headstock of a Gibson SG reissue', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'sg-reissue' } },
-  { n: '060187', name: 'Les Paul Classic', year: '2006', era: '1989 to 2014', image: classicCloseUp, alt: 'Les Paul Classic serial 060187', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-classic' } },
+  { n: '846395', chart: '#reused', name: 'Pressed into the wood', year: '1966 (also fits 1969)', era: '1961 to 1970, reused ranges', image: impressedPhoto, alt: 'Serial 846395 pressed into a Gibson headstock', ownSchema: false, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'vintage' } },
+  { n: '513053', chart: '#ink-stamp', name: 'Ink stamp on the headstock', year: '1955', era: '1953 to 1961', image: inkCloseUp, alt: 'Ink-stamped serial 513053 on a 1955 Les Paul Custom headstock', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'vintage' } },
+  { n: 'A 34043', chart: '#a-prefix', name: 'A-prefix on an interior label', year: '1960', era: '1947 to 1961', image: orangeLabelPhoto, alt: 'Orange label with serial A 34043', ownSchema: false, preset: { where: 'label', family: 'vintage' } },
+  { n: 'Z 1603 6', chart: '#fon', name: 'Factory Order Number on bare wood', year: '1952', era: '1902 to 1961', image: fonPhoto, alt: 'FON Z 1603 6 stamped on bare wood', ownSchema: false, preset: {} },
+  { n: '745104', chart: '#norlin', name: 'Pressed in, with Made in USA', year: '1970 to 1972', era: '1970 to 1975', image: usaCloseUp, alt: 'Serial 745104 with Made in USA pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
+  { n: 'A 006875', chart: '#letter-prefix', name: 'Impressed with a letter prefix', year: '1973 to 1975', era: '1970 to 1975', image: aPrefixCloseUp, alt: 'Impressed serial A006875 with Made in U.S.A. pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
+  { n: '00115029', chart: '#decal-prefixes', name: 'Gold decal serial', year: '1976', era: '1975 to 1977', image: decalCloseUp, alt: 'Gold decal serial 00115029 on a Les Paul Custom headstock', ownSchema: true, preset: { how: 'decal' } },
+  { n: '80483613', chart: '#modern', name: 'Eight-digit date code', year: '1983', era: '1977 to today', image: madeInUsaCloseUp, alt: 'Eight-digit serial 80483613 with Made in U.S.A. pressed in below it on a Les Paul Custom headstock', ownSchema: true, preset: {} },
+  { n: 'CS62763', chart: '#format-cs-prefix', name: 'Custom Shop CS prefix', year: 'Year ends in 6', usedOn: 'Custom Shop models', image: csCloseUp, alt: 'CS62763 Custom Shop serial on a Les Paul Custom headstock', ownSchema: true, preset: {} },
+  { n: '9 3681', chart: '#format-historic', name: 'Historic Les Paul reissue', year: '1959 reissue, year ends in 3', usedOn: 'Historic Les Pauls', image: historicCloseUp, alt: 'Historic Les Paul reissue serial 9 3681', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-reissue' } },
+  { n: '001282', chart: '#format-impressed-reissues', name: 'Impressed Historic reissue', year: '2000, 2010 or 2020', usedOn: 'SG, Firebird and other reissues', image: impressedHistoricCloseUp, alt: 'Serial 001282 pressed into the headstock of a Gibson SG reissue', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'sg-reissue' } },
+  { n: '060187', chart: '#format-classic', name: 'Les Paul Classic', year: '2006', era: '1989 to 2014', image: classicCloseUp, alt: 'Les Paul Classic serial 060187', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-classic' } },
 ];
 
 const schema = {
@@ -300,37 +300,21 @@ const schema = {
       </section>
 
       <section id="serial-formats" class="gsl border-b border-rule bg-cream py-14 lg:py-16" aria-labelledby="serial-formats-heading">
+        <span id="digit-count-formats" class="legacy-anchor" aria-hidden="true"></span>
         <div class="mx-auto max-w-[88rem] px-5 lg:px-10">
           <p class="eyebrow">Know Your Format</p>
           <h2 id="serial-formats-heading" class="section-title">Gibson Serial Formats, With Real Examples</h2>
-          <p class="mt-4 max-w-3xl text-lg text-ink/70">Find the photo that looks like yours and tap it to run that example through the lookup.</p>
+          <p class="mt-4 max-w-3xl text-lg text-ink/70">Find the photo that looks like yours, then tap it to run that example through the lookup or jump to its chart.</p>
           <div class="ex-grid mt-8">
             {formatExamples.map((example) => (
-              <button type="button" class="ex" data-try={example.n} data-preset={JSON.stringify(example.preset)}>
+              <div class="ex">
+              <button type="button" class="ex__try" data-try={example.n} data-preset={JSON.stringify(example.preset)}>
                 <LicensedImage src={example.image} alt={example.alt} emitSchema={example.ownSchema} widths={[360, 720]} sizes="(max-width: 639px) calc(100vw - 40px), 320px" />
                 <span class="ex__body"><span class="ex__num">{example.n}</span><span class="ex__name">{example.name}</span><span class="ex__year"><b>This example:</b> {example.year}</span><span class="ex__era"><b>{example.era ? 'Format used:' : 'Used on:'}</b> {example.era ?? example.usedOn}</span><span class="ex__cta">Try this example →</span></span>
               </button>
+              <a class="ex__chart" href={example.chart} aria-label={`Jump to the chart: ${example.name}`}>Jump to the chart ↓</a>
+              </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="digit-count-formats" class="border-b border-rule bg-cream py-8" aria-labelledby="digit-count-heading">
-        <div class="mx-auto grid max-w-[88rem] gap-6 px-5 lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-center lg:px-10">
-          <div>
-            <p class="eyebrow">Quick Format Guide</p>
-            <h2 id="digit-count-heading" class="font-display text-3xl leading-tight text-wine-dark">Find Your Format By Digit Count</h2>
-          </div>
-          <div class="table-card">
-            <table class="dense-table">
-              <thead><tr><th>Number</th><th>Likely Systems</th><th>Compare</th></tr></thead>
-              <tbody>
-                <tr><td data-label="Number">3 to 6 digits</td><td data-label="Likely Systems">Vintage labels, FONs, ink stamps and reused ranges</td><td class="format-compare-actions" data-label="Compare"><a class="format-compare-link" href="#fon">Vintage Charts</a></td></tr>
-                <tr><td data-label="Number">8 digits</td><td data-label="Likely Systems">1970s decals or modern date codes</td><td class="format-compare-actions" data-label="Compare"><a class="format-compare-link" href="#norlin">Decals</a><a class="format-compare-link" href="#modern">Modern</a></td></tr>
-                <tr><td data-label="Number">9 digits</td><td data-label="Likely Systems">Modern batch or 2014 to mid-2019 model-year format</td><td class="format-compare-actions" data-label="Compare"><a class="format-compare-link" href="#modern">9-Digit Charts</a></td></tr>
-                <tr><td data-label="Number">Letter prefixes</td><td data-label="Likely Systems">A-prefix, 1970s letter stamps, FON, Custom Shop or special formats</td><td class="format-compare-actions" data-label="Compare"><a class="format-compare-link" href="#a-prefix">A-Prefix</a><a class="format-compare-link" href="#letter-prefix">1970s Letters</a><a class="format-compare-link" href="#special">Special Formats</a></td></tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </section>
@@ -466,7 +450,7 @@ const schema = {
               <SerialPhotos section="norlin" />
               <div class="grid gap-5 xl:grid-cols-2">
                 <div class="table-card"><h4>Impressed Serials</h4><table><thead><tr><th>Serial block</th><th>Possible year(s)</th></tr></thead><tbody><tr><td data-label="Serial Block">000001 to 099999</td><td data-label="Possible Year(s)">1970 transition / 1973</td></tr><tr><td data-label="Serial Block">100000 to 199999</td><td data-label="Possible Year(s)">1970 to 1975</td></tr><tr><td data-label="Serial Block">200000 to 299999</td><td data-label="Possible Year(s)">1973 to 1975</td></tr><tr><td data-label="Serial Block">300000 to 599999</td><td data-label="Possible Year(s)">1974 to 1975</td></tr><tr><td data-label="Serial Block">600000 to 699999</td><td data-label="Possible Year(s)">1970 to 72 or 1974 to 75</td></tr><tr><td data-label="Serial Block">700000 to 799999</td><td data-label="Possible Year(s)">1970 to 1972</td></tr><tr><td data-label="Serial Block">800000 to 899999</td><td data-label="Possible Year(s)">1973 to 1975</td></tr><tr><td data-label="Serial Block">900000 to 999999</td><td data-label="Possible Year(s)">1970 to 1972</td></tr></tbody></table></div>
-                <div class="table-card"><h4>Eight-Digit Decal Prefixes</h4><table><thead><tr><th>Prefix</th><th>Year</th><th>Look for</th></tr></thead><tbody><tr><td data-label="Prefix">99</td><td data-label="Year">1975</td><td data-label="Look For">Decal</td></tr><tr><td data-label="Prefix">00</td><td data-label="Year">1976</td><td data-label="Look For">Decal</td></tr><tr><td data-label="Prefix">06</td><td data-label="Year">1977</td><td data-label="Look For">Decal</td></tr></tbody></table><p class="p-4 text-sm text-ink/60">A 99-prefix can resemble a 1990s modern number. The physical decal is the deciding clue.</p></div>
+                <div id="decal-prefixes" class="table-card scroll-mt-5"><h4>Eight-Digit Decal Prefixes</h4><table><thead><tr><th>Prefix</th><th>Year</th><th>Look for</th></tr></thead><tbody><tr><td data-label="Prefix">99</td><td data-label="Year">1975</td><td data-label="Look For">Decal</td></tr><tr><td data-label="Prefix">00</td><td data-label="Year">1976</td><td data-label="Look For">Decal</td></tr><tr><td data-label="Prefix">06</td><td data-label="Year">1977</td><td data-label="Look For">Decal</td></tr></tbody></table><p class="p-4 text-sm text-ink/60">A 99-prefix can resemble a 1990s modern number. The physical decal is the deciding clue.</p></div>
               </div>
               <div id="letter-prefix" class="table-card mt-5 scroll-mt-5"><h4>1970s Letter Prefixes</h4><table><thead><tr><th>Number starts with</th><th>Possible year(s)</th></tr></thead><tbody><tr><td data-label="Number Starts With">LE + six digits</td><td data-label="Possible Year(s)">1970 to 1975, on reissue models</td></tr><tr><td data-label="Number Starts With">A + six digits</td><td data-label="Possible Year(s)">1973 to 1975</td></tr><tr><td data-label="Number Starts With">B + six digits</td><td data-label="Possible Year(s)">1974 to 1975</td></tr><tr><td data-label="Number Starts With">C, D, E or F + six digits</td><td data-label="Possible Year(s)">1974 to 1975</td></tr></tbody></table><p class="p-4 text-sm text-ink/60">These letter stamps are pressed into the back of the headstock with “Made in USA” underneath, just like the plain six-digit numbers, and only a small share of guitars got one. Some charts list C through F as 1975 only.</p></div>
               <div class="mt-5"><SerialPhotos section="letter-prefix" /></div>

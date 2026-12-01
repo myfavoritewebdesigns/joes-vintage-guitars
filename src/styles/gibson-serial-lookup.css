@@ -236,8 +236,12 @@
 }
 /* Twelve cards: three rows of four, or six rows of two on phones, so no row is left short. */
 .gsl .ex-grid { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.gsl .ex { text-align: left; background: #fff; border: 1px solid var(--rule); border-radius: 1rem; overflow: hidden; padding: 0; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
-.gsl .ex:hover, .gsl .ex:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(62,42,20,.16); outline: none; }
+.gsl .ex { background: #fff; border: 1px solid var(--rule); border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.gsl .ex:hover, .gsl .ex:focus-within { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(62,42,20,.16); }
+.gsl .ex__try { flex: 1; display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.gsl .ex__chart { display: block; padding: .65rem .95rem; border-top: 1px solid var(--rule); background: var(--cream); color: var(--wine-dark); font-size: .85rem; font-weight: 800; text-decoration: none; }
+.gsl .ex__chart:hover { background: var(--gold-light); }
+.gsl .ex__try:focus-visible, .gsl .ex__chart:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
 .gsl .ex img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .gsl .ex__body { flex: 1; padding: .8rem .95rem 1rem; display: grid; grid-template-rows: auto auto auto auto 1fr; gap: .2rem; }
 .gsl .ex__num { font-family: var(--mono); font-weight: 800; letter-spacing: .08em; font-size: 1.15rem; color: var(--ink); }
@@ -252,7 +256,8 @@
   .gsl .ex__num { font-size: .95rem; letter-spacing: .04em; }
   .gsl .ex__name { font-size: .9rem; line-height: 1.25; }
   .gsl .ex__year { font-size: .84rem; }
-  .gsl .ex__era, .gsl .ex__cta { font-size: .75rem; }
+  .gsl .ex__era, .gsl .ex__cta, .gsl .ex__chart { font-size: .75rem; }
+  .gsl .ex__chart { padding: .6rem .65rem; }
 }
 @media (max-width: 680px) {
   .gsl .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
