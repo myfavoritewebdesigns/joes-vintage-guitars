@@ -1,9 +1,11 @@
 ---
+import { HARDWARE_TWO } from "./gibson-photo-sizes";
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { imageOrigin, imageLicense } from '../config/image-license';
 
 interface Props {
+  sizes?: string;
   src: ImageMetadata;
   id: string;
   title: string;
@@ -11,7 +13,7 @@ interface Props {
   caption: string;
 }
 
-const { src, id, title, alt, caption } = Astro.props;
+const { sizes = HARDWARE_TWO, src, id, title, alt, caption } = Astro.props;
 const displayWidth = Math.min(src.width, 1080);
 const responsiveWidths = [...new Set([480, 720, 1080, 1440].filter(width => width < displayWidth).concat(displayWidth))].sort((a, b) => a - b);
 const photo = await getImage({ src, width: displayWidth, widths: responsiveWidths, format: 'webp', quality: 86 });
@@ -42,10 +44,9 @@ const schema = {
     aria-describedby={`${id}-caption`}
   >
     <img
-      {...photo.attributes}
+      {...{ ...photo.attributes, sizes }}
       src={photo.src}
       srcset={photo.srcSet.attribute}
-      sizes="(max-width: 799px) calc(100vw - 40px), 560px"
       alt={alt}
       loading="lazy"
       decoding="async"

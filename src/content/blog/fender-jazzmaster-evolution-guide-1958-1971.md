@@ -66,7 +66,7 @@ Body dimensions remained essentially constant throughout 1958 to 1971. The body 
 
 ### Standard Finish
 
-The standard production finish throughout the entire run was **3-color sunburst**, yellow center transitioning to orange then dark brown/black at the edges. The sunburst received the gold anodized aluminum guard on the earliest examples and the tortoiseshell guard from mid-1959 onward; the white guard is the custom color pairing, not the sunburst one (see Section 04). Custom colors were available at an additional charge of 5% over list price; these are covered in detail in Section 05.
+The standard production finish throughout the entire run was **3-color sunburst**, yellow center transitioning to orange then dark brown/black at the edges. The sunburst received the gold anodized aluminum guard on the earliest examples and the tortoiseshell guard from mid-1959 onward; the white guard is the custom color pairing, not the sunburst one (see Section 4). Custom colors were available at an additional charge of 5% over list price; these are covered in detail in Section 5.
 
 The finish medium was **nitrocellulose lacquer** throughout the pre-CBS era. CBS-era guitars transitioned to **polyester finish** starting approximately 1967 to 1968. Poly finishes are thicker, more resistant to checking, and have a distinctly different aging character than nitro, a meaningful dating and authenticity indicator.
 
@@ -236,7 +236,7 @@ In mid-to-late 1959, Fender replaced the gold anodized guard with a **4-layer ce
 
 Celluloid is notorious for its instability: it shrinks, warps, and can become brittle over 60+ years. Original celluloid guards are frequently cracked, warped, or have shrunk noticeably. This is period-authentic behavior, not a quality flaw. The guard changed from **nine screws** (gold guard era) to **thirteen screws** from 1959 onward, as Fender added screws to combat the celluloid's tendency to warp.
 
-An important exception: **custom color guitars** received white celluloid pickguards (not tortoiseshell) when the tortoiseshell era began. See Section 05 for the full custom color / pickguard pairing reference.
+An important exception: **custom color guitars** received white celluloid pickguards (not tortoiseshell) when the tortoiseshell era began. See Section 5 for the full custom color / pickguard pairing reference.
 
 ### Era 3: Plastic Tortoiseshell (Late 1964 to 1971)
 
