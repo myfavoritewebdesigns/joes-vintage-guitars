@@ -68,3 +68,17 @@ Condition is the factor that moves a **Crestwood valuation** the most. Because t
 The market for vintage Epiphones is specific. Unlike a mass-produced modern guitar, a **vintage Crestwood valuation** takes knowing the 1960s Kalamazoo factory details and a physical inspection of the electronics and solder joints. Kalamazoo-era Epiphones were serialized alongside Gibsons, so our [Gibson serial number guide](/how-to-read-gibson-serial-numbers/) will get you to the year.
 
 If you are looking for an [**accurate appraisal for insurance**](/free-appraisal/) or are considering [**selling your vintage Epiphone**](/), leaning on forum hearsay or generic price guides often means leaving money on the table. The best way to know what your instrument is worth is to have it inspected by someone who knows the difference between a New York leftover and a Seth Lover original.
+
+## 5\. Guides To Other Vintage Epiphone Models
+
+Check the guitar’s physical evidence alongside its serial number. These guides cover what to look for on each model:
+
+- [Epiphone Casino authentication guide](/post/epiphone-casino-authentication-guide/): the hollow body and P-90s
+- [Epiphone Sorrento authentication guide](/post/epiphone-sorrento-authentication-guide/): the pickup layout and neck
+- [Epiphone Windsor authentication guide](/post/epiphone-windsor-authentication-guide/): the early and later electrical configurations
+- [Epiphone Emperor authentication guide](/post/epiphone-emperor-authentication-guide/): factory and construction checks
+- [Epiphone Deluxe authentication guide](/post/epiphone-deluxe-authentication-guide/): acoustic and electric distinctions
+- [Epiphone Triumph authentication guide](/post/epiphone-triumph-authentication-guide/): label and body comparisons
+- [Epiphone Broadway authentication guide](/post/epiphone-broadway-authentication-guide/): construction checks for when an acoustic and electric description disagree
+- [Epiphone Olympic authentication guide](/post/epiphone-olympic-authentication-guide/): the body types that share the name
+- [Epiphone Zephyr authentication guide](/post/epiphone-zephyr-authentication-guide/): pickup and factory checks
