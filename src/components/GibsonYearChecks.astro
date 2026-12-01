@@ -4,6 +4,7 @@
 // public/scripts/gibson-year-checks.js only adds the pop-ups. Styles: src/styles/gibson-serial-lookup.css (.yc).
 import { getImage } from 'astro:assets';
 import LicensedImage from './LicensedImage.astro';
+import { versionedScript } from '../lib/script-version';
 import guitarCutout from '../assets/serial-lookup/gibson-es-335-1966-year-check-map.webp';
 import serialPhoto from '../assets/serial-photos/1966-gibson-es-335-serial-number-close-up-scaled.jpg';
 import logo1966 from '../assets/serial-lookup/gibson-es-335-1966-logo-dot-over-i-close-up.jpg';
@@ -105,4 +106,4 @@ const checks = [
     <p class="yc__end">Parts get swapped and styles overlap, so don’t rely on one clue. Here the logo, tuners, knobs, bridge and neck all point to 1966. See the rest of this guitar in the <a href="/post/1966-gibson-es-335-authentication-guide/">1966 ES-335 guide</a>.</p>
   </div>
 </section>
-<script is:inline src="/scripts/gibson-year-checks.js" defer></script>
+<script is:inline src={versionedScript('/scripts/gibson-year-checks.js')} defer></script>
