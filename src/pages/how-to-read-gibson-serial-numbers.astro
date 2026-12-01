@@ -125,12 +125,13 @@ const guitarMap = await getImage({ src: byrdlandMap, width: 512, widths: [256, 3
 // "Know your format" gallery. Tapping a card runs that number with these answers pre-filled.
 // `year` is what the lookup returns for that exact number (846395 is the one exception: the number fits two
 // years and Joe dated this guitar to 1966). `era` is when the format was used; formats with no printed range
-// say what they were `usedOn` instead. `chart` is the chart that format is read with.
+// say what they were `usedOn` instead. `chart` is the chart that format is read with;
+// interior labels have two, so that card lists both in `charts`.
 // The three serial-photos originals already carry their ImageObject in the chart sections below.
 const formatExamples = [
-  { n: '846395', chart: '#reused', name: 'Pressed into the wood', year: '1966 (also fits 1969)', era: '1961 to 1970, reused ranges', image: impressedPhoto, alt: 'Serial 846395 pressed into a Gibson headstock', ownSchema: false, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'vintage' } },
+  { n: '846395', chart: '#reused', name: 'Pressed in, no Made in USA', year: '1966 (also fits 1969)', era: '1961 to 1970, reused ranges', image: impressedPhoto, alt: 'Serial 846395 pressed into a Gibson headstock', ownSchema: false, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'vintage' } },
   { n: '513053', chart: '#ink-stamp', name: 'Ink stamp on the headstock', year: '1955', era: '1953 to 1961', image: inkCloseUp, alt: 'Ink-stamped serial 513053 on a 1955 Les Paul Custom headstock', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'vintage' } },
-  { n: 'A 34043', chart: '#a-prefix', name: 'A-prefix on an interior label', year: '1960', era: '1947 to 1961', image: orangeLabelPhoto, alt: 'Orange label with serial A 34043', ownSchema: false, preset: { where: 'label', family: 'vintage' } },
+  { n: 'A 34043', charts: [['#white-label', 'White label'], ['#a-prefix', 'A-prefix']], name: 'Number on an interior label', year: '1960', era: 'White label 1903 to 1947, A‑prefix 1947 to 1961', image: orangeLabelPhoto, alt: 'Orange label with serial A 34043', ownSchema: false, preset: { where: 'label', family: 'vintage' } },
   { n: 'Z 1603 6', chart: '#fon', name: 'Factory Order Number on bare wood', year: '1952', era: '1902 to 1961', image: fonPhoto, alt: 'FON Z 1603 6 stamped on bare wood', ownSchema: false, preset: {} },
   { n: '745104', chart: '#norlin', name: 'Pressed in, with Made in USA', year: '1970 to 1972', era: '1970 to 1975', image: usaCloseUp, alt: 'Serial 745104 with Made in USA pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
   { n: 'A 006875', chart: '#letter-prefix', name: 'Impressed with a letter prefix', year: '1973 to 1975', era: '1970 to 1975', image: aPrefixCloseUp, alt: 'Impressed serial A006875 with Made in U.S.A. pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
@@ -312,7 +313,11 @@ const schema = {
                 <LicensedImage src={example.image} alt={example.alt} emitSchema={example.ownSchema} widths={[360, 720]} sizes="(max-width: 639px) calc(100vw - 40px), 320px" />
                 <span class="ex__body"><span class="ex__num">{example.n}</span><span class="ex__name">{example.name}</span><span class="ex__year"><b>This example:</b> {example.year}</span><span class="ex__era"><b>{example.era ? 'Format used:' : 'Used on:'}</b> {example.era ?? example.usedOn}</span><span class="ex__cta">Try this example →</span></span>
               </button>
-              <a class="ex__chart" href={example.chart} aria-label={`Jump to the chart: ${example.name}`}>Jump to the chart ↓</a>
+              <div class="ex__charts">
+                {example.charts
+                  ? example.charts.map(([href, label]) => <a class="ex__chart" href={href} aria-label={`Jump to the chart: ${label}`}>{label} ↓</a>)
+                  : <a class="ex__chart" href={example.chart} aria-label={`Jump to the chart: ${example.name}`}>Jump to the chart ↓</a>}
+              </div>
               </div>
             ))}
           </div>
