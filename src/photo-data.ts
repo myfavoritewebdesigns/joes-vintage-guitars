@@ -7,7 +7,7 @@ import inkFourDigit from './assets/serial-photos/1958-gibson-les-paul-junior-fou
 import impressed from './assets/serial-photos/1966-gibson-es-335-serial-number-close-up-scaled.jpg';
 import usa from './assets/serial-photos/gibson-waffleback-kluson-tuners-1972-sg-custom-scaled.jpg';
 import decal from './assets/serial-photos/1975-gibson-les-paul-custom-silkscreen-logo-gold-scaled.jpg';
-import modern from './assets/serial-photos/1986-j200-headstock-serial-81006505.jpg';
+import modern from './assets/serial-photos/gibson-les-paul-custom-serial-80483613-made-in-usa.jpg';
 import classic from './assets/serial-photos/les-paul-classic-ink-serial-number.jpg';
 import cs from './assets/serial-photos/les-paul-custom-cs-prefix-ink-stamp-serial.jpg';
 import historic from './assets/serial-photos/gibson-r-9-historic-ink-stamp-serial.jpg';
@@ -88,8 +88,8 @@ export const chartPhotos: Record<string, SerialPhoto[]> = {
       caption: 'A006875 has the letter A right in front of six digits, with “Made in U.S.A.” pressed in underneath. Check for that stamp before using the chart.' },
   ],
   modern: [{ image: modern, title: 'Eight-Digit Date Code',
-    alt: 'Gibson J-200 headstock with eight-digit serial 81006505 and Made in USA',
-    caption: '81006505 is an eight-digit example: digits 1 and 5 give 86, and digits 2 to 4 give day 100. On this J-200, that reads as 1986.' }],
+    alt: 'Gibson Les Paul Custom headstock with eight-digit serial 80483613 and Made in U.S.A. pressed in below it',
+    caption: '80483613 is an eight-digit example: digits 1 and 5 give 83, and digits 2 to 4 give day 048. On this Les Paul Custom, that reads as 1983.' }],
   'special-cs': [
     { image: cs, title: 'Custom Shop CS Prefix',
       alt: 'CS62763 serial on a Gibson Les Paul Custom headstock',
