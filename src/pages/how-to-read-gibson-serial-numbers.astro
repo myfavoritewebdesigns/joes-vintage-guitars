@@ -26,7 +26,7 @@ import csCloseUp from '../assets/serial-lookup/gibson-custom-shop-cs62763-serial
 import historicCloseUp from '../assets/serial-lookup/gibson-historic-reissue-serial-9-3681-close-up.jpg';
 import impressedHistoricCloseUp from '../assets/serial-lookup/gibson-historic-reissue-impressed-serial-001282-close-up.jpg';
 import modernCloseUp from '../assets/serial-lookup/gibson-eight-digit-serial-81006505-close-up.jpg';
-import madeInUsaCloseUp from '../assets/serial-lookup/gibson-les-paul-custom-serial-80483613-made-in-usa.jpg';
+import madeInUsaCloseUp from '../assets/serial-lookup/gibson-six-digit-serial-178000-made-in-usa-close-up.jpg';
 import leCloseUp from '../assets/serial-lookup/gibson-les-paul-le890141-serial-made-in-usa-close-up.jpg';
 import aPrefixCloseUp from '../assets/serial-lookup/gibson-impressed-a-prefix-serial-a006875-made-in-usa-close-up.jpg';
 import impressedPhoto from '../assets/serial-photos/1966-gibson-es-335-serial-number-close-up-scaled.jpg';
@@ -59,7 +59,7 @@ const organizationId = `${siteUrl}/#organization`;
 const locationPhotos = [
   { file: 'gibson-montana-gold-sj-200-9.jpg', alt: 'Gibson serial number on an interior paper label', title: 'Interior Label', copy: 'Look through the soundhole or f-hole. Note the label color and whether the number begins with a letter.' },
   { file: '1954-gibson-les-paul-goldtop.jpg', alt: 'Ink-stamped Gibson serial number on a headstock', title: 'Ink Stamp', copy: 'Common on 1950s solidbodies. The digits sit on top of the finish rather than being pressed into the wood.' },
-  { file: '1983-gibson-es-335-gold-hardware.jpg', alt: 'Gibson serial number pressed into the headstock wood', title: 'Pressed Into Wood', copy: 'Check whether “Made in USA” appears below it. That detail separates many 1960s and 1970s sequences.' },
+  { file: '1983-gibson-es-335-gold-hardware.jpg', alt: 'Gibson serial number pressed into the headstock wood', title: 'Pressed Into Wood', copy: 'The digits are dented into the wood and finished over, usually on the back of the headstock.' },
 ].map((photo) => {
   const src = `/images/gibson-serial/${photo.file}`;
   const contentUrl = `${siteUrl}${src}`;
@@ -96,7 +96,7 @@ const lookupPhotoSources: Record<string, [ImageMetadata, string]> = {
   impressed: [impressedPhoto, 'Serial 846395 pressed into the wood on the back of a Gibson ES-335 headstock'],
   ink: [inkCloseUp, 'Yellow ink serial 513053 on the back of a 1955 Les Paul Custom headstock'],
   decal: [decalCloseUp, 'Gold decal serial 00115029 on a red Les Paul Custom headstock'],
-  madeInUsa: [madeInUsaCloseUp, 'Serial 80483613 with Made in U.S.A. pressed into the back of a Gibson Les Paul Custom headstock'],
+  madeInUsa: [madeInUsaCloseUp, 'Six-digit serial 178000 with Made in U.S.A. pressed in below it on the back of a Gibson headstock'],
   orange: [orangeLabelPhoto, 'Orange oval Gibson label with serial A 34043'],
   white: [whiteLabelPhoto, 'White oval Gibson label seen through the soundhole'],
   fon: [fonPhoto, 'Factory Order Number Z 1603 6 stamped on bare wood inside the body'],
@@ -127,14 +127,14 @@ const guitarMap = await getImage({ src: byrdlandMap, width: 512, widths: [256, 3
 // `year` is what the lookup returns for that exact number (846395 is the one exception: the number fits two
 // years and Joe dated this guitar to 1966). `era` is when the format was used; formats with no printed range
 // say what they were `usedOn` instead. `chart` is the chart that format is read with;
-// the Made in USA card has two and interior labels have three, listed in `charts`.
+// interior labels have three, so that card lists them in `charts`.
 // The three serial-photos originals already carry their ImageObject in the chart sections below.
 const formatExamples = [
   { n: '846395', chart: '#reused', name: 'Pressed in, no Made in USA', year: '1966 (also fits 1969)', era: '1961 to 1970, reused ranges', image: impressedPhoto, alt: 'Serial 846395 pressed into a Gibson headstock', ownSchema: false, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'vintage' } },
   { n: '513053', chart: '#ink-stamp', name: 'Ink stamp on the headstock', year: '1955', era: '1953 to 1961', image: inkCloseUp, alt: 'Ink-stamped serial 513053 on a 1955 Les Paul Custom headstock', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'vintage' } },
   { n: 'A 34043', charts: [['#white-label', 'White label'], ['#a-prefix', 'A-prefix'], ['#reused', 'No prefix']], name: 'Number on an interior label', year: '1960', era: 'White label 1903 to 1947, A‑prefix 1947 to 1961, no prefix 1961 to 1970', image: orangeLabelPhoto, alt: 'Orange label with serial A 34043', ownSchema: false, preset: { where: 'label', family: 'vintage' } },
   { n: 'Z 1603 6', chart: '#fon', name: 'Factory Order Number on bare wood', year: '1952', era: '1902 to 1961', image: fonPhoto, alt: 'FON Z 1603 6 stamped on bare wood', ownSchema: false, preset: {} },
-  { n: '80483613', charts: [['#norlin', 'Six digits'], ['#modern', 'Eight digits']], name: 'Pressed in, with Made in USA', year: '1983', era: 'Six digits 1970 to 1975, eight digits since 1977', image: madeInUsaCloseUp, alt: 'Serial 80483613 with Made in U.S.A. pressed in below it on a Les Paul Custom headstock', ownSchema: true, preset: {} },
+  { n: '178000', chart: '#norlin', name: 'Pressed in, with Made in USA', year: '1970 to 1975', era: '1970 to 1975', image: madeInUsaCloseUp, alt: 'Six-digit serial 178000 with Made in U.S.A. pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
   { n: 'A 006875', chart: '#letter-prefix', name: 'Impressed with a letter prefix', year: '1973 to 1975', era: '1970 to 1975', image: aPrefixCloseUp, alt: 'Impressed serial A006875 with Made in U.S.A. pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
   { n: '00115029', chart: '#decal-prefixes', name: 'Gold decal serial', year: '1976', era: '1975 to 1977', image: decalCloseUp, alt: 'Gold decal serial 00115029 on a Les Paul Custom headstock', ownSchema: true, preset: { how: 'decal' } },
   { n: '81006505', chart: '#modern', name: 'Eight-digit date code', year: '1986', era: '1977 to today', image: modernCloseUp, alt: 'Eight-digit serial 81006505 on a J-200 headstock', ownSchema: true, preset: {} },

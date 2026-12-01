@@ -36,13 +36,13 @@
       ] },
     usa: { title: 'Is “Made in USA” stamped under the number?', help: 'Guitars made before 1970 do not have a “Made in USA” stamp underneath the serial number.',
       options: [
-        { value: 'yes', label: 'Yes, “Made in USA” is under it', photo: 'madeInUsa', copy: 'Like this Les Paul Custom, with MADE IN U.S.A. pressed in below the number.' },
+        { value: 'yes', label: 'Yes, “Made in USA” is under it', photo: 'madeInUsa', copy: 'Like 178000 here, with MADE IN U.S.A. pressed in below the number.' },
         { value: 'no', label: 'No, just the number', photo: 'impressed', copy: 'Like 846395 here, with nothing stamped underneath.' },
       ] },
     // Six-digit label number with no prefix: it reads like the number pressed into the headstock.
     labelUsa: { title: 'Is “Made in USA” pressed into the back of the headstock?', help: 'A six-digit label number with no prefix reads the same as one pressed into the headstock, and most models from this era have both. Turn the guitar over and look.',
       options: [
-        { value: 'yes', label: 'Yes, “Made in USA” is there', photo: 'madeInUsa', copy: 'Like this Les Paul Custom, with MADE IN U.S.A. pressed in below the number.' },
+        { value: 'yes', label: 'Yes, “Made in USA” is there', photo: 'madeInUsa', copy: 'Like 178000 here, with MADE IN U.S.A. pressed in below the number.' },
         { value: 'no', label: 'No “Made in USA”', photo: 'impressed', copy: 'Like 846395 here, with nothing stamped underneath, or no number at all.' },
       ] },
     labelColor: { title: 'What does the label look like?', help: 'The early white-label chart only applies to an original white oval label. On an orange label, five digits with no prefix read the same as a number pressed into the headstock. A modern or replacement label needs a different check.',
