@@ -179,6 +179,61 @@
 }
 .gsl .xc__models { margin: 1.1rem 0 0; font-size: .92rem; color: #4a3828; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
 .gsl .xc__help { margin: .8rem 0 0; font-size: .92rem; color: #4a3828; }
+/* "Narrow Down The Year": Joe's 1966 ES-335 with a spot per check (GibsonYearChecks.astro). */
+.gsl.yc:focus { outline: none; }
+.gsl.yc .section-title { color: #fff; }
+.gsl .yc__intro { display: flex; align-items: center; gap: 1.1rem; max-width: 52rem; margin: 1.4rem 0 2.6rem; }
+.gsl .yc__intro img { flex: none; width: 9rem; height: 6rem; object-fit: cover; border-radius: .7rem; border: 1px solid rgba(200,152,58,.5); }
+.gsl .yc__intro p { margin: 0; font-size: 1.1rem; line-height: 1.55; color: rgba(245,240,232,.85); }
+.gsl .yc__intro strong { color: var(--gold-light); }
+.gsl .yc__grid { display: grid; grid-template-columns: minmax(17rem, 24rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.gsl .yc__stick { position: sticky; top: 1.25rem; padding: 1.2rem 0; }
+.gsl .yc__map { position: relative; height: min(54rem, calc(100vh - 5rem)); min-height: 34rem; aspect-ratio: 900 / 2326; margin: 0 auto; }
+.gsl .yc__guitar { width: 100%; height: 100%; display: block; filter: drop-shadow(0 16px 24px rgba(0,0,0,.5)); user-select: none; -webkit-user-drag: none; }
+.gsl .yc__spot--right { transform: translate(-1.2rem, -50%); gap: .55rem; }
+.gsl .yc__spot--left { flex-direction: row-reverse; gap: .4rem; transform: translate(calc(-100% + 1.2rem), -50%); }
+.gsl .yc__spot--below { flex-direction: column; transform: translate(-50%, -1.2rem); }
+/* The pop-up opens over the neck, the one stretch of the guitar with no spots, so it never hides another spot. */
+.gsl .yc__map .pop { top: 11.5%; }
+.gsl .yc__cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.gsl .yc__card { background: var(--cream); color: var(--ink); border-radius: 1rem; padding: 1.1rem 1.2rem 1.2rem; border: 2px solid transparent; transition: border-color .15s, box-shadow .15s; scroll-margin: 1.5rem; }
+.gsl .yc__card.is-hot { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(200,152,58,.22); }
+.gsl .yc__card:focus { outline: none; }
+.gsl .yc__card:focus-visible { border-color: var(--gold); }
+.gsl .yc__head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; margin-bottom: .8rem; }
+.gsl .yc__n { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--wine); color: #fff; font-weight: 900; font-size: .95rem; }
+.gsl .yc__head h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.15; color: var(--wine-dark); }
+.gsl .yc__verdict { margin-left: auto; border-radius: 999px; padding: .25rem .75rem; font-size: .8rem; font-weight: 800; background: var(--gold-light); color: var(--wine-dark); }
+.gsl .yc__verdict--strong { background: var(--wine-dark); color: #fff; }
+.gsl .yc__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.gsl .yc__pair figure { margin: 0; }
+.gsl .yc__pair img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .6rem; }
+.gsl .yc__pair figcaption { margin-top: .35rem; font-size: .85rem; font-weight: 700; line-height: 1.3; color: #5a4a38; }
+.gsl .yc__card > p { margin: .8rem 0 0; font-size: 1rem; line-height: 1.6; color: #3a3128; }
+.gsl .yc__card a { color: var(--wine); font-weight: 800; text-underline-offset: 3px; white-space: nowrap; }
+.gsl .yc__end { max-width: 52rem; margin: 2.2rem 0 0; font-size: 1.05rem; line-height: 1.6; color: rgba(245,240,232,.85); }
+.gsl .yc__end a { color: var(--gold-light); font-weight: 700; text-underline-offset: 3px; }
+@media (max-width: 860px) {
+  .gsl .yc__grid { grid-template-columns: 1fr; gap: 1.8rem; }
+  .gsl .yc__stick { position: static; }
+  .gsl .yc__map { height: auto; min-height: 0; width: min(15rem, 62vw); }
+  .gsl .yc__map .spot__dot { width: 2rem; height: 2rem; }
+  .gsl .yc__spot--right { transform: translate(-1rem, -50%); }
+  .gsl .yc__spot--left { transform: translate(calc(-100% + 1rem), -50%); }
+  .gsl .yc__spot--below { transform: translate(-50%, -1rem); }
+  .gsl .yc__map .pop img { aspect-ratio: 5 / 2; }
+  .gsl .yc__map .pop div { padding: .5rem .75rem .65rem; }
+  .gsl .yc__map .pop strong { font-size: 1.05rem; }
+  .gsl .yc__map .pop p { margin-top: .1rem; font-size: .82rem; line-height: 1.35; }
+  .gsl .yc__map .pop__go { margin-top: .4rem; padding: .4rem .7rem; font-size: .82rem; }
+}
+@media (max-width: 560px) {
+  .gsl .yc__intro { flex-direction: column; align-items: flex-start; margin-bottom: 1.8rem; }
+  .gsl .yc__card { padding: .9rem .85rem 1rem; }
+  .gsl .yc__pair { gap: .5rem; }
+  .gsl .yc__pair figcaption { font-size: .78rem; }
+  .gsl .yc__verdict { margin-left: 0; }
+}
 /* Twelve cards: three rows of four, or six rows of two on phones, so no row is left short. */
 .gsl .ex-grid { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .gsl .ex { text-align: left; background: #fff; border: 1px solid var(--rule); border-radius: 1rem; overflow: hidden; padding: 0; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }

@@ -505,7 +505,7 @@
         <figure class="xc__ex">
           ${img('impressed')}
           <figcaption><span class="eyebrow">Worked example from Joe’s bench</span><strong>846395: 1966 or 1969?</strong>
-          <p>This serial number corresponds to 1966 and 1969. We cross-referenced it with the <a href="${LIVE}/gibson-knob-dating-guide/" target="_blank" rel="noopener">knobs</a>, <a href="${LIVE}/gibson-physical-features-hardware-guide/#neck-construction" target="_blank" rel="noopener">neck construction</a>, <a href="${LIVE}/gibson-tuner-dating-guide/" target="_blank" rel="noopener">tuners</a> and <a href="${LIVE}/gibson-headstock-logo-chronology/" target="_blank" rel="noopener">logo</a> to determine that it was a 1966.</p></figcaption>
+          <p>This serial number corresponds to 1966 and 1969. We cross-referenced it with the <a href="${LIVE}/gibson-knob-dating-guide/" target="_blank" rel="noopener">knobs</a>, <a href="${LIVE}/gibson-physical-features-hardware-guide/#neck-construction" target="_blank" rel="noopener">neck construction</a>, <a href="${LIVE}/gibson-tuner-dating-guide/" target="_blank" rel="noopener">tuners</a> and <a href="${LIVE}/gibson-headstock-logo-chronology/" target="_blank" rel="noopener">logo</a> to determine that it was a 1966. <a href="#narrow-the-year">See all five checks on this guitar</a>.</p></figcaption>
         </figure>` : ''}
         <div class="xc__grid">${set.map((k, i) => `<a class="xc__card" href="${LIVE}${XC[k][1]}" target="_blank" rel="noopener">
           <span class="xc__media"><img src="${CFG.xc[k] || ''}" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="xc__n">${i + 1}</span></span>

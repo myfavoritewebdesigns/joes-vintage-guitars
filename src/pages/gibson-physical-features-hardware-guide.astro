@@ -23,6 +23,8 @@ import clearPancakeBody from '../assets/images/guide-photo-additions/1970-gibson
 import pancakeBodyPhoto from '../assets/features-hardware/gibson-les-paul-pancake-body-finish-line.jpg';
 import harmonicaBridge from '../assets/sg-family/1975-gibson-sg-tobacco-burst.jpg';
 import nylonSaddles from '../assets/es-330/nylon-bridge-saddles.jpg';
+import abr1Lettering from '../assets/blog/1966-gibson-es-335-authentication-guide/1966-gibson-es-335-back-of-abr-1-bridge-scaled.jpg';
+import patentLettering from '../assets/serial-lookup/gibson-es-335-1968-bridge-bottom-patent-number.jpg';
 import sidewaysVibrola from '../assets/sg-family/gibson-sg-sideways-vibrola-example-scaled.jpg';
 import shortMaestro from '../assets/sg-family/gibson-small-maestro-vibrola.jpg';
 import lyreVibrola from '../assets/sg-family/late-1960s-sg-standard-lyre-vibrato.jpg';
@@ -44,6 +46,7 @@ const quickChart = [
   ['1954 Into 1962', 'No-Wire ABR-1', 'The early Tune-O-Matic has no saddle-retaining wire. The change to a retaining wire occurred across late 1962 and early 1963.'],
   ['1962 Into the 1970s', 'Nylon Bridge Saddles', 'Nylon replaced metal saddles during 1962 on many models. Late 1962 and early 1963 examples can combine nylon saddles with a no-wire bridge.'],
   ['Late 1962 or Early 1963 Onward', 'Wired ABR-1', 'A thin wire retains the saddle screws. The wired ABR-1 remained standard until wider bridge designs gradually replaced it on many models.'],
+  ['During 1965, With 1966 Overlap', 'Bridge Lettering Change', 'The bottom of the ABR-1 changed from GIBSON ABR-1 to GIBSON PAT. NO. 2,740,313. Some 1966 guitars still have the earlier lettering, and the patent number was standard by 1967.'],
   ['Late 1971 Into the Early 1980s', 'Harmonica Bridge', 'First seen on the Les Paul Recording in late 1971, then on SG models from 1973 and several later 1970s models.'],
   ['Mid-1970s Onward', 'Nashville Bridge', 'A wider Tune-O-Matic with more intonation travel and larger posts. The exact introduction depends on the model.'],
   ['Early 1965 Through 1967 Transition', 'Nickel to Chrome Plating', 'Nickel continued into early 1965. Mixed hardware appears in 1965 and 1966, and chrome was broadly established by 1967.'],
@@ -328,6 +331,16 @@ const schema = {
               <h3>Metal And Nylon Saddles Can Overlap</h3>
               <p>Metal saddles are typical before the 1962 transition. Nylon saddles begin appearing during 1962 and continued for years, so they are not a one-year feature. A small number of late 1962 and early 1963 bridges combine nylon saddles with the earlier no-wire body.</p>
               <p>Replacement saddles are common. Check the screw wear, plating, fit and the rest of the hardware before treating the saddle material as original.</p>
+            </div>
+          </div>
+          <div id="bridge-markings" style="scroll-margin-top: 1.5rem">
+            <div class="jvg-img2">
+              <FeatureHardwarePhoto src={abr1Lettering} id="abr-1-lettering" title="1966: GIBSON ABR-1" alt="Bottom of the bridge on a 1966 Gibson ES-335 with raised GIBSON ABR-1 lettering" caption="The bottom of the bridge on a cherry 1966 ES-335 reads GIBSON ABR-1." />
+              <FeatureHardwarePhoto src={patentLettering} id="patent-number-lettering" title="1968: GIBSON PAT. NO. 2,740,313" alt="Bottom of the bridge on a 1968 Gibson ES-335 marked GIBSON PAT. NO. 2,740,313" caption="The bottom of the bridge on a 1968 ES-335 reads GIBSON PAT. NO. 2,740,313." />
+            </div>
+            <div class="fh-split-copy">
+              <div><h3>Read The Bottom Of The Bridge</h3><p>The raised lettering on the bottom of the ABR-1 changed from GIBSON ABR-1 to GIBSON PAT. NO. 2,740,313. Gibson made the change during 1965, and the two overlap: some 1966 guitars still have the GIBSON ABR-1 bridge. The patent number was standard by 1967.</p></div>
+              <div><h3>When A Serial Number Fits Two Years</h3><p>Serial 846395 can be 1966 or 1969, and the GIBSON ABR-1 bridge is one of the <a href="/how-to-read-gibson-serial-numbers/#narrow-the-year">five features that point to 1966</a> on that ES-335. The patent was issued April 3, 1956, so the number doesn’t date a bridge to that year. Bridges are also easy to swap, so check that the plating and wear match the rest of the hardware.</p></div>
             </div>
           </div>
           <aside class="fh-note"><h3>Not Every Gibson Used a Tune-O-Matic</h3><p>Juniors, Specials, early Les Pauls, acoustics and many hollowbody models used other bridge systems. A missing ABR-1 or Nashville bridge is not a problem if that model was built with a wrapover, floating or model-specific bridge.</p></aside>
