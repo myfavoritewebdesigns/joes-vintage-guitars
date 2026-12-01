@@ -1,4 +1,5 @@
 ---
+import { STORY_HERO } from "./story-photo-sizes";
 import LicensedImage from "./primitives/LicensedImage.astro";
 import owner from "../assets/blog/one-owner-1960-fender-telecaster/original-owner-with-1960-telecaster.jpg";
 import front from "../assets/blog/one-owner-1960-fender-telecaster/1960-telecaster-front.jpg";
@@ -27,7 +28,7 @@ const facts = [
       <a class="otele-button" href="#story">Read the Story</a>
     </div>
     <figure class="otele-hero-photo">
-      <LicensedImage src={owner} alt="The original owner holding his worn 1960 Fender Telecaster in Fountain Hills, Arizona" width={Math.min(owner.width, 1600)} loading="eager" fetchpriority="high" />
+      <LicensedImage src={owner} alt="The original owner holding his worn 1960 Fender Telecaster in Fountain Hills, Arizona" width={Math.min(owner.width, 1600)} loading="eager" fetchpriority="high" sizes={STORY_HERO} />
     </figure>
   </section>
 

@@ -1,4 +1,5 @@
 ---
+import { LOGO_MATERIAL, ERA_WIDE, ERA_NARROW } from "../components/gibson-photo-sizes";
 import GibsonGuideLayout from '../layouts/GibsonGuideLayout.astro';
 import { getImage } from 'astro:assets';
 import LogoPhoto from '../components/LogoPhoto.astro';
@@ -255,7 +256,7 @@ const schema = {
           <h2>Pearl, Silkscreen And Off-Face Gibson Logos</h2>
           <p>The open-letter, closed-letter and dot rules in the block-logo portion of this guide apply primarily to pearl or pearl-style headstock logos. A gold silkscreen can draw the same letters differently, so it needs to be compared with the correct model line instead of forced into the pearl timeline.</p>
           <div class="logo-material-grid">
-            <LogoPhoto src={tvModelSilkscreen} id="tv-model-silkscreen-photo" title="1957 Les Paul TV Model Silkscreen" alt="Gold silkscreened Gibson, Les Paul and TV Model markings on a 1957 headstock" caption="This 1957 TV Model has a gold silkscreen with closed letter shapes and a separate dot. It shows why silkscreened logos need their own model-specific timeline." />
+            <LogoPhoto src={tvModelSilkscreen} id="tv-model-silkscreen-photo" title="1957 Les Paul TV Model Silkscreen" alt="Gold silkscreened Gibson, Les Paul and TV Model markings on a 1957 headstock" caption="This 1957 TV Model has a gold silkscreen with closed letter shapes and a separate dot. It shows why silkscreened logos need their own model-specific timeline." sizes={LOGO_MATERIAL} />
             <div class="logo-material-copy">
               <h3>Identify The Material Before The Letter Shape</h3>
               <p>Junior, TV Model, Melody Maker and several acoustic lines use painted or silkscreened marks in periods when higher-trim models use pearl. The model name below the logo, crown, flowerpot or split-diamond inlay can identify the trim level, but those ornaments are model clues rather than one universal date code.</p>
@@ -287,9 +288,9 @@ const schema = {
           <div class="logo-era-list">
             {eras.map((era, index) => (
               <article class="logo-era" id={era.id}>
-                <LogoPhoto src={era.src} id={`${era.id}-photo`} title={`${era.period}: ${era.name}`} alt={era.alt} caption={era.caption} />
+                <LogoPhoto src={era.src} id={`${era.id}-photo`} title={`${era.period}: ${era.name}`} alt={era.alt} caption={era.caption} sizes={index % 2 === 0 ? ERA_WIDE : ERA_NARROW} />
                 <div class="logo-era__copy">
-                  <p class="logo-era__number">Logo {String(index + 1).padStart(2, '0')}</p>
+                  <p class="logo-era__number">Logo {index + 1}</p>
                   <h3>{era.name}, {era.period.replaceAll(' to ', ' To ').replace('early ', 'Early ').replace('late ', 'Late ').replace('present', 'Present')}</h3>
                   <p>{era.summary}</p>
                   <h4>{era.clueHeading}</h4>

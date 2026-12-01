@@ -1,4 +1,5 @@
 ---
+import { TUNER_HERO, HARDWARE_TWO, ERA_WIDE, ERA_NARROW, TUNER_SINGLE } from "../components/gibson-photo-sizes";
 import GibsonGuideLayout from '../layouts/GibsonGuideLayout.astro';
 import { getImage } from 'astro:assets';
 import TunerPhoto from '../components/TunerPhoto.astro';
@@ -160,7 +161,7 @@ const schema = {
             <p class="tuner-byline">By <a href="https://www.joesvintageguitarsaz.com/about-me/">Joe Dampt</a> · Updated September 9, 2026</p>
           </div>
           <aside class="tuner-read-card" aria-labelledby="read-tuner-title">
-            <img {...shareImage.attributes} src={shareImage.src} alt="Double-line Kluson Deluxe tuners on a vintage Gibson ES-335" loading="eager" fetchpriority="high" />
+            <img {...{ ...shareImage.attributes, sizes: TUNER_HERO }} src={shareImage.src} alt="Double-line Kluson Deluxe tuners on a vintage Gibson ES-335" loading="eager" fetchpriority="high" />
             <p class="tuner-eyebrow">Start Here</p>
             <h2 id="read-tuner-title">Identify A Tuner In Five Checks</h2>
             <ol>
@@ -215,9 +216,9 @@ const schema = {
           <div class="tuner-era-list">
             {klusonPhotos.map((tuner, index) => (
               <article class="tuner-era" id={tuner.id}>
-                <TunerPhoto src={tuner.src} id={`${tuner.id}-photo`} title={`${tuner.period}: ${tuner.name}`} alt={tuner.alt} caption={tuner.caption} />
+                <TunerPhoto src={tuner.src} id={`${tuner.id}-photo`} title={`${tuner.period}: ${tuner.name}`} alt={tuner.alt} caption={tuner.caption} sizes={index % 2 === 0 ? ERA_WIDE : ERA_NARROW} />
                 <div class="tuner-era__copy">
-                  <p class="tuner-era__number">Style {String(index + 1).padStart(2, '0')}</p>
+                  <p class="tuner-era__number">Style {index + 1}</p>
                   <p class="tuner-era__period">{tuner.period}</p>
                   <h3>{tuner.name}</h3>
                   <p>{tuner.summary}</p>
@@ -235,8 +236,8 @@ const schema = {
           <h2>Single-Ring Versus Double-Ring Kluson Buttons</h2>
           <p>The ring name refers to the molded ridges at the base of the plastic button, not the lines stamped into the metal casing. Combining both clues produces the useful date range.</p>
           <div class="tuner-photo-grid">
-            <TunerPhoto src={singleRingButtons} id="single-ring-buttons-photo" title="Single-Ring Kluson Buttons" alt="Close-up of single-ring Kluson tuner buttons on a vintage Gibson" caption="A single molded ring appears where each plastic button meets the shaft. This form is typical before about mid-1960." />
-            <TunerPhoto src={doubleRingButtons} id="double-ring-buttons-photo" title="Double-Ring Kluson Buttons" alt="Close-up of double-ring Kluson tuner buttons on a vintage Gibson" caption="Two molded rings appear at the base of each plastic button. This change occurred around mid-1960 and overlapped by model and stock." />
+            <TunerPhoto src={singleRingButtons} id="single-ring-buttons-photo" title="Single-Ring Kluson Buttons" alt="Close-up of single-ring Kluson tuner buttons on a vintage Gibson" caption="A single molded ring appears where each plastic button meets the shaft. This form is typical before about mid-1960." sizes={HARDWARE_TWO} />
+            <TunerPhoto src={doubleRingButtons} id="double-ring-buttons-photo" title="Double-Ring Kluson Buttons" alt="Close-up of double-ring Kluson tuner buttons on a vintage Gibson" caption="Two molded rings appear at the base of each plastic button. This change occurred around mid-1960 and overlapped by model and stock." sizes={HARDWARE_TWO} />
           </div>
           <div class="tuner-combination-grid">
             <div><h3>Single-Line Plus Single-Ring</h3><p>Most often mid-1956 to about mid-1960. The underside patent wording helps separate the earlier and later part of this range.</p></div>
@@ -253,9 +254,9 @@ const schema = {
           <div class="tuner-era-list">
             {premiumPhotos.map((tuner, index) => (
               <article class="tuner-era" id={tuner.id}>
-                <TunerPhoto src={tuner.src} id={`${tuner.id}-photo`} title={`${tuner.period}: ${tuner.name}`} alt={tuner.alt} caption={tuner.caption} />
+                <TunerPhoto src={tuner.src} id={`${tuner.id}-photo`} title={`${tuner.period}: ${tuner.name}`} alt={tuner.alt} caption={tuner.caption} sizes={index % 2 === 0 ? ERA_WIDE : ERA_NARROW} />
                 <div class="tuner-era__copy">
-                  <p class="tuner-era__number">Family {String(index + 1).padStart(2, '0')}</p>
+                  <p class="tuner-era__number">Family {index + 1}</p>
                   <p class="tuner-era__period">{tuner.period}</p>
                   <h3>{tuner.name}</h3>
                   <p>{tuner.summary}</p>
@@ -283,7 +284,7 @@ const schema = {
           <p>Many acoustic and lower-priced electric Gibsons used strip tuners, also called three-on-a-plate tuners. Their three gears share one metal base plate instead of using six independent units.</p>
           <p>Compare the headstock and tuner photographs in the <a href="/vintage-gibson-l-0-l-00-value-guide/">L-0 and L-00 identification guide</a>. The <a href="/gibson-southern-jumbo-authentication-guide/">Southern Jumbo authentication guide</a> also explains wartime tuner variation and the mounting evidence left by replacements.</p>
           <p>Closed-back Kluson strips follow a similar cover-stamp progression, but the changes can arrive later than they do on individual tuners. Many 1950s strips have oval plastic buttons and unplated brass posts. Plate shape, screw placement, posts, buttons and the exact Gibson model all matter.</p>
-          <TunerPhoto src={gibsonDeluxeTuners} id="gibson-deluxe-strip-photo" title="Gibson Deluxe Strip Tuners" alt="Two three-on-a-plate Gibson Deluxe strip tuners under serial number 917516 on a vintage Gibson headstock" caption="This photo shows two three-on-a-plate strips, not six individual tuners. Each cover is stamped Gibson Deluxe under serial 917516, a late-1960s serial reading." />
+          <TunerPhoto src={gibsonDeluxeTuners} id="gibson-deluxe-strip-photo" title="Gibson Deluxe Strip Tuners" alt="Two three-on-a-plate Gibson Deluxe strip tuners under serial number 917516 on a vintage Gibson headstock" caption="This photo shows two three-on-a-plate strips, not six individual tuners. Each cover is stamped Gibson Deluxe under serial 917516, a late-1960s serial reading." sizes={TUNER_SINGLE} />
           <p>See the strip-tuner examples in the <a href="https://www.joesvintageguitarsaz.com/post/gibson-les-paul-junior-guide/">Les Paul Junior guide</a>, the <a href="https://www.joesvintageguitarsaz.com/post/gibson-les-paul-tv-model-guide/">Les Paul TV Model guide</a> and the <a href="https://www.joesvintageguitarsaz.com/post/1955-1958-tv-yellow-les-paul-special-guide/">TV Yellow Les Paul Special guide</a>.</p>
         </section>
 
