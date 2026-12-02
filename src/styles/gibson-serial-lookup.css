@@ -43,7 +43,7 @@
 .gsl .entry__links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; color: rgba(245,240,232,.6); }
 .gsl .entry__links a, .gsl .entry__links button { color: var(--gold-light); font-weight: 700; text-underline-offset: 3px; }
 .gsl .error { color: #f2b8b5; font-size: .9rem; margin: .5rem 0 0; min-height: 0; }
-.gsl .fine { text-align: center; font-size: .78rem; color: rgba(245,240,232,.5); margin: .8rem 0 .2rem; }
+.gsl .fine { text-align: center; font-size: .78rem; color: rgba(245,240,232,.75); margin: .8rem 0 .2rem; }
 .gsl .gsl-stage { margin-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.4rem; }
 .gsl .gsl-stage.enter > * { animation: gsl-slide .28s ease both; }
 @keyframes gsl-slide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -321,3 +321,12 @@ aside[aria-label="Quick contact"].qc-tucked { opacity: 0; visibility: hidden; po
 /* Links inside FAQ answers. */
 .faq p a { color: var(--color-wine-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .faq p a:hover { color: var(--color-wine); }
+
+/* Text PageSpeed flagged as too faint (below 4.5:1), darkened on this page only. Ratios are on each block's own background. */
+#narrow-the-year .eyebrow { color: var(--gold-light); }
+.gibson-serial-page .chart-heading > p { color: color-mix(in srgb, var(--color-ink) 80%, transparent); }
+.gibson-serial-page .table-card h4 { color: #a3401f; }
+.gibson-serial-page .digit-strip span { color: color-mix(in srgb, var(--color-ink) 80%, transparent); }
+.gibson-serial-page .modern-code > div:nth-of-type(2) div { color: color-mix(in srgb, var(--color-ink) 80%, transparent); }
+.gibson-serial-page .modern-code b.text-gold { color: #8a6420; }
+.gibson-serial-page .modern-code b.text-ink\/55 { color: color-mix(in srgb, var(--color-ink) 80%, transparent); }
