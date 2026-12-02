@@ -275,19 +275,24 @@ const schema = {
                 </div>
               </form>
               <div id="gsl-stage" class="gsl-stage" hidden aria-live="polite"></div>
-              {/* "Where's my number?" moves this card into its panel and back (gibson-lookup.js). */}
-              <div id="gsl-video" hidden>
-                <div class="tool-video">
-                  <p><strong>Watch Joe Show You Where to Look</strong> Serial number locations on Gibson electric and acoustic guitars (1:48).</p>
-                  <lite-youtube videoid="oxvMHi23bZc" params="rel=0&modestbranding=1" playlabel="Play: Where to Find the Serial Number on a Gibson Guitar"></lite-youtube>
-                </div>
-              </div>
             </div>
             <p class="fine">Serial ranges are estimates. Cross-check valuable instruments before buying or selling.</p>
           </div>
 
-          <p class="after-tool">Many older Gibson numbers were reused, so the same digits can point to more than one year. That’s why the lookup asks where the number is and how it’s applied before it picks a chart. Serial numbers aren’t always 100 percent accurate, so check the guitar’s original parts against the result, or <a href="/free-appraisal/gibson/">send Joe photos</a> if you need help dating it.</p>
-          <a href="#charts" class="jump-charts"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9.5h18M3 15h18M9 4v16" /></svg><span>Jump straight to the charts</span><span class="jump-charts__arrow" aria-hidden="true">↓</span></a>
+          <div class="below-tool">
+            <div>
+              <p class="after-tool">Many older Gibson numbers were reused, so the same digits can point to more than one year. That’s why the lookup asks where the number is and how it’s applied before it picks a chart. Serial numbers aren’t always 100 percent accurate, so check the guitar’s original parts against the result, or <a href="/free-appraisal/gibson/">send Joe photos</a> if you need help dating it.</p>
+              <a href="#charts" class="jump-charts"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9.5h18M3 15h18M9 4v16" /></svg><span>Jump straight to the charts</span><span class="jump-charts__arrow" aria-hidden="true">↓</span></a>
+            </div>
+            {/* Shown on the page so Google can see the video its markup describes. The Watch button in the lookup’s
+                "where is the number" step moves this card into that panel and back (gibson-lookup.js). */}
+            <div id="gsl-video" class="below-tool__video">
+              <div class="tool-video">
+                <p><strong>Watch Joe Show You Where to Look</strong> Serial number locations on Gibson electric and acoustic guitars (1:48).</p>
+                <lite-youtube videoid="oxvMHi23bZc" params="rel=0&modestbranding=1" playlabel="Play: Where to Find the Serial Number on a Gibson Guitar"></lite-youtube>
+              </div>
+            </div>
+          </div>
 
           <template id="gsl-guitar-template">
             <img class="map__photo" src={guitarMap.src} srcset={guitarMap.srcSet.attribute} sizes="(max-width: 720px) 14rem, 16rem" width={guitarMap.attributes.width} height={guitarMap.attributes.height} alt="Sunburst Gibson Byrdland archtop from Joe’s shop" decoding="async" draggable="false" />

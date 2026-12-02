@@ -164,18 +164,20 @@
   // ---------- Guitar map ----------
   const guitarSvg = $('#gsl-guitar-template').innerHTML;
   // ---------- Joe's "where to look" video ----------
-  // Server-rendered in #gsl-video so it is in the page; shown inside the map panel and parked again when the panel
-  // changes. A playing video is swapped for a fresh one, so leaving the panel also stops the sound.
+  // Server-rendered and visible in #gsl-video under the lookup. The Watch button in the "where" step moves it into the
+  // map panel; it goes home again when the panel changes. A video played in the panel is swapped for a fresh one on the
+  // way home, so leaving the panel also stops the sound. One played in its home spot is left alone.
   const videoHome = $('#gsl-video');
   const videoCard = videoHome.firstElementChild;
   const parkVideo = () => {
+    if (videoCard.parentElement === videoHome) return;
     const yt = $('lite-youtube', videoCard);
     if (yt.classList.contains('lyt-activated')) {
       const again = document.createElement('lite-youtube');
       ['videoid', 'params', 'playlabel'].forEach((a) => again.setAttribute(a, yt.getAttribute(a)));
       yt.replaceWith(again);
     }
-    if (videoCard.parentElement !== videoHome) videoHome.append(videoCard);
+    videoHome.append(videoCard);
   };
   const openVideo = () => { const slot = $('[data-video-slot]', stage); if (slot) slot.append(videoCard); };
   const clearStage = () => { parkVideo(); stage.innerHTML = ''; stage.hidden = true; };

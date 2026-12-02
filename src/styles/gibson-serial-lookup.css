@@ -99,6 +99,9 @@
 .gsl .tool-video p { margin: 0; padding: .7rem .9rem; font-size: .88rem; line-height: 1.4; color: rgba(245,240,232,.75); }
 .gsl .tool-video strong { display: block; font-family: var(--display); font-weight: 500; font-size: 1.15rem; color: #fff; }
 .gsl .tool-video lite-youtube { width: 100%; max-width: none; aspect-ratio: 16 / 9; }
+.gsl .below-tool { display: grid; gap: 1.6rem; margin-top: 1.6rem; }
+.gsl .below-tool .after-tool { margin: 0; }
+@media (min-width: 900px) { .gsl .below-tool { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: start; } }
 .gsl .opt { display: grid; grid-template-columns: 6.2rem 1fr; gap: .9rem; align-items: center; text-align: left; background: var(--card-2); border: 2px solid rgba(255,255,255,.08); border-radius: 1rem; padding: .5rem; transition: border-color .15s, transform .15s; }
 .gsl .opt:hover, .gsl .opt.is-hot, .gsl .opt:focus-visible { border-color: var(--gold-light); transform: translateX(3px); outline: none; }
 .gsl .opt__img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .6rem; }
