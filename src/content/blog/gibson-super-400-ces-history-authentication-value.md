@@ -104,7 +104,7 @@ Gibson introduced the Super 400 CES in 1951 as a cutaway electric with two picku
 
 Our shipping table for Super 400CES starts in 1951 at 2 sunburst and a blank natural column. 1952 is the first year natural CES numbers appear: 7 sunburst and 11 natural. That is still tiny next to the L-5CES the same years (31 sunburst and 8 natural in 1951). The electric Super 400 stayed a low-volume guitar for most of the 1950s and early 1960s, then jumped in 1968 and 1969.
 
-Gibson Custom describes a slightly thicker CES top than the acoustic, built to cut feedback under amplification. Wikipedia repeats the thicker-top point. I haven't measured the shop examples against an acoustic Super 400 on the bench for this draft, so treat "slightly thicker" as the published spec, then measure yours if the distinction matters to a sale.
+Gibson Custom describes a slightly thicker CES top than the acoustic, built to cut feedback under amplification. Wikipedia repeats the thicker-top point. I haven't measured the shop examples against an acoustic Super 400 on the bench, so treat "slightly thicker" as the published spec, then measure yours if the distinction matters to a sale.
 
 The CES never dropped out of the line the way the non-cutaway acoustic did in 1955. Our CES shipping table runs through 1969. Gibson Custom still builds a late-1950s-style Super 400 CES (Venetian cutaway, two humbuckers, 18 x 21 3/4 x 3 3/8 inches, 25 1/2 inch scale, five-piece maple neck with walnut center strips). Wikipedia states the full acoustic Super 400 is no longer in the catalog.
 
@@ -338,8 +338,8 @@ Classic CES spec, with the year windows from the dating section. Acoustic Super 
 | **Tailpiece** | Engraved Super 400 tailpiece, gold-plated on CES examples. Postwar examples can include a mechanical adjuster at the end of the tailpiece. That is a tailpiece part, separate from the six-position Varitone circuit on an [ES-345](/post/gibson-es-345-history-value/) |
 | **Tuners** | Gold Kluson Sealfast with tulip buttons on vintage CES examples. Grovers are a common later swap |
 | **Hardware plating** | Gold on CES and on the high-trim acoustic |
-| **Finishes in the shipping tables** | Sunburst and natural. Other colors exist in shop photos and in later Custom Shop runs. See shop examples and the open questions in the notes file |
-| **Case (typical vintage, from our L-5 CES notes)** | 1950s Lifton brown with pink or maroon lining. 1960s black with orange or gold lining |
+| **Finishes in the shipping tables** | Sunburst and natural. Other colors exist in shop photos and in later Custom Shop runs |
+| **Case (typical vintage)** | 1950s Lifton brown with pink or maroon lining. 1960s black with orange or gold lining |
 
 <figure>
 
@@ -461,7 +461,7 @@ Every photo on this page is a guitar that came through the shop.
 <figcaption><strong>A 1990s Super 400</strong> in black.</figcaption>
 </figure>
 
-**Chet Atkins Super 4000.** Drive folder "gibson super 4000". The certificate in that set reads as a limited run of 25 Chet Atkins Super 4000 guitars from Gibson Custom, Art, and Historic in Nashville, with a certificate number 7099714 visible in the photo OCR. That is a related limited run, not a vintage Kalamazoo Super 400 CES. One sentence is the right amount of space here.
+**Chet Atkins Super 4000.** The certificate with one in our shop photos describes a limited run of 25 Chet Atkins Super 4000 guitars from Gibson Custom, Art, and Historic in Nashville. That is a related limited run, not a vintage Kalamazoo Super 400 CES.
 
 
 <h2 id="faq">Frequently Asked Questions</h2>
