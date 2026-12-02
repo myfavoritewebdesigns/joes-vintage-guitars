@@ -2,7 +2,7 @@
 title: "The Epiphone Crestwood: A Guide to Its Vintage Solid-Body History"
 seoTitle: "Epiphone Crestwood: Guide To Its Vintage Solid-Body History"
 pubDate: "2026-02-15T05:10:31"
-modified: "2026-02-18T23:20:40"
+modified: "2026-12-02T09:00:00"
 excerpt: "The Epiphone Crestwood comes from the “Golden Era” of electric guitar design. Introduced in 1958 as Epiphone’s first original solid-body model, the Crestwood, and its later incarnation the Crestwood Custom, offered a sleek, asymmetrical alternative to Gibson’s double-cut offerings. From the early “New York” pickups to the mini-humbuckers and the “batwing” headstock of the 1960s, these instruments are popular with collectors for their lightweight feel and high-output snarl. If you have an early Crestwood Deluxe or a 60s Custom, knowing how the specs changed over the years helps you identify what you’ve got."
 category: "specific-model-highlights"
 categoryName: "Specific Model Highlights"
@@ -68,3 +68,17 @@ Condition is the factor that moves a **Crestwood valuation** the most. Because t
 The market for vintage Epiphones is specific. Unlike a mass-produced modern guitar, a **vintage Crestwood valuation** takes knowing the 1960s Kalamazoo factory details and a physical inspection of the electronics and solder joints. Kalamazoo-era Epiphones were serialized alongside Gibsons, so our [Gibson serial number guide](/how-to-read-gibson-serial-numbers/) will get you to the year.
 
 If you are looking for an [**accurate appraisal for insurance**](/free-appraisal/) or are considering [**selling your vintage Epiphone**](/), leaning on forum hearsay or generic price guides often means leaving money on the table. The best way to know what your instrument is worth is to have it inspected by someone who knows the difference between a New York leftover and a Seth Lover original.
+
+## 5\. Guides To Other Vintage Epiphone Models
+
+Check the guitar’s physical evidence alongside its serial number. These guides cover what to look for on each model:
+
+- [Epiphone Casino authentication guide](/post/epiphone-casino-authentication-guide/): the hollow body and P-90s
+- [Epiphone Sorrento authentication guide](/post/epiphone-sorrento-authentication-guide/): the pickup layout and neck
+- [Epiphone Windsor authentication guide](/post/epiphone-windsor-authentication-guide/): the early and later electrical configurations
+- [Epiphone Emperor authentication guide](/post/epiphone-emperor-authentication-guide/): factory and construction checks
+- [Epiphone Deluxe authentication guide](/post/epiphone-deluxe-authentication-guide/): acoustic and electric distinctions
+- [Epiphone Triumph authentication guide](/post/epiphone-triumph-authentication-guide/): label and body comparisons
+- [Epiphone Broadway authentication guide](/post/epiphone-broadway-authentication-guide/): construction checks for when an acoustic and electric description disagree
+- [Epiphone Olympic authentication guide](/post/epiphone-olympic-authentication-guide/): the body types that share the name
+- [Epiphone Zephyr authentication guide](/post/epiphone-zephyr-authentication-guide/): pickup and factory checks
