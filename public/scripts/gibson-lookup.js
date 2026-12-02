@@ -459,16 +459,15 @@
     tuners: ['Tuners', '/gibson-tuner-dating-guide/', 'Compare tuner types and markings.'],
     logo: ['Headstock Logos', '/gibson-headstock-logo-chronology/', 'Check the logo and headstock inlay.'],
     pickups: ['PAF and Patent Number Pickups', '/post/gibson-paf-patent-number-pickup-guide/', 'Identify the original pickups.'],
-    neck: ['Neck Construction', '/gibson-physical-features-hardware-guide/#neck-construction', 'Check how the neck was built.'],
     volute: ['Volutes and Headstock Details', '/gibson-physical-features-hardware-guide/#headstock-clues', 'Check the back of the neck and headstock.'],
     bridge: ['Bridges and Tailpieces', '/gibson-physical-features-hardware-guide/#bridge-types', 'Compare the original hardware.'],
     cases: ['Case Identification', '/gibson-physical-features-hardware-guide/#cases', 'Match the case to the guitar.'],
-    physical: ['All Physical Features', '/gibson-physical-features-hardware-guide/', 'Every construction clue in one guide.'],
+    physical: ['Physical Features', '/gibson-physical-features-hardware-guide/', 'Every construction clue in one guide.'],
   };
   const XC_SETS = {
-    '#reused': ['pots', 'knobs', 'tuners', 'logo', 'neck', 'pickups'],
-    '#norlin': ['volute', 'neck', 'logo', 'pots', 'tuners', 'bridge'],
-    '#letter-prefix': ['volute', 'neck', 'logo', 'pots', 'tuners', 'bridge'],
+    '#reused': ['pots', 'knobs', 'tuners', 'logo', 'physical', 'pickups'],
+    '#norlin': ['volute', 'physical', 'logo', 'pots', 'tuners', 'bridge'],
+    '#letter-prefix': ['volute', 'physical', 'logo', 'pots', 'tuners', 'bridge'],
     '#ink-stamp': ['pickups', 'pots', 'knobs', 'tuners', 'logo', 'bridge'],
     '#a-prefix': ['pickups', 'pots', 'knobs', 'tuners', 'logo', 'bridge'],
     '#white-label': ['logo', 'tuners', 'cases', 'physical'],
@@ -508,11 +507,16 @@
     state.answers[key] = value;
   };
 
+  // "1966", "1966 or 1969", "1952 to 1961" or "2015" (model year) for the appraisal box; anything else reads "your Gibson".
+  const worthYear = (t) => {
+    const s = String(t || '').replace(/ Model Year$/, '').replace(/; or /g, ' or ');
+    return /^\d{4}(?:(?: or | to )\d{4})?$/.test(s) ? `${s} ` : '';
+  };
   const renderResult = (focus) => {
     const d = decode();
     const multi = isMulti(d);
     const bd = breakdown(d);
-    const set = XC_SETS[d.href] || (String(d.href).startsWith('#format') || d.href === '#special' ? ['physical', 'logo', 'volute', 'cases'] : ['pots', 'knobs', 'tuners', 'logo', 'neck', 'physical']);
+    const set = XC_SETS[d.href] || (String(d.href).startsWith('#format') || d.href === '#special' ? ['physical', 'logo', 'volute', 'cases'] : ['pots', 'knobs', 'tuners', 'logo', 'bridge', 'physical']);
     const hint = state.model && D.hints[state.model];
     const canRefine = !isFon() && !state.model && state.family !== 'vintage';
     setStage(`
@@ -536,6 +540,16 @@
           </div>
         </div>
       </div>
+      <aside class="appr" aria-labelledby="appr-h">
+        <div class="appr__text">
+          <h3 class="appr__title" id="appr-h">What’s your ${worthYear(d.title)}Gibson worth?</h3>
+          <p class="appr__copy">A serial number is only the starting point. Send Joe photos and he’ll check the model, parts and repairs, then give you a free value range.</p>
+        </div>
+        <div class="appr__actions">
+          <a class="btn btn--gold" href="${LIVE}/free-appraisal/gibson/" target="_blank" rel="noopener">Get a Free Appraisal <span aria-hidden="true">→</span></a>
+          <a class="appr__sell" href="${LIVE}/sell-my-gibson-guitar/" target="_blank" rel="noopener">Thinking of selling? Read the Sell My Gibson guide</a>
+        </div>
+      </aside>
       <section class="xc" id="gsl-xcheck" aria-labelledby="xc-h">
         <p class="eyebrow">Next step</p>
         <h3 id="xc-h">Now confirm it with the guitar itself</h3>

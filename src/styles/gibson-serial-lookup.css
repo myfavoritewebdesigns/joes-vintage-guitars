@@ -156,6 +156,16 @@
 .gsl .fu__year input { width: 8rem; border-radius: .6rem; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.25); color: #fff; padding: .45rem .7rem; font-family: var(--mono); font-size: 1rem; }
 .gsl .refine { margin-top: 1.2rem; border: 1px dashed rgba(238,223,192,.3); border-radius: .9rem; padding: .7rem .9rem; }
 .gsl .refine summary { cursor: pointer; color: var(--gold-light); font-weight: 700; font-size: .92rem; }
+/* Free appraisal box under the result: after the year, never in place of it. */
+.gsl .appr { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.6rem; background: linear-gradient(135deg, rgba(200,152,58,.24), rgba(200,152,58,.08)); border: 2px solid var(--gold-light); border-radius: 1.2rem; padding: clamp(1rem, 3vw, 1.5rem); }
+.gsl .appr__text { flex: 1 1 20rem; min-width: 0; }
+.gsl .appr__title { margin: 0; font-family: var(--display); font-weight: 600; color: #fff; font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.1; }
+.gsl .appr__copy { margin: .5rem 0 0; color: rgba(245,240,232,.82); max-width: 38rem; }
+.gsl .appr__actions { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+.gsl .appr .btn { font-size: 1.05rem; padding: .9rem 1.4rem; }
+.gsl .appr__sell { color: var(--gold-light); font-size: .9rem; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(238,223,192,.5); text-underline-offset: 3px; }
+.gsl .appr__sell:hover { text-decoration-color: var(--gold-light); }
+@media (max-width: 560px) { .gsl .appr__actions { width: 100%; align-items: stretch; } .gsl .appr .btn { justify-content: center; } .gsl .appr__sell { text-align: center; } }
 .gsl .xc { margin-top: 1.4rem; background: var(--paper); color: var(--ink); border-radius: 1.2rem; padding: clamp(1.1rem, 3vw, 1.8rem); scroll-margin-top: 16px; }
 .gsl .xc .eyebrow { color: var(--wine); }
 .gsl .xc h3 { font-family: var(--display); font-weight: 500; color: var(--wine-dark); font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.1; margin: .4rem 0 .5rem; }
