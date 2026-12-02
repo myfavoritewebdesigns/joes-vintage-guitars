@@ -3,10 +3,10 @@ import '../styles/serial-questions.css';
 ---
 <form class="gu-tool" id="gsl-tool" aria-labelledby="gsl-heading">
  <h2 id="gsl-heading">Guild Serial Number Decoder</h2>
- <p>Enter your serial number exactly as it appears on the headstock or label. Check supported vintage ranges and Tacoma or New Hartford date codes.</p>
+ <p>Enter the serial exactly as it appears on the headstock or label. The decoder reads Guild’s numeric charts, the 1965 to 1969 model chart, and Tacoma and New Hartford date codes.</p>
  <label for="gsl-input">Serial Number</label><input id="gsl-input" name="serial" type="text" maxlength="32" placeholder="For Example, 74329 Or TJ037016" autocomplete="off" spellcheck="false" aria-describedby="gsl-help" required/>
  <button class="gu-button" id="gsl-decode" type="submit">Look Up My Guild</button>
- <small id="gsl-help">The decoder works out the serial system from the format and asks a follow-up question only when the answer changes the result. <a href="/guild-labels-and-serial-number-locations/">Find the complete serial and label</a>.</small>
+ <small id="gsl-help">Not sure where the serial is? <a href="#serial-location">Here’s where Guild put it</a>.</small>
  <div class="gu-examples" role="group" aria-label="Try a serial example"><span>Try An Example:</span><button type="button" data-serial="74329">74329</button><button type="button" data-serial="AD355">AD355</button><button type="button" data-serial="TJ037016">TJ037016</button></div>
  <div id="gsl-result" class="gu-result" role="status" aria-live="polite" aria-atomic="true"></div>
  <noscript><p>The calculator needs JavaScript. All <a href="#part1">numeric charts</a> and <a href="#model-charts">model charts</a> remain available below.</p></noscript>
@@ -26,7 +26,11 @@ import '../styles/serial-questions.css';
   const prefix=/#model/.test(r.href)&&/^\s*([A-Za-z]{1,2})[\s-]*\d/.exec(serial);
   if(prefix)a.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('guild-chart-filter',{detail:prefix[1].toUpperCase()})));
   const questions=renderSerialQuestions(r.questions,(key,value)=>{answers=keepEarlierAnswers(r.questions,answers,key,value);decode(key);});
-  output.replaceChildren(...[title,p,questions,a].filter((node):node is HTMLElement=>node!==null));
+  // Every answer leads to a free appraisal, the next step most owners want.
+  const value=document.createElement('p'),valueLink=document.createElement('a');
+  value.className='gu-result-value';valueLink.href='/free-appraisal/guild/';valueLink.textContent='free Guild appraisal';
+  value.append('Want to know what it’s worth? Send me photos for a ',valueLink,'.');
+  output.replaceChildren(...[title,p,questions,a,serial.trim()?value:null].filter((node):node is HTMLElement=>node!==null));
   if(focusKey)output.querySelector<HTMLButtonElement>(`.sq-choice[data-key="${focusKey}"][aria-pressed="true"]`)?.focus();
  }
  function run(){if(!input)return;if(input.value!==serial){serial=input.value;answers={};}decode();}

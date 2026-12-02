@@ -1,9 +1,9 @@
 ---
-interface Props {headers:string[];rows:string[][];caption?:string;filterable?:boolean;anchor?:string;label?:string;}
-const {headers,rows,caption,filterable=false,anchor,label}=Astro.props;
+interface Props {headers:string[];rows:string[][];caption?:string;filterable?:boolean;anchor?:string;label?:string;htmlCells?:boolean;}
+const {headers,rows,caption,filterable=false,anchor,label,htmlCells=false}=Astro.props;
 ---
 <div class="gsl-tablewrap" role="region" aria-label={caption?`${caption}: Data Table`:'Serial Number Data Table'} tabindex="0" data-guild-chart={filterable?'true':undefined} data-chart-anchor={anchor} data-chart-label={label}>
- <table class="gsl-table"><caption>{caption}</caption><thead><tr>{headers.map(h=><th scope="col">{h}</th>)}</tr></thead><tbody>{rows.map(row=><tr>{row.map((cell,i)=>i===0?<th scope="row">{cell}</th>:<td data-label={headers[i]} class={cell==='N/A'?'is-na':undefined}>{cell}</td>)}</tr>)}</tbody></table>
+ <table class="gsl-table"><caption>{caption}</caption><thead><tr>{headers.map(h=><th scope="col">{h}</th>)}</tr></thead><tbody>{rows.map(row=><tr>{row.map((cell,i)=>i===0?<th scope="row">{cell}</th>:htmlCells?<td data-label={headers[i]}><span set:html={cell}/></td>:<td data-label={headers[i]} class={cell==='N/A'?'is-na':undefined}>{cell}</td>)}</tr>)}</tbody></table>
  <p class="gsl-empty" hidden>No Matching Rows In This Era.</p>
 </div>
 <style>

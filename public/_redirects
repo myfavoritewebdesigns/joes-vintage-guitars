@@ -6,6 +6,10 @@
 /rickenbacker-authentication-and-value-guides/ /blog/ 301
 /category/rickenbacker /blog/ 301
 /category/rickenbacker/* /blog/ 301
+# The Guild model charts moved back onto the Guild lookup (2026-12-02). The
+# browser keeps #models-1965 and the other chart anchors, which exist there too.
+/guild-model-prefix-serial-number-charts /guild-serial-number-lookup/ 301
+/guild-model-prefix-serial-number-charts/ /guild-serial-number-lookup/ 301
 # Preserve links shared during the Martin guide preview, before its URL rename.
 /martin-headstock-logo-chronology/ /martin-headstock-logo-dating-guide/ 301
 /martin-physical-features-dating-guide/ /martin-guitar-dating-guide/ 301

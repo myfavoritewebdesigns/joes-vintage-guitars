@@ -13,7 +13,7 @@ import '../styles/guild-guides.css';
 interface Props { title:string;metaTitle?:string;description:string;canonical:string; structuredData?:Record<string,unknown>[]; }
 const {title,metaTitle=title,description,canonical,structuredData=[]}=Astro.props;
 const hub='/guild-serial-number-lookup/';
-const modified=canonical===hub?'2026-12-01':'2026-10-15';
+const modified=canonical===hub?'2026-12-02':'2026-10-15';
 const guide=guildGuides.find(g=>canonical===`/${g.slug}/`);
 const photo=guide?.photo||'f48Front';
 const electricHero=['/guild-electric-guitar-identification/','/guild-pickup-and-hardware-dating-guide/'].includes(canonical);
