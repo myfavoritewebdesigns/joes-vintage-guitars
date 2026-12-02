@@ -1,4 +1,5 @@
 ---
+import { TUNER_HERO, HARDWARE_TWO, ERA_WIDE, ERA_NARROW, TUNER_SINGLE } from "../components/gibson-photo-sizes";
 import GibsonGuideLayout from '../layouts/GibsonGuideLayout.astro';
 import { getImage } from 'astro:assets';
 import TunerPhoto from '../components/TunerPhoto.astro';
@@ -12,6 +13,7 @@ import doubleRingButtons from '../assets/tuners/gibson-double-ring-kluson-button
 import wafflebackTuners from '../assets/tuners/1972-gibson-sg-custom-waffleback-klusons.jpg';
 import sealfastTuners from '../assets/tuners/gibson-kluson-sealfast-tuners.jpg';
 import groverTuners from '../assets/tuners/1959-gibson-es-355-grover-rotomatics.jpg';
+import flipOutTuners from '../assets/blog/norlin-les-paul-custom-year-guide/1983-gibson-les-paul-custom-flip-out-tuners.jpg';
 
 const title = 'Gibson Tuner Dating Guide: Kluson, Grover And More';
 const description = 'Date a vintage Gibson by its tuners: single-line and double-line Klusons, one or two button rings, Gibson Deluxe stamps, wafflebacks and Grovers.';
@@ -118,7 +120,7 @@ const schema = {
       publisher: { '@type': 'Organization', name: 'Joe’s Vintage Guitars', url: 'https://www.joesvintageguitarsaz.com/' },
       image: shareImageUrl,
       datePublished: '2026-09-09',
-      dateModified: '2026-09-15',
+      dateModified: '2026-12-01',
     },
     {
       '@type': 'BreadcrumbList', itemListElement: [
@@ -157,10 +159,10 @@ const schema = {
             <p class="tuner-lede">Compare real Kluson, Gibson Deluxe, waffleback, Sealfast and Grover tuners, then check the button and mounting evidence to see whether the hardware fits the guitar.</p>
         <p class="jvg-guide-context">I explain how hardware supports a date in <a class="underline underline-offset-4" href="/how-old-is-my-guitar/">how to find a guitar's age</a>.</p>
             <a class="tuner-hero__jump" href="#tuner-chart">Jump Straight To The Tuner Chart</a>
-            <p class="tuner-byline">By <a href="https://www.joesvintageguitarsaz.com/about-me/">Joe Dampt</a> · Updated September 9, 2026</p>
+            <p class="tuner-byline">By <a href="https://www.joesvintageguitarsaz.com/about-me/">Joe Dampt</a> · Updated December 1, 2026</p>
           </div>
           <aside class="tuner-read-card" aria-labelledby="read-tuner-title">
-            <img {...shareImage.attributes} src={shareImage.src} alt="Double-line Kluson Deluxe tuners on a vintage Gibson ES-335" loading="eager" fetchpriority="high" />
+            <img {...{ ...shareImage.attributes, sizes: TUNER_HERO }} src={shareImage.src} alt="Double-line Kluson Deluxe tuners on a vintage Gibson ES-335" loading="eager" fetchpriority="high" />
             <p class="tuner-eyebrow">Start Here</p>
             <h2 id="read-tuner-title">Identify A Tuner In Five Checks</h2>
             <ol>
@@ -215,9 +217,9 @@ const schema = {
           <div class="tuner-era-list">
             {klusonPhotos.map((tuner, index) => (
               <article class="tuner-era" id={tuner.id}>
-                <TunerPhoto src={tuner.src} id={`${tuner.id}-photo`} title={`${tuner.period}: ${tuner.name}`} alt={tuner.alt} caption={tuner.caption} />
+                <TunerPhoto src={tuner.src} id={`${tuner.id}-photo`} title={`${tuner.period}: ${tuner.name}`} alt={tuner.alt} caption={tuner.caption} sizes={index % 2 === 0 ? ERA_WIDE : ERA_NARROW} />
                 <div class="tuner-era__copy">
-                  <p class="tuner-era__number">Style {String(index + 1).padStart(2, '0')}</p>
+                  <p class="tuner-era__number">Style {index + 1}</p>
                   <p class="tuner-era__period">{tuner.period}</p>
                   <h3>{tuner.name}</h3>
                   <p>{tuner.summary}</p>
@@ -235,8 +237,8 @@ const schema = {
           <h2>Single-Ring Versus Double-Ring Kluson Buttons</h2>
           <p>The ring name refers to the molded ridges at the base of the plastic button, not the lines stamped into the metal casing. Combining both clues produces the useful date range.</p>
           <div class="tuner-photo-grid">
-            <TunerPhoto src={singleRingButtons} id="single-ring-buttons-photo" title="Single-Ring Kluson Buttons" alt="Close-up of single-ring Kluson tuner buttons on a vintage Gibson" caption="A single molded ring appears where each plastic button meets the shaft. This form is typical before about mid-1960." />
-            <TunerPhoto src={doubleRingButtons} id="double-ring-buttons-photo" title="Double-Ring Kluson Buttons" alt="Close-up of double-ring Kluson tuner buttons on a vintage Gibson" caption="Two molded rings appear at the base of each plastic button. This change occurred around mid-1960 and overlapped by model and stock." />
+            <TunerPhoto src={singleRingButtons} id="single-ring-buttons-photo" title="Single-Ring Kluson Buttons" alt="Close-up of single-ring Kluson tuner buttons on a vintage Gibson" caption="A single molded ring appears where each plastic button meets the shaft. This form is typical before about mid-1960." sizes={HARDWARE_TWO} />
+            <TunerPhoto src={doubleRingButtons} id="double-ring-buttons-photo" title="Double-Ring Kluson Buttons" alt="Close-up of double-ring Kluson tuner buttons on a vintage Gibson" caption="Two molded rings appear at the base of each plastic button. This change occurred around mid-1960 and overlapped by model and stock." sizes={HARDWARE_TWO} />
           </div>
           <div class="tuner-combination-grid">
             <div><h3>Single-Line Plus Single-Ring</h3><p>Most often mid-1956 to about mid-1960. The underside patent wording helps separate the earlier and later part of this range.</p></div>
@@ -253,9 +255,9 @@ const schema = {
           <div class="tuner-era-list">
             {premiumPhotos.map((tuner, index) => (
               <article class="tuner-era" id={tuner.id}>
-                <TunerPhoto src={tuner.src} id={`${tuner.id}-photo`} title={`${tuner.period}: ${tuner.name}`} alt={tuner.alt} caption={tuner.caption} />
+                <TunerPhoto src={tuner.src} id={`${tuner.id}-photo`} title={`${tuner.period}: ${tuner.name}`} alt={tuner.alt} caption={tuner.caption} sizes={index % 2 === 0 ? ERA_WIDE : ERA_NARROW} />
                 <div class="tuner-era__copy">
-                  <p class="tuner-era__number">Family {String(index + 1).padStart(2, '0')}</p>
+                  <p class="tuner-era__number">Family {index + 1}</p>
                   <p class="tuner-era__period">{tuner.period}</p>
                   <h3>{tuner.name}</h3>
                   <p>{tuner.summary}</p>
@@ -283,7 +285,7 @@ const schema = {
           <p>Many acoustic and lower-priced electric Gibsons used strip tuners, also called three-on-a-plate tuners. Their three gears share one metal base plate instead of using six independent units.</p>
           <p>Compare the headstock and tuner photographs in the <a href="/vintage-gibson-l-0-l-00-value-guide/">L-0 and L-00 identification guide</a>. The <a href="/gibson-southern-jumbo-authentication-guide/">Southern Jumbo authentication guide</a> also explains wartime tuner variation and the mounting evidence left by replacements.</p>
           <p>Closed-back Kluson strips follow a similar cover-stamp progression, but the changes can arrive later than they do on individual tuners. Many 1950s strips have oval plastic buttons and unplated brass posts. Plate shape, screw placement, posts, buttons and the exact Gibson model all matter.</p>
-          <TunerPhoto src={gibsonDeluxeTuners} id="gibson-deluxe-strip-photo" title="Gibson Deluxe Strip Tuners" alt="Two three-on-a-plate Gibson Deluxe strip tuners under serial number 917516 on a vintage Gibson headstock" caption="This photo shows two three-on-a-plate strips, not six individual tuners. Each cover is stamped Gibson Deluxe under serial 917516, a late-1960s serial reading." />
+          <TunerPhoto src={gibsonDeluxeTuners} id="gibson-deluxe-strip-photo" title="Gibson Deluxe Strip Tuners" alt="Two three-on-a-plate Gibson Deluxe strip tuners under serial number 917516 on a vintage Gibson headstock" caption="This photo shows two three-on-a-plate strips, not six individual tuners. Each cover is stamped Gibson Deluxe under serial 917516, a late-1960s serial reading." sizes={TUNER_SINGLE} />
           <p>See the strip-tuner examples in the <a href="https://www.joesvintageguitarsaz.com/post/gibson-les-paul-junior-guide/">Les Paul Junior guide</a>, the <a href="https://www.joesvintageguitarsaz.com/post/gibson-les-paul-tv-model-guide/">Les Paul TV Model guide</a> and the <a href="https://www.joesvintageguitarsaz.com/post/1955-1958-tv-yellow-les-paul-special-guide/">TV Yellow Les Paul Special guide</a>.</p>
         </section>
 
@@ -292,6 +294,18 @@ const schema = {
           <h2>Gibson Tuners After The Mid-1970s</h2>
           <p>There isn’t one factory-wide tuner timeline for late-1970s and early-1980s Gibsons. Gibson used model-dependent combinations of Gibson-branded enclosed tuners supplied by Schaller, Grover Rotomatics and remaining Kluson-style units. Some Gibson-branded Schallers have a flower or leaf motif, while other enclosed versions use a plainer casing.</p>
           <p>Read the maker mark, country stamp, mounting screw position, bushing and footprint before assigning a date. Reverse Firebirds are another separate family: the 1963 to 1965 reverse models used rear-projecting planetary banjo-style tuners, while the later non-reverse guitars used conventional tuners. See the <a href="https://www.joesvintageguitarsaz.com/post/gibson-firebird-history-authentication-value/">Gibson Firebird guide</a> for that model-specific construction.</p>
+          <article class="tuner-era tuner-era--portrait" id="flip-out-tuners">
+            <TunerPhoto src={flipOutTuners} id="flip-out-tuners-photo" title="Early 1980s: Flip-Out Crank Tuners" alt="Three gold flip-out crank tuners with their winding levers open on the headstock of a 1983 Gibson Les Paul Custom" caption="Flip-out crank tuners on a 1983 Les Paul Custom with the winding levers open. Each lever turns on a small pin near the edge of the metal button." sizes={ERA_NARROW} />
+            <div class="tuner-era__copy">
+              <p class="tuner-era__period">Early 1980s Examples</p>
+              <h3>Flip-Out Crank Tuners</h3>
+              <p>Some early-1980s Gibsons have a small winding lever built into each metal tuner button. The lever flips out so you can wind a string quickly by hand, then folds away when you’re done.</p>
+              <p>Gibson’s 1980 catalog names Crank tuner buttons in its Les Paul Custom specifications. The <a href="/post/norlin-les-paul-custom-year-guide/#les-paul-custom-tuners">Les Paul Custom guide</a> shows them beside the other tuners found on that model.</p>
+              <h4>Flip-Out Identification Clues</h4>
+              <ul><li>Metal keystone button</li><li>Small pivot pin near the edge</li><li>Folding lever with a round handle</li></ul>
+              <p class="tuner-era__note"><strong>Dating limit:</strong> The levers support an early-1980s date, although a tuner set can be moved to another guitar. Check the mounting holes, serial number and pot codes too. I see a lot of these with broken parts, so go easy on the levers and leave them folded for everyday tuning.</p>
+            </div>
+          </article>
         </section>
 
         <section class="tuner-section" id="original-or-replacement">
@@ -399,6 +413,7 @@ const schema = {
   .tuner-era ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
   .tuner-era li { border: 1px solid var(--color-rule); border-radius: 999px; background: var(--color-cream); padding: .35rem .7rem; color: #4d4039; font-size: .8rem; font-weight: 700; }
   .tuner-era__note { margin: 1.2rem 0 0; border-left: 3px solid var(--color-gold); padding: .7rem 0 .7rem 1rem; color: #5f5149; font-size: .92rem; line-height: 1.65; }
+  .tuner-era--portrait :global(.serial-photo-link img) { aspect-ratio: auto; }
   .tuner-photo-grid, .tuner-combination-grid, .tuner-check-grid, .tuner-related-grid { display: grid; gap: 1rem; margin-top: 1.5rem; }
   .tuner-combination-grid > div, .tuner-check-grid > div { border: 1px solid var(--color-rule); border-radius: .75rem; background: var(--color-cream); padding: 1.2rem; }
   .tuner-combination-grid h3 { margin: 0 0 .55rem; font-family: var(--font-display); font-size: 1.3rem; }
@@ -433,6 +448,9 @@ const schema = {
     .tuner-era { grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .9fr); gap: 2.5rem; }
     .tuner-era:nth-child(even) :global(.tuner-photo) { order: 2; }
     .tuner-era:nth-child(even) .tuner-era__copy { order: 1; }
+    .tuner-section > .tuner-era--portrait { grid-template-columns: minmax(0, .9fr) minmax(18rem, 1.25fr); }
+    .tuner-section > .tuner-era--portrait :global(.tuner-photo) { order: 0; }
+    .tuner-section > .tuner-era--portrait .tuner-era__copy { order: 1; }
   }
   @media (min-width: 1024px) {
     .tuner-hero { padding-top: 18rem; padding-bottom: 4rem; }

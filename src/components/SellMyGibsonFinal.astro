@@ -1,4 +1,5 @@
 ---
+import { SELL_SHIPPING } from "./selling-photo-sizes";
 import LicensedImage from "./primitives/LicensedImage.astro";
 import Button from "./primitives/Button.astro";
 import LeadForm from "./LeadForm.astro";
@@ -226,10 +227,10 @@ const lymanPhoto = resolveImage("images/sell-gibson/vintage-gibson-guitar-seller
       <p>You'll deal with me from the first message through payment. Here's what I need to get started.</p>
     </header>
     <div class="smg-steps">
-      <article><span>01</span><h3>Send Me Photos</h3><p>Take clear photos of the front, back, headstock, serial number and case. Please don't clean or repair the guitar first.</p></article>
-      <article><span>02</span><h3>I'll Look It Over</h3><p>I'll identify the guitar and check the details that affect its value. There's no charge for the appraisal.</p></article>
-      <article><span>03</span><h3>I'll Make an Offer</h3><p>If it's a guitar I can buy, I'll make you a cash offer. You're free to accept it or turn it down.</p></article>
-      <article><span>04</span><h3>Agree On Shipping And Payment</h3><p>If you decide to sell, we'll agree on the shipping and payment method before the guitar moves.</p></article>
+      <article><span>1</span><h3>Send Me Photos</h3><p>Take clear photos of the front, back, headstock, serial number and case. Please don't clean or repair the guitar first.</p></article>
+      <article><span>2</span><h3>I'll Look It Over</h3><p>I'll identify the guitar and check the details that affect its value. There's no charge for the appraisal.</p></article>
+      <article><span>3</span><h3>I'll Make an Offer</h3><p>If it's a guitar I can buy, I'll make you a cash offer. You're free to accept it or turn it down.</p></article>
+      <article><span>4</span><h3>Agree On Shipping And Payment</h3><p>If you decide to sell, we'll agree on the shipping and payment method before the guitar moves.</p></article>
     </div>
   </section>
 
@@ -243,7 +244,7 @@ const lymanPhoto = resolveImage("images/sell-gibson/vintage-gibson-guitar-seller
         <div class="smg-shipping__included"><strong>There's no shipping cost to you.</strong> Through my special FedEx account, the box, professional packing, fully insured shipping and tracking are all provided at the FedEx location.</div>
       </div>
       <figure class="smg-shipping__photo">
-        <LicensedImage src={shippingPhoto} alt="Two Gibson guitars and two vintage amplifiers at a FedEx counter for packing and insured shipping" width={720} loading="lazy" />
+        <LicensedImage src={shippingPhoto} alt="Two Gibson guitars and two vintage amplifiers at a FedEx counter for packing and insured shipping" width={720} loading="lazy" sizes={SELL_SHIPPING} />
         <figcaption>Two Gibson guitars and two vintage amps at the FedEx counter.</figcaption>
       </figure>
     </div>
@@ -295,12 +296,12 @@ const lymanPhoto = resolveImage("images/sell-gibson/vintage-gibson-guitar-seller
       <p>Clear, straight-on photos help me evaluate your Gibson and determine what I can pay. Use natural light, and don't remove pickups, open the electronics or take anything apart.</p>
     </div>
     <ol>
-      <li><span>01</span><strong>Full Front</strong><small>Include the entire body and headstock.</small></li>
-      <li><span>02</span><strong>Full Back</strong><small>Show the neck, body and any wear or repairs.</small></li>
-      <li><span>03</span><strong>Headstock Front</strong><small>Keep the logo, tuners and truss-rod cover in view.</small></li>
-      <li><span>04</span><strong>Headstock Back</strong><small>Photograph the serial number and factory stamps clearly.</small></li>
-      <li><span>05</span><strong>Bridge and Controls</strong><small>Show the pickups, knobs, bridge and tailpiece.</small></li>
-      <li><span>06</span><strong>Case and Paperwork</strong><small>Include tags, receipts, old parts and family photos.</small></li>
+      <li><span>1</span><strong>Full Front</strong><small>Include the entire body and headstock.</small></li>
+      <li><span>2</span><strong>Full Back</strong><small>Show the neck, body and any wear or repairs.</small></li>
+      <li><span>3</span><strong>Headstock Front</strong><small>Keep the logo, tuners and truss-rod cover in view.</small></li>
+      <li><span>4</span><strong>Headstock Back</strong><small>Photograph the serial number and factory stamps clearly.</small></li>
+      <li><span>5</span><strong>Bridge and Controls</strong><small>Show the pickups, knobs, bridge and tailpiece.</small></li>
+      <li><span>6</span><strong>Case and Paperwork</strong><small>Include tags, receipts, old parts and family photos.</small></li>
     </ol>
   </section>
 

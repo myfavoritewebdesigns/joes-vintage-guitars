@@ -1,4 +1,5 @@
 ---
+import { FENDER_680, FENDER_TWO } from "../components/fender-photo-sizes";
 import GuideHero from "../components/GuideHero.astro";
 /**
  * Fender Mustang dating guide. SEVENTH OF THE MODEL-AXIS SPOKES.
@@ -407,7 +408,7 @@ const breadcrumbSchema = {
         </table></div>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(MUS, "1972-fender-mustang-sunburst-pearloid-pickguard.jpg")} alt="Front of a 1972 Fender Mustang in three-colour sunburst with a pearloid pickguard and the Dynamic Vibrato" width={1400} />
+            <LicensedImage src={bmeta(MUS, "1972-fender-mustang-sunburst-pearloid-pickguard.jpg")} alt="Front of a 1972 Fender Mustang in three-colour sunburst with a pearloid pickguard and the Dynamic Vibrato" width={1400} sizes={FENDER_680} />
             <figcaption>A 1972 in three-colour sunburst. By the early 1970s the model had settled into its final form, and honest examples like this are the affordable way into a real vintage Fender.</figcaption>
           </figure>
         </div>
@@ -425,11 +426,11 @@ const breadcrumbSchema = {
         <p>Because the two moved separately, the combination narrows things further than either alone. A small headstock with a gold logo is 1964 or 1965. A large headstock still wearing a gold logo is the late 1965 to 1967 window. A large headstock with a black logo is 1967 or 1968 onward.</p>
         <div class="figrow">
           <figure class="sfig">
-            <LicensedImage src={bmeta(MUS, "vintage-fender-mustang-transition-logo-headstock.jpg")} alt="Headstock of a vintage Fender Mustang showing the gold transition Fender logo above the Mustang model name on a maple face" width={700} />
+            <LicensedImage src={bmeta(MUS, "vintage-fender-mustang-transition-logo-headstock.jpg")} alt="Headstock of a vintage Fender Mustang showing the gold transition Fender logo above the Mustang model name on a maple face" width={700} sizes={FENDER_TWO} />
             <figcaption>The gold transition logo, with the model name beneath it.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta(MUS, "1971-fender-mustang-cbs-headstock-logo.jpg")} alt="Headstock of a 1971 Fender Mustang showing the large CBS-era headstock with the bold black Fender logo and Mustang model name" width={700} />
+            <LicensedImage src={bmeta(MUS, "1971-fender-mustang-cbs-headstock-logo.jpg")} alt="Headstock of a 1971 Fender Mustang showing the large CBS-era headstock with the bold black Fender logo and Mustang model name" width={700} sizes={FENDER_TWO} />
             <figcaption>The larger CBS headstock on a 1971, wearing the bold black logo over a natural maple face.</figcaption>
           </figure>
         </div>
@@ -448,7 +449,7 @@ const breadcrumbSchema = {
         <p><b>The engraving on the plate is the dating check.</b> The earliest units read Fender Dynamic Vibrato Pat. Pend. Around 1967 the engraving changed to carry a patent number instead. So Pat. Pend. points at roughly 1964 to 1966, and a patent number points at 1967 and later.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(MUS, "fender-mustang-dynamic-vibrato-pat-pend.jpg")} alt="Close view of the Dynamic Vibrato plate on a 1965 Fender Mustang engraved Fender Dynamic Vibrato Pat. Pend." width={1000} />
+            <LicensedImage src={bmeta(MUS, "fender-mustang-dynamic-vibrato-pat-pend.jpg")} alt="Close view of the Dynamic Vibrato plate on a 1965 Fender Mustang engraved Fender Dynamic Vibrato Pat. Pend." width={1000} sizes={FENDER_680} />
             <figcaption>Pat. Pend. on the plate of a 1965. On a guitar being sold as 1967 or later, this wording is the thing to ask about.</figcaption>
           </figure>
         </div>
@@ -467,7 +468,7 @@ const breadcrumbSchema = {
         <p>That gives you a check you can make from a photograph. A tortoise guard on a red or a blue body, or a white guard on an Olympic White body, is telling you either that the guard has been swapped or that the guitar has been refinished into a colour it did not start as. Neither is fatal, and both change the price.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(MUS, "1960s-fender-mustang-olympic-white-tortoiseshell-pickguard.jpg")} alt="Early 1960s Fender Mustang in Olympic White with a tortoiseshell celluloid pickguard leaning against a vintage Fender amplifier" width={1200} />
+            <LicensedImage src={bmeta(MUS, "1960s-fender-mustang-olympic-white-tortoiseshell-pickguard.jpg")} alt="Early 1960s Fender Mustang in Olympic White with a tortoiseshell celluloid pickguard leaning against a vintage Fender amplifier" width={1200} sizes={FENDER_680} />
             <figcaption>Olympic White with a tortoiseshell guard, which is the correct pairing. The same guard on a Dakota Red body would not be.</figcaption>
           </figure>
         </div>
@@ -489,11 +490,11 @@ const breadcrumbSchema = {
         </table></div>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(MUS, "fender-competition-mustang-red-racing-stripes.jpg")} alt="Body of a vintage Fender Competition Mustang in Competition Red showing the diagonal racing stripes across the front" width={1200} />
+            <LicensedImage src={bmeta(MUS, "fender-competition-mustang-red-racing-stripes.jpg")} alt="Body of a vintage Fender Competition Mustang in Competition Red showing the diagonal racing stripes across the front" width={1200} sizes={FENDER_680} />
             <figcaption>Competition Red, the most common of the three finishes and the most attainable way into a Competition guitar.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta(MUS, "fender-competition-mustang-red-back-player-wear.jpg")} alt="The back of a Competition Red Fender Mustang showing plain red with no racing stripe, heavy player wear, and an F neck plate stamped 340349" width={1600} />
+            <LicensedImage src={bmeta(MUS, "fender-competition-mustang-red-back-player-wear.jpg")} alt="The back of a Competition Red Fender Mustang showing plain red with no racing stripe, heavy player wear, and an F neck plate stamped 340349" width={1600} sizes={FENDER_680} />
             <figcaption>The same check from behind. This back is plain, so the stripe is front only, which puts the guitar after the earliest wrap-around examples. The wear is honest playwear rather than a refinish tell.</figcaption>
           </figure>
         </div>
@@ -527,7 +528,7 @@ const breadcrumbSchema = {
         <p>The dots are pearloid on effectively every Mustang. Clay dots are a possibility only on the very earliest 1964 guitars, which makes them a narrow claim to check rather than a general early-Fender tell.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(MUS, "fender-mustang-rosewood-fingerboard-pearl-dots.jpg")} alt="The rosewood fingerboard of a vintage Fender Mustang showing pearloid dot inlays on the veneer board" width={1200} />
+            <LicensedImage src={bmeta(MUS, "fender-mustang-rosewood-fingerboard-pearl-dots.jpg")} alt="The rosewood fingerboard of a vintage Fender Mustang showing pearloid dot inlays on the veneer board" width={1200} sizes={FENDER_680} />
             <figcaption>The veneer board with pearloid dots, correct across the whole run.</figcaption>
           </figure>
         </div>
@@ -546,7 +547,7 @@ const breadcrumbSchema = {
         <p><b>The stock circuit is parallel, in phase or out of phase, and it does not offer a series or humbucking mode from the factory.</b> A Mustang that does has been rewired, which is a common modification rather than an original feature. So has one with replaced switches. Neither is automatically a problem, and both are things to price.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(MUS, "1965-fender-mustang-dakota-red-front.jpg")} alt="Front of a 1965 Fender Mustang in Dakota Red showing the two angled single-coil pickups, the two slide switches, the control plate and the Dynamic Vibrato" width={1400} />
+            <LicensedImage src={bmeta(MUS, "1965-fender-mustang-dakota-red-front.jpg")} alt="Front of a 1965 Fender Mustang in Dakota Red showing the two angled single-coil pickups, the two slide switches, the control plate and the Dynamic Vibrato" width={1400} sizes={FENDER_680} />
             <figcaption>A 1965 in Dakota Red with the standard layout: two angled single coils, the two slide switches above them, and the white pearloid guard that belongs on a red body.</figcaption>
           </figure>
         </div>
@@ -576,7 +577,7 @@ const breadcrumbSchema = {
         <p>On a Mustang the plate itself carries information before you read the digits. A pre-CBS guitar from 1964 or 1965 wears the L-series plate, an L followed by five digits. From late 1965 Fender moved to the large plate with an embossed F below the serial, and that F plate ran through the rest of the vintage era.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(MUS, "fender-mustang-f-neck-plate-serial-number.jpg")} alt="Back of a mid-1960s Fender Mustang neck showing the large F neck plate stamped with serial number 108216" width={1200} />
+            <LicensedImage src={bmeta(MUS, "fender-mustang-f-neck-plate-serial-number.jpg")} alt="Back of a mid-1960s Fender Mustang neck showing the large F neck plate stamped with serial number 108216" width={1200} sizes={FENDER_680} />
             <figcaption>An F plate reading 108216, on a guitar whose gold logo, Pat. Pend. vibrato and white pearloid guard on a red body all agree with it.</figcaption>
           </figure>
         </div>

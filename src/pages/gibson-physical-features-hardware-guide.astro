@@ -1,4 +1,5 @@
 ---
+import { HARDWARE_PANCAKE, HARDWARE_THREE, ERA_WIDE, ERA_NARROW, HARDWARE_BODY } from "../components/gibson-photo-sizes";
 import GibsonGuideLayout from '../layouts/GibsonGuideLayout.astro';
 import { getImage } from 'astro:assets';
 import FeatureHardwarePhoto from '../components/FeatureHardwarePhoto.astro';
@@ -241,9 +242,9 @@ const schema = {
           <h2>The Made in USA Stamp and Volute</h2>
           <p>These two clues often appear together on 1970s Gibsons, but they answer different questions. The stamp is a factory marking. The volute is a raised area of wood behind the nut, intended to reinforce the headstock transition.</p>
           <div class="fh-photo-grid fh-photo-grid--three">
-            <FeatureHardwarePhoto src={madeInUsaStamp} id="made-in-usa-stamp" title="1971 Flying V Made in USA Stamp" alt="Made in USA stamp pressed into the back of a red 1971 Gibson Flying V Medallion headstock" caption="The Made in USA stamp sits alone on the back of this 1971 Flying V Medallion headstock. The Grover tuners are later replacements and should not be used to date it." />
-            <FeatureHardwarePhoto src={volutePhoto} id="gibson-volute" title="1972 SG Custom Volute" alt="Raised volute behind the nut on a 1972 Gibson SG Custom" caption="The ridge between the neck and headstock is the volute. Its presence can support an era, but its size cannot identify one exact year." />
-            <FeatureHardwarePhoto src={noVolutePhoto} id="gibson-no-volute" title="Neck With No Volute" alt="Smooth neck-to-headstock transition with no volute on a vintage Gibson Les Paul" caption="This earlier-style neck flows into the headstock without the raised reinforcement seen on many Norlin-era guitars." />
+            <FeatureHardwarePhoto src={madeInUsaStamp} id="made-in-usa-stamp" title="1971 Flying V Made in USA Stamp" alt="Made in USA stamp pressed into the back of a red 1971 Gibson Flying V Medallion headstock" caption="The Made in USA stamp sits alone on the back of this 1971 Flying V Medallion headstock. The Grover tuners are later replacements and should not be used to date it." sizes={HARDWARE_THREE} />
+            <FeatureHardwarePhoto src={volutePhoto} id="gibson-volute" title="1972 SG Custom Volute" alt="Raised volute behind the nut on a 1972 Gibson SG Custom" caption="The ridge between the neck and headstock is the volute. Its presence can support an era, but its size cannot identify one exact year." sizes={HARDWARE_THREE} />
+            <FeatureHardwarePhoto src={noVolutePhoto} id="gibson-no-volute" title="Neck With No Volute" alt="Smooth neck-to-headstock transition with no volute on a vintage Gibson Les Paul" caption="This earlier-style neck flows into the headstock without the raised reinforcement seen on many Norlin-era guitars." sizes={HARDWARE_THREE} />
           </div>
           <div class="fh-split-copy">
             <div><h3>How to Read the Stamp</h3><p>A Made in USA stamp is strong evidence that a regular-production Gibson was made after 1969. It is not a universal rule. Les Paul Classics, historic reissues, Custom Shop instruments and other special formats can omit it or follow period-correct styling.</p></div>
@@ -257,9 +258,9 @@ const schema = {
           <h2>Gibson Neck Construction by Era</h2>
           <p>These three examples describe a common solidbody sequence. Use raking light across the back of the neck and follow suspected glue seams from the heel toward the headstock.</p>
           <div class="fh-era-list">
-            {neckExamples.map(feature => (
+            {neckExamples.map((feature, photoIndex) => (
               <article class="fh-era" id={feature.id}>
-                <FeatureHardwarePhoto src={feature.src} id={`${feature.id}-photo`} title={`${feature.period}: ${feature.name}`} alt={feature.alt} caption={feature.caption} />
+                <FeatureHardwarePhoto src={feature.src} id={`${feature.id}-photo`} title={`${feature.period}: ${feature.name}`} alt={feature.alt} caption={feature.caption} sizes={photoIndex % 2 === 0 ? ERA_WIDE : ERA_NARROW} />
                 <div class="fh-era__copy">
                   <p class="fh-era__period">{feature.period}</p>
                   <h3>{feature.name}</h3>
@@ -290,7 +291,7 @@ const schema = {
           <h2>How to Identify a Gibson Pancake Body</h2>
           <p>A pancake body is not simply a body made from more than one piece of wood. From late 1969 through the 1977 phaseout, many Les Pauls used two thicker mahogany sections with a thin maple crossband between them. The narrow middle layer can appear as a light line around the body edge.</p>
           <div class="fh-body-example" style="grid-template-columns:1fr">
-            <div class="jvg-img2"><FeatureHardwarePhoto src={clearPancakeBody} id="les-paul-pancake-body-clear" title="Visible Pancake Body Layers" alt="Side of a 1970 Gibson Les Paul Deluxe showing the thin maple layer between two mahogany body sections" caption="Primary construction example: the transparent side finish on this 1970 Les Paul Deluxe makes the thin maple crossband between the mahogany layers easier to see. This Deluxe illustrates the construction also found on period Customs." /><FeatureHardwarePhoto src={pancakeBodyPhoto} id="les-paul-pancake-body" title="Pancake Seam Under Black Finish" alt="Black Les Paul body edge with a faint horizontal seam" caption="Black-finish comparison: opaque paint on the side and back can hide the wood layers. On this low-impedance Les Paul, the pancake construction is visible only as a faint line through the finish." /></div>
+            <div class="jvg-img2"><FeatureHardwarePhoto src={clearPancakeBody} id="les-paul-pancake-body-clear" title="Visible Pancake Body Layers" alt="Side of a 1970 Gibson Les Paul Deluxe showing the thin maple layer between two mahogany body sections" caption="Primary construction example: the transparent side finish on this 1970 Les Paul Deluxe makes the thin maple crossband between the mahogany layers easier to see. This Deluxe illustrates the construction also found on period Customs." sizes={HARDWARE_PANCAKE} /><FeatureHardwarePhoto src={pancakeBodyPhoto} id="les-paul-pancake-body" title="Pancake Seam Under Black Finish" alt="Black Les Paul body edge with a faint horizontal seam" caption="Black-finish comparison: opaque paint on the side and back can hide the wood layers. On this low-impedance Les Paul, the pancake construction is visible only as a faint line through the finish." sizes={HARDWARE_PANCAKE} /></div>
             <div class="fh-layer-card" role="img" aria-label="Simplified cross-section of a Les Paul pancake body showing the maple top, upper mahogany section, thin maple crossband and lower mahogany section">
               <div class="fh-layer fh-layer--top"><span>Carved Maple Top</span></div>
               <div class="fh-layer fh-layer--mahogany"><span>Upper Mahogany Section</span></div>
@@ -311,9 +312,9 @@ const schema = {
           <h2>No-Wire ABR-1, Wired ABR-1, Harmonica And Nashville Bridges</h2>
           <p>First identify the bridge family. Then inspect the posts, inserts, saddle screws and finish underneath it for evidence that the original style has been replaced.</p>
           <div class="fh-era-list">
-            {bridgeExamples.map(feature => (
+            {bridgeExamples.map((feature, photoIndex) => (
               <article class="fh-era" id={feature.id}>
-                <FeatureHardwarePhoto src={feature.src} id={`${feature.id}-photo`} title={`${feature.period}: ${feature.name}`} alt={feature.alt} caption={feature.caption} />
+                <FeatureHardwarePhoto src={feature.src} id={`${feature.id}-photo`} title={`${feature.period}: ${feature.name}`} alt={feature.alt} caption={feature.caption} sizes={photoIndex % 2 === 0 ? ERA_WIDE : ERA_NARROW} />
                 <div class="fh-era__copy">
                   <p class="fh-era__period">{feature.period}</p>
                   <h3>{feature.name}</h3>
@@ -326,7 +327,7 @@ const schema = {
             ))}
           </div>
           <div class="fh-body-example" id="bridge-saddles">
-            <FeatureHardwarePhoto src={nylonSaddles} id="nylon-bridge-saddles" title="Gibson Nylon Bridge Saddles" alt="Close view of cream nylon saddles in a vintage Gibson ABR-1 bridge" caption="Gibson began changing from metal to nylon saddles during 1962. This saddle material continued on many models into the 1970s." />
+            <FeatureHardwarePhoto src={nylonSaddles} id="nylon-bridge-saddles" title="Gibson Nylon Bridge Saddles" alt="Close view of cream nylon saddles in a vintage Gibson ABR-1 bridge" caption="Gibson began changing from metal to nylon saddles during 1962. This saddle material continued on many models into the 1970s." sizes={HARDWARE_BODY} />
             <div class="fh-layer-card fh-layer-card--copy">
               <h3>Metal And Nylon Saddles Can Overlap</h3>
               <p>Metal saddles are typical before the 1962 transition. Nylon saddles begin appearing during 1962 and continued for years, so they are not a one-year feature. A small number of late 1962 and early 1963 bridges combine nylon saddles with the earlier no-wire body.</p>

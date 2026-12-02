@@ -1,4 +1,5 @@
 ---
+import { ES_STORY_HERO, ES_MOSAIC } from "./story-photo-sizes";
 import { Image } from "astro:assets";
 import ownerPhoto from "../assets/blog/one-family-1959-gibson-es-355/1959-gibson-es-355-original-owners-son.jpg";
 import detail2 from "../assets/blog/one-family-1959-gibson-es-355/1959-gibson-es-355-detail-2.jpg";
@@ -29,7 +30,7 @@ const details = [
       <a class="es-read" href="#story">Read the Story</a>
     </div>
     <figure class="es-hero__figure">
-      <Image src={ownerPhoto} alt="The original owner's son holding the family's 1959 Gibson ES-355" width={1400} priority />
+      <Image src={ownerPhoto} alt="The original owner's son holding the family's 1959 Gibson ES-355" width={1400} priority sizes={ES_STORY_HERO} />
       <figcaption><strong>The Handoff</strong><span>The original owner's son with the guitar his family kept and played since 1959.</span></figcaption>
     </figure>
     <div class="es-year" aria-hidden="true">1959</div>
@@ -65,8 +66,8 @@ const details = [
     <div class="es-mosaic">
       {details.map(([src, alt], index) => (
         <figure>
-          <Image src={src} alt={alt} width={1200} />
-          <span>{String(index + 1).padStart(2, "0")}</span>
+          <Image src={src} alt={alt} width={1200} sizes={ES_MOSAIC} />
+          <span>{index + 1}</span>
         </figure>
       ))}
     </div>
@@ -76,9 +77,9 @@ const details = [
     <p class="es-kicker">Collector's Notes</p>
     <h2>The Guitar, the Changes, and the Family Record</h2>
     <div class="es-note-grid">
-      <div><strong>01</strong><h3>Golden-Year Gibson</h3><p>The ES-355 was Gibson's top semi-hollow electric in 1959, one of the most closely watched years in the company's history.</p></div>
-      <div><strong>02</strong><h3>One-Family History</h3><p>The guitar came directly from the original owner's son. That clear line of ownership is rare and worth preserving.</p></div>
-      <div><strong>03</strong><h3>Original Where It Counts</h3><p>The stereo wiring was changed to mono. The rest of the guitar has stayed original, including its finish and hardware.</p></div>
+      <div><strong>1</strong><h3>Golden-Year Gibson</h3><p>The ES-355 was Gibson's top semi-hollow electric in 1959, one of the most closely watched years in the company's history.</p></div>
+      <div><strong>2</strong><h3>One-Family History</h3><p>The guitar came directly from the original owner's son. That clear line of ownership is rare and worth preserving.</p></div>
+      <div><strong>3</strong><h3>Original Where It Counts</h3><p>The stereo wiring was changed to mono. The rest of the guitar has stayed original, including its finish and hardware.</p></div>
     </div>
     <a class="es-archive" href="/category/museum-original-owners/">Explore the JVG Museum and Original Owners Archive</a>
   </section>
