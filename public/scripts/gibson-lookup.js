@@ -635,6 +635,24 @@
   }));
   $('#gsl-find-link').addEventListener('click', (e) => { e.preventDefault(); openExplore(); });
   // Old links to the removed "Where to Find" section open the same panel here.
+  // ---------- Floating contact buttons ----------
+  // On narrow screens the site's chat, phone and email buttons can sit on top of the serial box and the Look It Up
+  // button. They fade out only while they would cover that row and come back once it scrolls clear. Opacity and
+  // visibility keep their box in place, so the check never flickers.
+  const quick = document.querySelector('aside[aria-label="Quick contact"]');
+  const entryRow = $('.entry__row');
+  if (quick && entryRow) {
+    const check = () => {
+      const a = quick.getBoundingClientRect();
+      const b = entryRow.getBoundingClientRect();
+      quick.classList.toggle('qc-tucked', a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
+    };
+    // Two rectangle reads per scroll event are cheap, so the check runs directly.
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    check();
+  }
+
   const fromHash = () => { if (window.location.hash === '#find-number') openExplore(); };
   window.addEventListener('hashchange', fromHash);
   fromHash();

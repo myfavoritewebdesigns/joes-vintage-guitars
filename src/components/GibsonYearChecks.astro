@@ -95,8 +95,8 @@ const checks = [
               <span class:list={['yc__verdict', c.strong && 'yc__verdict--strong']}>{c.verdict}</span>
             </div>
             <div class="yc__pair">
-              <figure><LicensedImage src={c.photo} alt={c.alt} widths={[360, 720]} sizes="(max-width: 560px) calc(50vw - 40px), 340px" /><figcaption>{c.cap}</figcaption></figure>
-              <figure><LicensedImage src={c.other} alt={c.otherAlt} widths={[360, 720]} sizes="(max-width: 560px) calc(50vw - 40px), 340px" /><figcaption>{c.otherCap}</figcaption></figure>
+              <figure><LicensedImage src={c.photo} alt={c.alt} widths={[360, 480, 720]} ownSizes sizes="(max-width: 860px) calc(50vw - 46px), (max-width: 1023px) 230px, (max-width: 1349px) 30vw, 416px" /><figcaption>{c.cap}</figcaption></figure>
+              <figure><LicensedImage src={c.other} alt={c.otherAlt} widths={[360, 480, 720]} ownSizes sizes="(max-width: 860px) calc(50vw - 46px), (max-width: 1023px) 230px, (max-width: 1349px) 30vw, 416px" /><figcaption>{c.otherCap}</figcaption></figure>
             </div>
             <p>{c.text} <a href={c.href}>{c.link}&nbsp;→</a></p>
           </li>

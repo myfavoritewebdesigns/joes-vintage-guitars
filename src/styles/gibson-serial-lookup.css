@@ -313,3 +313,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .gsl *, .gsl *::before, .gsl *::after { animation: none !important; transition: none !important; } }
+
+/* Floating contact buttons fade out while they would cover the serial box (gibson-lookup.js). */
+aside[aria-label="Quick contact"] { transition: opacity .2s, visibility .2s; }
+aside[aria-label="Quick contact"].qc-tucked { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Links inside FAQ answers. */
+.faq p a { color: var(--color-wine-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.faq p a:hover { color: var(--color-wine); }
