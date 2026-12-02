@@ -554,15 +554,15 @@
         <p class="eyebrow">Next step</p>
         <h3 id="xc-h">Now confirm it with the guitar itself</h3>
         <p class="xc__lede">Serial numbers are not always 100 percent accurate${multi ? ', and this one fits more than one year' : ''}. Original parts and construction narrow it down. Start with these:</p>
-        ${multi ? `
-        <figure class="xc__ex">
-          ${img('impressed')}
-          <figcaption><span class="eyebrow">Worked example from Joe’s bench</span><strong>846395: 1966 or 1969?</strong>
-          <p>This serial number corresponds to 1966 and 1969. We cross-referenced it with the <a href="${LIVE}/gibson-knob-dating-guide/" target="_blank" rel="noopener">knobs</a>, <a href="${LIVE}/gibson-physical-features-hardware-guide/#neck-construction" target="_blank" rel="noopener">neck construction</a>, <a href="${LIVE}/gibson-tuner-dating-guide/" target="_blank" rel="noopener">tuners</a> and <a href="${LIVE}/gibson-headstock-logo-chronology/" target="_blank" rel="noopener">logo</a> to determine that it was a 1966. <a href="#narrow-the-year">See all five checks on this guitar</a>.</p></figcaption>
-        </figure>` : ''}
         <div class="xc__grid">${set.map((k, i) => `<a class="xc__card" href="${LIVE}${XC[k][1]}" target="_blank" rel="noopener">
           <span class="xc__media"><img src="${CFG.xc[k] || ''}" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="xc__n">${i + 1}</span></span>
           <span class="xc__body"><strong>${esc(XC[k][0])}</strong><small>${esc(XC[k][2])}</small></span><span class="xc__go" aria-hidden="true">→</span></a>`).join('')}</div>
+        ${multi ? `
+        <div class="xc__ex">
+          ${img('impressed')}
+          <p class="xc__ex-text"><span class="eyebrow">Worked example from Joe’s bench</span><strong>846395: 1966 or 1969?</strong></p>
+          <a class="xc__ex-btn" href="#narrow-the-year">See how to narrow down the year <span aria-hidden="true">↓</span></a>
+        </div>` : ''}
         <p class="xc__models"><b>Model dating guides:</b> ${MODELS.map(([t, h]) => `<a href="${LIVE}${h}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</p>
         <p class="xc__help">Still unsure? <a href="${LIVE}/free-appraisal/gibson/" target="_blank" rel="noopener">Send Joe photos for a free Gibson appraisal →</a></p>
       </section>`, focus);

@@ -170,12 +170,14 @@
 .gsl .xc .eyebrow { color: var(--wine); }
 .gsl .xc h3 { font-family: var(--display); font-weight: 500; color: var(--wine-dark); font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.1; margin: .4rem 0 .5rem; }
 .gsl .xc__lede { margin: 0 0 1.1rem; color: #4a3828; max-width: 44rem; }
-.gsl .xc__ex { margin: 0 0 1.2rem; display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: 1rem; align-items: center; background: #fff; border: 1px solid var(--rule); border-left: 5px solid var(--wine); border-radius: .9rem; padding: .7rem; }
+.gsl .xc__ex { margin: 1.2rem 0 0; display: grid; grid-template-columns: minmax(0, 10rem) 1fr auto; gap: 1rem 1.2rem; align-items: center; background: #fff; border: 1px solid var(--rule); border-left: 5px solid var(--wine); border-radius: .9rem; padding: .7rem 1rem .7rem .7rem; }
 .gsl .xc__ex img { border-radius: .6rem; aspect-ratio: 3 / 2; object-fit: cover; }
 .gsl .xc__ex .eyebrow { font-size: .65rem; }
 .gsl .xc__ex strong { display: block; font-family: var(--display); font-weight: 500; font-size: 1.3rem; color: var(--wine-dark); margin: .2rem 0; }
-.gsl .xc__ex p { margin: 0; font-size: .92rem; color: #4a3828; }
-.gsl .xc__ex a, .gsl .xc__models a, .gsl .xc__help a { color: var(--wine-dark); font-weight: 700; }
+.gsl .xc__ex-text { margin: 0; }
+.gsl .xc__ex-btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--wine); color: #fff; border-radius: .8rem; padding: .8rem 1.2rem; font-weight: 800; text-decoration: none; white-space: nowrap; transition: background-color .15s; }
+.gsl .xc__ex-btn:hover, .gsl .xc__ex-btn:focus-visible { background: var(--wine-dark); }
+.gsl .xc__models a, .gsl .xc__help a { color: var(--wine-dark); font-weight: 700; }
 .gsl .xc__grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); }
 .gsl .xc__card { position: relative; display: flex; flex-direction: column; text-decoration: none; background: #fff; border: 1px solid var(--rule); border-bottom: 4px solid var(--wine); border-radius: .9rem; overflow: hidden; transition: transform .15s, box-shadow .15s; }
 .gsl .xc__card:hover, .gsl .xc__card:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(62,42,20,.16); outline: none; }
@@ -295,7 +297,9 @@
   .gsl .go { height: 3.6rem; }
   .gsl .map-grid { grid-template-columns: 1fr; }
   .gsl .map { max-width: 14rem; }
-  .gsl .xc__ex { grid-template-columns: 1fr; }
+  .gsl .xc__ex { grid-template-columns: 4.5rem 1fr; gap: .8rem; padding: .7rem; }
+  .gsl .xc__ex strong { font-size: 1.15rem; }
+  .gsl .xc__ex-btn { grid-column: 1 / -1; justify-content: center; white-space: normal; text-align: center; font-size: .95rem; padding: .75rem .9rem; }
   .gsl .dots { display: none; }
 }
 /* Phones: smaller label and intro so the number box stays on the first screen, and the
