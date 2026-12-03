@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 import tailwindcss from '@tailwindcss/vite';
 import { SITE_URL } from './src/config/site';
+import { hasPendingFenderClaims } from './src/data/expert-pages/fender-claims';
 import { blogImageSizes } from './src/lib/markdown-image-sizes.mjs';
 
 // Routes that must stay out of the XML sitemap: noindex hand-out pages, the
@@ -15,6 +16,7 @@ const SITEMAP_EXCLUDE = [
   '/jvg-shipping-process-2/',
   '/404/',
   '/fender-serial-tool-v2/', // internal test page for the v2 serial tool (noIndex)
+  ...(hasPendingFenderClaims ? ['/fender-vintage-guitar-expert/'] : []),
 ];
 
 // https://astro.build/config
