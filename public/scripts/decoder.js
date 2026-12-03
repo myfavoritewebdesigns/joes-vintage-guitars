@@ -43,8 +43,9 @@
   const decodeA = (raw) => {
     const number = Number(raw.slice(1));
     const year = thresholdYear(number, [[1305,1947],[2665,1948],[4410,1949],[6596,1950],[9420,1951],[12460,1952],[17435,1953],[18665,1954],[21910,1955],[24755,1956],[26820,1957],[28880,1958],[32285,1959],[34645,1960],[36147,1961]]);
-    if (!year || number < 100) return makeResult('Outside the Documented A-Series', `“${raw}” is outside the charted A100 to A36147 run. Check the complete number and whether this is a later reissue.`, '#a-prefix', 'Check details');
-    return makeResult(String(year), `A-prefix serial <strong>${raw}</strong> falls in the ${year} range. This series appears on white or orange interior labels and occasionally on the headstock. Confirm the model and features; label color does not set the year.`, '#a-prefix', 'Chart match');
+    // Preserve width, as decodeReused does: the run ends at A36147, so six digits (A006875) is another system.
+    if (!year || number < 100 || raw.length > 6) return makeResult('Outside the Documented A-Series', `“${raw}” is outside the charted A100 to A36147 run. Check the complete number and whether this is a later reissue.${raw.length === 7 ? ' That run never reached six digits. If the same number is pressed into the back of the headstock with “Made in USA” under it, look it up as a headstock number instead.' : ''}`, '#a-prefix', 'Check details');
+    return makeResult(String(year), `A-prefix serial <strong>${raw}</strong> falls in the ${year} range. This series appears on white or orange interior labels. Confirm the model and features; label color does not set the year.`, '#a-prefix', 'Chart match');
   };
 
   const decodeWhiteLabel = (raw) => {
@@ -155,7 +156,18 @@
     return years.length ? makeResult(years.join('; or '), `Numeric FON <strong>${raw}</strong> occurs in these approximate chart periods. Gibson restarted and reused batch numbers. The model, logo and construction must narrow the date; wartime and immediate postwar ranges are particularly uncertain.`, '#fon', years.length > 1 ? 'Multiple periods' : 'Estimated') : makeResult('Compare the FON Charts', `Number-only FON <strong>${raw}</strong> cannot be dated uniquely without its model and construction details.`, '#fon', 'Needs context');
   };
 
+  // An A in front of six digits, pressed into the back of the headstock (Joe's rulings, November 2026): with
+  // "Made in USA" under it, 1973 to 1975; without it, no known dating system (the page's A-prefix section).
+  const seenEarlier = 'Joe has seen a few factory Gibson acoustics from the late 1960s and early 1970s with an impressed A-prefix number, and those have no known dating system.';
+  const decodePressedA = (raw, location) => {
+    const shown = `<strong>A ${raw.slice(1)}</strong>`;
+    if (location === 'wood-usa') return makeResult('1973 to 1975', `Serial ${shown} has a letter A in front of six digits, pressed into the back of the headstock with “Made in USA” under it. Gibson used this on some guitars from 1973 to 1975. Joe has also seen impressed A-prefix numbers on a few late-1960s and early-1970s acoustics, so an A stamp is not always 1973 or later. The letter narrows the years but does not give an exact one, so date the original pots and parts to pin it down.`, '#norlin', 'Date range');
+    if (location === 'wood-no-usa') return makeResult('No Known Dating System', `Serial ${shown} is pressed into the headstock without “Made in USA” under it. ${seenEarlier} Date this guitar by its original parts.`, '#a-prefix', 'Check details');
+    return makeResult('1973 to 1975 or Earlier', `With “Made in USA” under it, an A followed by six digits points to 1973 to 1975. Without it, the number has no known dating system. ${seenEarlier} Look again for the stamp, then date the guitar by its original parts.`, '#norlin', 'Made in USA needed');
+  };
+
   const decodeStandard = (raw, location) => {
+    if (/^A\d{6}$/.test(raw) && ['wood-usa', 'wood-no-usa', 'unknown'].includes(location)) return decodePressedA(raw, location);
     if (/^A\d+$/.test(raw)) return decodeA(raw);
     if (!/^\d+$/.test(raw)) return makeResult('Unrecognized standard format', 'Standard serials are numeric, except for the documented A-prefix series. Choose a special model format if applicable.', '#special', 'Check number');
     if (location === 'decal') {
