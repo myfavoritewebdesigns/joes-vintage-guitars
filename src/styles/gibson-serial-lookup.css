@@ -266,6 +266,18 @@
 .gsl .ex-grid { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .gsl .ex { background: #fff; border: 1px solid var(--rule); border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; }
 .gsl .ex__main { flex: 1; display: flex; flex-direction: column; }
+/* Quick reference (Joe 12-03): reuses .table-card, which stacks each row into a card under 700px. */
+.gsl .quick-ref { font-size: .9rem; }
+.gsl .quick-ref th:nth-child(1) { width: 18%; }
+.gsl .quick-ref th:nth-child(2) { width: 22%; }
+.gsl .quick-ref th:nth-child(4) { width: 19%; }
+.gsl .quick-ref td:nth-child(2) { color: #5a4c37; }
+.gsl .quick-ref td:nth-child(3) { color: var(--ink); font-weight: 400; }
+.gsl .quick-ref__format { color: var(--wine-dark); font-weight: 800; text-decoration: underline; text-decoration-color: rgba(122,38,28,.3); text-underline-offset: 3px; }
+.gsl .quick-ref__format:hover, .gsl .quick-ref__format:focus-visible { text-decoration-color: currentColor; }
+.gsl .quick-ref__span { display: block; margin-top: .2rem; font-size: .8rem; font-weight: 600; color: #66573f; }
+.gsl .quick-ref__num { display: block; font-family: var(--mono); font-weight: 800; letter-spacing: .04em; color: var(--ink); }
+.gsl .quick-ref__result { display: block; margin-top: .1rem; font-weight: 800; color: var(--ink); }
 /* One-pixel gaps over the rule color draw the dividers, including when three links wrap to a second row. */
 .gsl .ex__charts { display: flex; flex-wrap: wrap; gap: 1px; border-top: 1px solid var(--rule); background: var(--rule); }
 .gsl .ex__chart { flex: 1; padding: .65rem .95rem; background: var(--cream); color: var(--wine-dark); font-size: .85rem; font-weight: 800; text-decoration: none; }
