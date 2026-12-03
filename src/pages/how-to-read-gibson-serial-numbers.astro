@@ -121,18 +121,18 @@ const guitarMap = await getImage({ src: byrdlandMap, width: 512, widths: [256, 3
 // interior labels have three, so that card lists them in `charts`.
 // The three serial-photos originals already carry their ImageObject in the chart sections below.
 const formatExamples = [
-  { n: '846395', chart: '#reused', name: 'Pressed in, no Made in USA', year: '1966 (also fits 1969)', era: '1961 to 1970, reused ranges', image: impressedPhoto, alt: 'Serial 846395 pressed into a Gibson headstock', ownSchema: false, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'vintage' } },
-  { n: '513053', chart: '#ink-stamp', name: 'Ink stamp on the headstock', year: '1955', era: '1953 to 1961', image: inkCloseUp, alt: 'Ink-stamped serial 513053 on a 1955 Les Paul Custom headstock', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'vintage' } },
-  { n: 'A 34043', charts: [['#white-label', 'White label'], ['#a-prefix', 'A-prefix'], ['#reused', 'No prefix']], name: 'Number on an interior label', year: '1960', era: 'White label 1903 to 1947, A‑prefix 1947 to 1961, no prefix 1961 to 1970', image: orangeLabelPhoto, alt: 'Orange label with serial A 34043', ownSchema: false, preset: { where: 'label', family: 'vintage' } },
-  { n: 'Z 1603 6', chart: '#fon', name: 'Factory Order Number on bare wood', year: '1952', era: '1902 to 1961', image: fonPhoto, alt: 'FON Z 1603 6 stamped on bare wood', ownSchema: false, preset: {} },
-  { n: '178000', chart: '#norlin', name: 'Pressed in, with Made in USA', year: '1970 to 1975', era: '1970 to 1975', image: madeInUsaCloseUp, alt: 'Six-digit serial 178000 with Made in U.S.A. pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
-  { n: 'A 006875', chart: '#letter-prefix', name: 'Impressed with a letter prefix', year: '1973 to 1975', era: '1970 to 1975', image: aPrefixCloseUp, alt: 'Impressed serial A006875 with Made in U.S.A. pressed in below it', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'yes', family: 'vintage' } },
-  { n: '00115029', chart: '#decal-prefixes', name: 'Gold decal serial', year: '1976', era: '1975 to 1977', image: decalCloseUp, alt: 'Gold decal serial 00115029 on a Les Paul Custom headstock', ownSchema: true, preset: { how: 'decal' } },
-  { n: '81006505', chart: '#modern', name: 'Eight-digit date code', year: '1986', era: '1977 to today', image: modernCloseUp, alt: 'Eight-digit serial 81006505 on a J-200 headstock', ownSchema: true, preset: {} },
-  { n: 'CS62763', chart: '#format-cs-prefix', name: 'Custom Shop CS prefix', year: 'Year ends in 6', usedOn: 'Custom Shop models', image: csCloseUp, alt: 'CS62763 Custom Shop serial on a Les Paul Custom headstock', ownSchema: true, preset: {} },
-  { n: '9 3681', chart: '#format-historic', name: 'Historic Les Paul reissue', year: '1959 reissue, year ends in 3', usedOn: 'Historic Les Pauls', image: historicCloseUp, alt: 'Historic Les Paul reissue serial 9 3681', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-reissue' } },
-  { n: '001282', chart: '#format-impressed-reissues', name: 'Impressed Historic reissue', year: '2000, 2010 or 2020', usedOn: 'SG, Firebird and other reissues', image: impressedHistoricCloseUp, alt: 'Serial 001282 pressed into the headstock of a Gibson SG reissue', ownSchema: true, preset: { where: 'headstock', how: 'pressed', usa: 'no', family: 'sg-reissue' } },
-  { n: '060187', chart: '#format-classic', name: 'Les Paul Classic', year: '2006', era: '1989 to 2014', image: classicCloseUp, alt: 'Les Paul Classic serial 060187', ownSchema: true, preset: { where: 'headstock', how: 'ink', family: 'lp-classic' } },
+  { n: '846395', chart: '#reused', name: 'Pressed in, no Made in USA', year: '1966 (also fits 1969)', era: '1961 to 1970, reused ranges', image: impressedPhoto, alt: 'Serial 846395 pressed into a Gibson headstock', ownSchema: false },
+  { n: '513053', chart: '#ink-stamp', name: 'Ink stamp on the headstock', year: '1955', era: '1953 to 1961', image: inkCloseUp, alt: 'Ink-stamped serial 513053 on a 1955 Les Paul Custom headstock', ownSchema: true },
+  { n: 'A 34043', charts: [['#white-label', 'White label'], ['#a-prefix', 'A-prefix'], ['#reused', 'No prefix']], name: 'Number on an interior label', year: '1960', era: 'White label 1903 to 1947, A‑prefix 1947 to 1961, no prefix 1961 to 1970', image: orangeLabelPhoto, alt: 'Orange label with serial A 34043', ownSchema: false },
+  { n: 'Z 1603 6', chart: '#fon', name: 'Factory Order Number on bare wood', year: '1952', era: '1902 to 1961', image: fonPhoto, alt: 'FON Z 1603 6 stamped on bare wood', ownSchema: false },
+  { n: '178000', chart: '#norlin', name: 'Pressed in, with Made in USA', year: '1970 to 1975', era: '1970 to 1975', image: madeInUsaCloseUp, alt: 'Six-digit serial 178000 with Made in U.S.A. pressed in below it', ownSchema: true },
+  { n: 'A 006875', chart: '#letter-prefix', name: 'Impressed with a letter prefix', year: '1973 to 1975', era: '1970 to 1975', image: aPrefixCloseUp, alt: 'Impressed serial A006875 with Made in U.S.A. pressed in below it', ownSchema: true },
+  { n: '00115029', chart: '#decal-prefixes', name: 'Gold decal serial', year: '1976', era: '1975 to 1977', image: decalCloseUp, alt: 'Gold decal serial 00115029 on a Les Paul Custom headstock', ownSchema: true },
+  { n: '81006505', chart: '#modern', name: 'Eight-digit date code', year: '1986', era: '1977 to today', image: modernCloseUp, alt: 'Eight-digit serial 81006505 on a J-200 headstock', ownSchema: true },
+  { n: 'CS62763', chart: '#format-cs-prefix', name: 'Custom Shop CS prefix', year: 'Year ends in 6', usedOn: 'Custom Shop models', image: csCloseUp, alt: 'CS62763 Custom Shop serial on a Les Paul Custom headstock', ownSchema: true },
+  { n: '9 3681', chart: '#format-historic', name: 'Historic Les Paul reissue', year: '1959 reissue, year ends in 3', usedOn: 'Historic Les Pauls', image: historicCloseUp, alt: 'Historic Les Paul reissue serial 9 3681', ownSchema: true },
+  { n: '001282', chart: '#format-impressed-reissues', name: 'Impressed Historic reissue', year: '2000, 2010 or 2020', usedOn: 'SG, Firebird and other reissues', image: impressedHistoricCloseUp, alt: 'Serial 001282 pressed into the headstock of a Gibson SG reissue', ownSchema: true },
+  { n: '060187', chart: '#format-classic', name: 'Les Paul Classic', year: '2006', era: '1989 to 2014', image: classicCloseUp, alt: 'Les Paul Classic serial 060187', ownSchema: true },
 ];
 
 const schema = {
@@ -260,7 +260,7 @@ const schema = {
         <div class="gsl relative mx-auto max-w-[66rem] px-5 pb-14 pt-40 lg:px-10 lg:pb-20 lg:pt-72">
           <p class="mb-5 flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.24em] text-gold-light"><span class="h-px w-10 bg-gold-light"></span>Free reference tool</p>
           <h1 class="font-display text-[clamp(2.6rem,6.5vw,5.4rem)] leading-[0.93] tracking-[-0.04em] text-white">Gibson Serial <em class="font-normal text-gold-light">Number Lookup</em></h1>
-          <p class="lede mt-5">Look up a Gibson serial number or Factory Order Number (FON) from 1902 to today. Most Gibsons built since 1977 use an eight- or nine-digit number. The first and fifth digits give the year, except on 2014 to mid-2019 model-year numbers, where the first two digits do.</p>
+          <p class="lede mt-5">Use our comprehensive serial number lookup tool to find out what year your Gibson was made. The Joe’s Vintage Guitars lookup tool is the only tool online that will walk you through the crucial cross-checks that will confirm the true date of your vintage Gibson.</p>
           <p class="byline">Written and reviewed by <a href="/about-me/">Joe Dampt</a>, Vintage Gibson Expert. Updated November 23, 2026.</p>
 
           <span id="find-number" class="legacy-anchor" aria-hidden="true"></span>
@@ -285,7 +285,7 @@ const schema = {
 
           <div class="below-tool">
             <div>
-              <p class="after-tool">Many older Gibson numbers were reused, so the same digits can point to more than one year. That’s why the lookup asks where the number is and how it’s applied before it picks a chart. Serial numbers aren’t always 100 percent accurate, so check the guitar’s original parts against the result, or <a href="/free-appraisal/gibson/">send Joe photos</a> if you need help dating it.</p>
+              <p class="after-tool">Depending on its era, your Gibson’s serial number may be slightly inaccurate. Cross-checking the guitar’s pot codes, knobs, hardware, and construction is a critical part of dating it, especially if it was made in the 1960s or 1970s.</p>
               <a href="#charts" class="jump-charts"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9.5h18M3 15h18M9 4v16" /></svg><span>Jump straight to the charts</span><span class="jump-charts__arrow" aria-hidden="true">↓</span></a>
             </div>
             {/* Shown on the page so Google can see the video its markup describes. The Watch button in the lookup’s
@@ -310,14 +310,14 @@ const schema = {
         <div class="mx-auto max-w-[88rem] px-5 lg:px-10">
           <p class="eyebrow">Know Your Format</p>
           <h2 id="serial-formats-heading" class="section-title">Gibson Serial Formats, With Real Examples</h2>
-          <p class="mt-4 max-w-3xl text-lg text-ink/70">Find the photo that looks like yours, then tap it to run that example through the lookup or jump to its chart.</p>
+          <p class="mt-4 max-w-3xl text-lg text-ink/70">Find the photo that looks like yours, then jump to its chart.</p>
           <div class="ex-grid mt-8">
             {formatExamples.map((example) => (
               <div class="ex">
-              <button type="button" class="ex__try" data-try={example.n} data-preset={JSON.stringify(example.preset)}>
+              <div class="ex__main">
                 <LicensedImage src={example.image} alt={example.alt} emitSchema={example.ownSchema} widths={[360, 720]} ownSizes sizes="(max-width: 680px) calc(50vw - 34px), (max-width: 1023px) calc(25vw - 24px), (max-width: 1399px) calc(25vw - 38px), 318px" />
-                <span class="ex__body"><span class="ex__num">{example.n}</span><span class="ex__name">{example.name}</span><span class="ex__year"><b>This example:</b> {example.year}</span><span class="ex__era"><b>{example.era ? 'Format used:' : 'Used on:'}</b> {example.era ?? example.usedOn}</span><span class="ex__cta">Try this example →</span></span>
-              </button>
+                <span class="ex__body"><span class="ex__num">{example.n}</span><span class="ex__name">{example.name}</span><span class="ex__year"><b>This example:</b> {example.year}</span><span class="ex__era"><b>{example.era ? 'Format used:' : 'Used on:'}</b> {example.era ?? example.usedOn}</span></span>
+              </div>
               <div class="ex__charts">
                 {example.charts
                   ? example.charts.map(([href, label]) => <a class="ex__chart" href={href} aria-label={`Jump to the chart: ${label}`}>{label} ↓</a>)

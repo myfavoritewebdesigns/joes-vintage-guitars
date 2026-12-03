@@ -626,13 +626,6 @@
     if (s) { chip.className = `sniff sniff--${s[0]}`; chip.textContent = s[1]; }
     errorEl.textContent = '';
   });
-  document.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => {
-    const preset = JSON.parse(b.dataset.preset || '{}');
-    input.value = b.dataset.try;
-    input.dispatchEvent(new Event('input'));
-    start(b.dataset.try, preset);
-    $('#gsl-tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }));
   $('#gsl-find-link').addEventListener('click', (e) => { e.preventDefault(); openExplore(); });
   // Old links to the removed "Where to Find" section open the same panel here.
   // ---------- Floating contact buttons ----------
