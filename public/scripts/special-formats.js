@@ -125,8 +125,8 @@
   const decodeModel = (raw, model, answers, standard, carved) => {
     if (model === 'artist') return decodeArtist(raw, answers, standard);
     if (model === 'cs') {
-      const match = /^CS(\d)(\d{3,5})$/.exec(raw);
-      return match ? yearDigit('Custom Shop', match[1], match[2], answers, 1993, new Date().getFullYear(), false, false) : check('The supported CS format has one year digit and a three- to five-digit sequence after CS. Longer examples do not turn the first two digits into a full year; check other lengths against the paperwork.');
+      const match = /^CS(\d)(\d{4,5})$/.exec(raw);
+      return match ? yearDigit('Custom Shop', match[1], match[2], answers, 1993, new Date().getFullYear(), false, false) : check('A CS number has five or six digits after CS: one year digit, then a four- or five-digit sequence. A longer number does not turn the first two digits into a full year; check any other length against the paperwork.');
     }
     if (model === 'lp-reissue' || model === 'korina-reissue') {
       const match = /^([4567890])(\d)(\d{3,4})$/.exec(raw);
@@ -285,18 +285,25 @@
       }
       if (placement === 'unknown') return result('Check the Number’s Location', 'Confirm the number’s location and application to choose the vintage chart.', 'Location needed', questions);
       const aPrefix = /^A\d+$/.test(raw);
-      if (placement === 'label' && !aPrefix) {
-        questions.push(question('labelKind', 'Is This an Older White Oval Label?', [unknown, ['white', 'Yes, an older white oval label'], ['orange', 'Orange label'], ['other', 'Another label or a later replacement']], 'The preliminary numeric-label result uses the early white-label chart. A modern or replacement label needs a different model-specific check.'));
-        if (['orange', 'other'].includes(answers.labelKind)) return result('Check the Label and Model', 'This label is not confirmed as an original early white label. Use the model-specific format or have the complete label checked.', 'Label needed', questions);
+      // Five- and six-digit label numbers with no prefix read like the number pressed into the headstock (decodeLabelNumber).
+      let reading = placement;
+      if (placement === 'label' && /^\d{6}$/.test(raw)) {
+        questions.push(question('headstockUsa', 'Is “Made in USA” Pressed Into the Back of the Headstock?', [unknown, ['yes', 'Yes, it is there'], ['no', 'No']], 'Guitars made before 1970 do not have it under the serial number.'));
+        reading = { yes: 'label-usa', no: 'label-no-usa' }[answers.headstockUsa] || 'label-either';
+      } else if (placement === 'label' && !aPrefix) {
+        questions.push(question('labelKind', 'Is This an Older White Oval Label?', [unknown, ['white', 'Yes, an older white oval label'], ['orange', 'Orange label'], ['other', 'Another label or a later replacement']], /^\d{5}$/.test(raw) ? 'A five-digit number on an early white oval label uses the white-label chart. On an orange label it reads the same as a number pressed into the headstock. A modern or replacement label needs a different model-specific check.' : 'The preliminary numeric-label result uses the early white-label chart. A modern or replacement label needs a different model-specific check.'));
+        if (/^\d{5}$/.test(raw) && !['white', 'other'].includes(answers.labelKind)) reading = answers.labelKind === 'orange' ? 'label-orange' : 'label-either';
+        else if (['orange', 'other'].includes(answers.labelKind)) return result('Check the Label and Model', 'This label is not confirmed as an original early white label. Use the model-specific format or have the complete label checked.', 'Label needed', questions);
         if (!/^\d{1,5}$/.test(raw)) return withQuestions(check('The early numeric white-label sequence runs from 1 to 99999. Recheck the number and model; longer numbers need another format.'), questions);
       }
-      // An A in front of six digits pressed in with Made in USA is the 1973 to 1975 stamp (decoder.js decodePressedA).
+      // An A in front of six digits pressed in with Made in USA is the 1973 to 1975 stamp (decoder.js decodeLetterStamp).
       if (aPrefix && !['label', 'ink', 'wood-no-usa'].includes(placement) && !(placement === 'wood-usa' && /^A\d{6}$/.test(raw))) return withQuestions(check('The vintage A-series occurs on interior labels. A decal or Made in USA stamp needs a separate model and format check.'), questions);
-      if (placement === 'ink' && !aPrefix && !/^\d{5,6}$/.test(raw)) return withQuestions(check('This does not match the usual five- or six-digit vintage ink-stamp pattern. Recheck the number and model.'), questions);
-      const value = standard(raw, placement);
-      const preliminary = !model && (!answers.family || answers.family === 'unknown') || (placement === 'label' && !aPrefix && answers.labelKind !== 'white');
+      // Four digits, 6000 to 7000: rare late-1958 Junior/Special ink stamps, dated in decoder.js (isLate1958Stamp).
+      if (placement === 'ink' && !aPrefix && !/^(\d{5,6}|6\d{3}|7000)$/.test(raw)) return withQuestions(check('This does not match the usual five- or six-digit vintage ink-stamp pattern. Recheck the number and model.'), questions);
+      const value = standard(raw, reading);
+      const preliminary = !model && (!answers.family || answers.family === 'unknown') || (reading === 'label' && !aPrefix && answers.labelKind !== 'white');
       const needsPreliminaryNote = preliminary && !(value.href === '#reused' && /^\d{4}$/.test(value.title));
-      return withQuestions({ ...value, preliminary, copy: value.copy + (needsPreliminaryNote ? ' This is a preliminary vintage-chart reading. If this is a reissue, Classic or special model, choose it below before using the date.' : '') }, questions);
+      return withQuestions({ ...value, preliminary, copy: value.copy + (needsPreliminaryNote ? value.noDate ? ' If this is a reissue, Classic or special model, choose it below.' : ' This is a preliminary vintage-chart reading. If this is a reissue, Classic or special model, choose it below before using the date.' : '') }, questions);
     }
     if (selected) return withQuestions(decodeModel(raw, selected, answers, standard, carved), questions);
     return standard(raw, location);

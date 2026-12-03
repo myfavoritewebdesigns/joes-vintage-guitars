@@ -1,0 +1,109 @@
+---
+// Worked-example section on the Gibson serial lookup page: Joe's 1966 ES-335 (serial 846395, which fits
+// 1966 or 1969) with a hover/tap spot for each feature that settles it. All text and photos are in the page;
+// public/scripts/gibson-year-checks.js only adds the pop-ups. Styles: src/styles/gibson-serial-lookup.css (.yc).
+import { getImage } from 'astro:assets';
+import LicensedImage from './LicensedImage.astro';
+import { versionedScript } from '../lib/script-version';
+import guitarCutout from '../assets/serial-lookup/gibson-es-335-1966-year-check-map.webp';
+import serialPhoto from '../assets/serial-photos/1966-gibson-es-335-serial-number-close-up-scaled.jpg';
+import logo1966 from '../assets/serial-lookup/gibson-es-335-1966-logo-dot-over-i-close-up.jpg';
+import logo1969 from '../assets/serial-lookup/gibson-logo-1969-no-dot-close-up.jpg';
+import tuner1966 from '../assets/serial-lookup/gibson-es-335-1966-double-line-kluson-close-up.jpg';
+import tunerLater from '../assets/serial-lookup/gibson-deluxe-tuner-close-up.jpg';
+import knob1966 from '../assets/serial-lookup/gibson-es-335-1966-reflector-knob-close-up.jpg';
+import knob1968 from '../assets/serial-lookup/gibson-es-335-1968-witch-hat-knob-close-up.jpg';
+import bridge1966 from '../assets/serial-lookup/gibson-es-335-1966-bridge-bottom-gibson-abr-1.jpg';
+import bridge1968 from '../assets/serial-lookup/gibson-es-335-1968-bridge-bottom-patent-number.jpg';
+import neck1966 from '../assets/serial-lookup/gibson-es-335-1966-one-piece-neck-heel.jpg';
+import neckLater from '../assets/serial-lookup/gibson-three-piece-neck-seams-close-up.jpg';
+
+const map = await getImage({ src: guitarCutout, width: 460, widths: [230, 345, 460, 690], format: 'webp', quality: 84 });
+const serial = await getImage({ src: serialPhoto, width: 360, height: 240, fit: 'cover', format: 'webp', quality: 80 });
+
+// spot = [x%, y%] on the cut-out; tag = which side of the ring the label sits on.
+const checks = [
+  {
+    key: 'logo', name: 'Logo', title: 'The Logo', verdict: 'More likely 1966', spot: [47.7, 2.6], tag: 'left',
+    short: 'Open “b” and “o,” with a separate dot over the “i.”',
+    text: 'The “Gibson” logo on this guitar points to 1966. Note that there is a dot over the “i” and that the logo is not as “blocky” as the 1969 logo shown here. Logo changes were sometimes gradual, so treat this conclusion as part of the puzzle, not as a definitive answer.',
+    photo: logo1966, alt: 'Gibson headstock logo with a separate dot over the i and open b and o on a 1966 ES-335', cap: 'This ES-335: dot over the “i”',
+    other: logo1969, otherAlt: 'Gibson headstock logo with no dot over the i on a 1969 guitar', otherCap: '1969: no dot',
+    href: '/gibson-headstock-logo-chronology/', link: 'Gibson logo guide',
+  },
+  {
+    key: 'tuners', name: 'Tuners', title: 'The Tuners', verdict: 'More likely 1966', spot: [59.5, 7.5], tag: 'right',
+    short: '“Kluson” and “Deluxe” stamped in two lines.',
+    text: 'The “Kluson Deluxe” stamping on the back of the tuner casings points to 1966, since Gibson switched to a “Gibson Deluxe” stamp starting in late 1968. Changes were gradual and tuners can be swapped out, so once again treat this as part of the puzzle rather than as a definitive conclusion.',
+    photo: tuner1966, alt: 'Double-line Kluson Deluxe tuner on the back of a 1966 Gibson ES-335 headstock', cap: 'This ES-335: Kluson Deluxe',
+    other: tunerLater, otherAlt: 'Gibson Deluxe tuner with Gibson stamped in place of Kluson', otherCap: 'Late 1968 on: Gibson Deluxe',
+    href: '/gibson-tuner-dating-guide/', link: 'Gibson tuner guide',
+  },
+  {
+    key: 'knobs', name: 'Knobs', title: 'The Knobs', verdict: 'Only 1966', spot: [76.3, 84.8], tag: 'below', strong: true,
+    short: 'Reflector knobs, not witch hats. Only 1966 fits.',
+    text: 'Knobs are easy to change, but they’re also one of the most telltale clues. If they’re original, these reflector knobs can only correspond to 1966, not 1969. The ES-335 began changing to witch-hat knobs in late 1966, and a 1969 would have witch hats.',
+    photo: knob1966, alt: 'Reflector Volume knob on a 1966 Gibson ES-335', cap: 'This ES-335: reflector knob',
+    other: knob1968, otherAlt: 'Witch-hat Volume knob, the style a 1969 Gibson ES-335 has', otherCap: 'What a 1969 ES-335 has: witch hat',
+    href: '/gibson-knob-dating-guide/', link: 'Gibson knob guide',
+  },
+  {
+    key: 'bridge', name: 'Bridge', title: 'The Bridge', verdict: 'Points to 1966', spot: [49.8, 76.4], tag: 'left',
+    short: 'The bottom reads GIBSON ABR-1, not GIBSON PAT. NO.',
+    text: 'Lift the bridge off when you change strings and read the bottom. This one says GIBSON ABR-1. Gibson changed the lettering to GIBSON PAT. NO. 2,740,313 during 1965, but some 1966 guitars still have the earlier bridge. The patent number was standard by 1967, so a 1969 would have it.',
+    photo: bridge1966, alt: 'Bottom of a 1966 Gibson ES-335 bridge with raised GIBSON ABR-1 lettering', cap: 'This ES-335: GIBSON ABR-1',
+    other: bridge1968, otherAlt: 'Bottom of a bridge marked GIBSON PAT. NO. 2,740,313, the kind a 1969 Gibson ES-335 has', otherCap: 'What a 1969 ES-335 has: GIBSON PAT. NO.',
+    href: '/gibson-physical-features-hardware-guide/#bridge-markings', link: 'Bridge markings',
+  },
+  {
+    key: 'neck', name: 'Neck (on the back)', title: 'The Neck', verdict: 'More likely 1966', spot: [49.2, 58.2], tag: 'right',
+    short: 'One piece of mahogany. The heel shows it best.',
+    text: 'The neck is one piece. A three-piece neck, with two long glue seams, would be more common on a 1969. The neck heel can often be one of the best places to see this clearly, and there are no seams on this one.',
+    photo: neck1966, alt: 'Neck heel of a 1966 Gibson ES-335 with no glue seams', cap: 'This ES-335: one-piece heel',
+    other: neckLater, otherAlt: 'Back of a three-piece mahogany Gibson neck showing two lengthwise seams', otherCap: 'Three-piece neck: two seams',
+    href: '/gibson-physical-features-hardware-guide/#neck-construction', link: 'Neck construction',
+  },
+];
+---
+
+<section id="narrow-the-year" class="gsl yc scroll-mt-5 bg-ink py-14 text-paper lg:py-16" aria-labelledby="narrow-the-year-heading" tabindex="-1">
+  <div class="mx-auto max-w-[88rem] px-5 lg:px-10">
+    <p class="eyebrow">Cross-Checking In Practice</p>
+    <h2 id="narrow-the-year-heading" class="section-title">Worked Example: Is This ES-335 From 1966 Or 1969?</h2>
+    <div class="yc__intro">
+      <img src={serial.src} width={360} height={240} alt="Serial number 846395 pressed into the back of the ES-335 headstock" loading="lazy" decoding="async" />
+      <p>The serial number on this ES-335, <strong>846395</strong>, corresponds to either <strong>1966 or 1969</strong>. Hover over or tap the numbered spots to see the five features that point to 1966.</p>
+    </div>
+    <div class="yc__grid">
+      <div class="yc__stick">
+        <div class="yc__map" data-yc-map>
+          <img class="yc__guitar" src={map.src} srcset={map.srcSet.attribute} sizes="(max-width: 860px) 230px, 345px" width={map.attributes.width} height={map.attributes.height} alt="Cherry 1966 Gibson ES-335 with serial number 846395" loading="lazy" decoding="async" draggable="false" />
+          {checks.map((c, i) => (
+            <button type="button" class={`spot yc__spot yc__spot--${c.tag}`} style={`left:${c.spot[0]}%;top:${c.spot[1]}%`} data-yc-spot={c.key} aria-label={`${i + 1}: ${c.title}`} aria-controls={`year-check-${c.key}`}>
+              <span class="spot__dot"><b>{i + 1}</b></span><span class="spot__tag">{c.name}</span>
+            </button>
+          ))}
+          <div class="pop" data-yc-pop hidden></div>
+        </div>
+      </div>
+      <ol class="yc__cards">
+        {checks.map((c, i) => (
+          <li class="yc__card" id={`year-check-${c.key}`} data-yc-card={c.key} data-yc-short={c.short} tabindex="-1">
+            <div class="yc__head">
+              <span class="yc__n" aria-hidden="true">{i + 1}</span>
+              <h3>{c.title}</h3>
+              <span class:list={['yc__verdict', c.strong && 'yc__verdict--strong']}>{c.verdict}</span>
+            </div>
+            <div class="yc__pair">
+              <figure><LicensedImage src={c.photo} alt={c.alt} widths={[360, 480, 720]} ownSizes sizes="(max-width: 860px) calc(50vw - 46px), (max-width: 1023px) 230px, (max-width: 1349px) 30vw, 416px" /><figcaption>{c.cap}</figcaption></figure>
+              <figure><LicensedImage src={c.other} alt={c.otherAlt} widths={[360, 480, 720]} ownSizes sizes="(max-width: 860px) calc(50vw - 46px), (max-width: 1023px) 230px, (max-width: 1349px) 30vw, 416px" /><figcaption>{c.otherCap}</figcaption></figure>
+            </div>
+            <p>{c.text} <a href={c.href}>{c.link}&nbsp;→</a></p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="yc__end">Parts get swapped and styles overlap, so don’t rely on one clue. Here the logo, tuners, knobs, bridge and neck all point to 1966. See the rest of this guitar in the <a href="/post/1966-gibson-es-335-authentication-guide/">1966 ES-335 guide</a>.</p>
+  </div>
+</section>
+<script is:inline src={versionedScript('/scripts/gibson-year-checks.js')} defer></script>
