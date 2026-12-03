@@ -653,20 +653,3 @@
   // Expose for testing in the console.
   globalThis.__gibsonLookup = { start, state: () => state, decode: () => decode() };
 })();
-
-// Quick-reference table: folded to four rows on computers and two on phones (the CSS sets the counts).
-// Without JS nothing is folded, and every row is in the HTML either way.
-(() => {
-  const wrap = document.querySelector('[data-quick-ref]');
-  const button = wrap && wrap.querySelector('.quick-ref-more');
-  if (!button) return;
-  const more = button.dataset.labelMore;
-  wrap.classList.add('is-folded');
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    const open = wrap.classList.toggle('is-folded') === false;
-    button.setAttribute('aria-expanded', String(open));
-    button.textContent = open ? 'Show fewer formats ↑' : more;
-    if (!open) wrap.scrollIntoView({ block: 'start' });
-  });
-})();
