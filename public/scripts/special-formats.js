@@ -296,7 +296,8 @@
         else if (['orange', 'other'].includes(answers.labelKind)) return result('Check the Label and Model', 'This label is not confirmed as an original early white label. Use the model-specific format or have the complete label checked.', 'Label needed', questions);
         if (!/^\d{1,5}$/.test(raw)) return withQuestions(check('The early numeric white-label sequence runs from 1 to 99999. Recheck the number and model; longer numbers need another format.'), questions);
       }
-      if (aPrefix && !['label', 'ink', 'wood-no-usa'].includes(placement)) return withQuestions(check('The vintage A-series occurs on interior labels. A decal or Made in USA stamp needs a separate model and format check.'), questions);
+      // An A in front of six digits pressed in with Made in USA is the 1973 to 1975 stamp (decoder.js decodeLetterStamp).
+      if (aPrefix && !['label', 'ink', 'wood-no-usa'].includes(placement) && !(placement === 'wood-usa' && /^A\d{6}$/.test(raw))) return withQuestions(check('The vintage A-series occurs on interior labels. A decal or Made in USA stamp needs a separate model and format check.'), questions);
       // Four digits, 6000 to 7000: rare late-1958 Junior/Special ink stamps, dated in decoder.js (isLate1958Stamp).
       if (placement === 'ink' && !aPrefix && !/^(\d{5,6}|6\d{3}|7000)$/.test(raw)) return withQuestions(check('This does not match the usual five- or six-digit vintage ink-stamp pattern. Recheck the number and model.'), questions);
       const value = standard(raw, reading);
