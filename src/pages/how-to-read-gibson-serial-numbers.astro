@@ -358,9 +358,10 @@ const schema = {
           <p class="eyebrow">Every Format at a Glance</p>
           <h2 id="quick-reference-heading" class="section-title">Gibson Serial Number Quick Reference</h2>
           <p class="mt-4 max-w-3xl text-lg text-ink/70">Every Gibson serial format in one table: where you’ll see it, how to read it, and a real example. If a number fits more than one row, where it appears usually decides it. Click a format to jump to its full chart.</p>
-          <div class="table-card mt-8"><table class="quick-ref"><caption class="sr-only">How to read every Gibson serial number format, with examples</caption><thead><tr><th scope="col">Format</th><th scope="col">Where you’ll see it</th><th scope="col">How to read it</th><th scope="col">Example</th></tr></thead><tbody>
+          <div class="quick-ref-wrap mt-8" data-quick-ref><div class="table-card"><table id="quick-ref-table" class="quick-ref"><caption class="sr-only">How to read every Gibson serial number format, with examples</caption><thead><tr><th scope="col">Format</th><th scope="col">Where you’ll see it</th><th scope="col">How to read it</th><th scope="col">Example</th></tr></thead><tbody>
             {quickRef.map((row) => <tr><td data-label="Format"><a class="quick-ref__format" href={row.chart}>{row.format}</a><span class="quick-ref__span">{row.span}</span></td><td data-label="Where You’ll See It">{row.where}</td><td data-label="How to Read It">{row.read}</td><td data-label="Example">{row.n && <><span class="quick-ref__num">{row.n}</span><span class="quick-ref__result">{row.result}</span></>}</td></tr>)}
           </tbody></table></div>
+          <button type="button" class="quick-ref-more" aria-controls="quick-ref-table" aria-expanded="false" data-label-more={`Show all ${quickRef.length} formats ↓`} hidden>Show all {quickRef.length} formats ↓</button></div>
         </div>
       </section>
 
