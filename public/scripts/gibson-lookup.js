@@ -654,7 +654,7 @@
   globalThis.__gibsonLookup = { start, state: () => state, decode: () => decode() };
 })();
 
-// Quick-reference table: folded to two rows on phones (CSS applies .is-folded only under 700px).
+// Quick-reference table: folded to four rows on computers and two on phones (the CSS sets the counts).
 // Without JS nothing is folded, and every row is in the HTML either way.
 (() => {
   const wrap = document.querySelector('[data-quick-ref]');
