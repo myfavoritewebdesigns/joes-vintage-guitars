@@ -14,7 +14,7 @@ const guides: Guide[] = [
     { label: '2007 Variants: Nine Impressed Digits', parts: [['0', 'year', 'First digit 0 + fifth digit 7 = 2007'], ['DDD', 'day', 'DDD = day of the year'], ['7', 'year', '7 = second part of the year'], ['B', 'sequence', 'B = production batch'], ['RRR', 'sequence', 'RRR = factory ranking']], example: '027670593 reads as 2007, day 276, batch 0, ranking 593. See the exception below.' },
   ] },
   { key: 'cs-prefix', row: 0, title: 'Custom Shop: CS Prefix', diagrams: [
-    { label: 'CS + Year Digit + Sequence', parts: [['CS', 'model', 'CS = Custom Shop prefix'], ['Y', 'year', 'Y = last digit of build year'], ['RRRR', 'sequence', 'R = sequence digit; length can vary']], example: 'CS102644 means Custom Shop, a build year ending in 1, sequence 02644. Matching records must establish the decade; the first two digits do not simply mean 2010.' },
+    { label: 'CS + Year Digit + Sequence', parts: [['CS', 'model', 'CS = Custom Shop prefix'], ['Y', 'year', 'Y = last digit of build year'], ['RRRR', 'sequence', 'R = sequence digit; four or five of them']], example: 'CS102644 means Custom Shop, a build year ending in 1, sequence 02644. Matching records must establish the decade; the first two digits do not simply mean 2010.' },
   ] },
   { key: 'historic', row: 1, title: 'Historic Les Paul; 1958 Korina Flying V and Explorer', diagrams: [
     { label: 'Model Digit + Year Digit + Sequence', parts: [['M', 'model', 'M = model year being recreated'], ['Y', 'year', 'Y = last digit of build year'], ['RRRR', 'sequence', 'R = sequence digit; length can vary']], example: 'On a Les Paul, 9 01234 identifies a 1959 reissue built in a year ending in 0, sequence 1,234. It does not choose between 2000, 2010 and 2020.' },

@@ -125,8 +125,8 @@
   const decodeModel = (raw, model, answers, standard, carved) => {
     if (model === 'artist') return decodeArtist(raw, answers, standard);
     if (model === 'cs') {
-      const match = /^CS(\d)(\d{3,5})$/.exec(raw);
-      return match ? yearDigit('Custom Shop', match[1], match[2], answers, 1993, new Date().getFullYear(), false, false) : check('The supported CS format has one year digit and a three- to five-digit sequence after CS. Longer examples do not turn the first two digits into a full year; check other lengths against the paperwork.');
+      const match = /^CS(\d)(\d{4,5})$/.exec(raw);
+      return match ? yearDigit('Custom Shop', match[1], match[2], answers, 1993, new Date().getFullYear(), false, false) : check('A CS number has five or six digits after CS: one year digit, then a four- or five-digit sequence. A longer number does not turn the first two digits into a full year; check any other length against the paperwork.');
     }
     if (model === 'lp-reissue' || model === 'korina-reissue') {
       const match = /^([4567890])(\d)(\d{3,4})$/.exec(raw);
