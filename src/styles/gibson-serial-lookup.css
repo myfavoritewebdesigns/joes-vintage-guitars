@@ -18,13 +18,13 @@
 .gsl .byline a, .gsl .after-tool a { color: var(--gold-light); font-weight: 700; text-underline-offset: 3px; }
 .gsl .after-tool { max-width: 46rem; margin: 1.6rem 0 0; color: rgba(245,240,232,.72); font-size: 1rem; }
 /* "Jump to the cross-checks" over "Jump straight to the charts": real buttons, second to Look It Up (outlined, not filled). */
-.gsl .jump-links { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; margin-top: 1.4rem; }
+.gsl .jump-links { display: inline-flex; flex-direction: column; align-items: stretch; gap: .75rem; margin-top: 1.4rem; }
 .gsl .jump-charts { display: inline-flex; align-items: center; gap: .65rem; padding: .85rem 1.35rem; border: 2px solid var(--gold-light); border-radius: .8rem; background: rgba(238,223,192,.1); color: #fff; font-size: 1.05rem; font-weight: 800; text-decoration: none; transition: background-color .15s, color .15s; }
 .gsl .jump-charts svg { flex: none; color: var(--gold-light); }
 .gsl .jump-charts__arrow { color: var(--gold-light); font-size: 1.15rem; line-height: 1; }
 .gsl .jump-charts:hover, .gsl .jump-charts:focus-visible { background: var(--gold-light); color: var(--wine-dark); outline: none; }
 .gsl .jump-charts:hover svg, .gsl .jump-charts:hover .jump-charts__arrow, .gsl .jump-charts:focus-visible svg, .gsl .jump-charts:focus-visible .jump-charts__arrow { color: var(--wine-dark); }
-@media (max-width: 560px) { .gsl .jump-charts { display: flex; justify-content: center; width: 100%; } }
+@media (max-width: 560px) { .gsl .jump-links { display: flex; } .gsl .jump-charts { display: flex; justify-content: center; width: 100%; } }
 .gsl .tool { border: 1px solid rgba(200,152,58,.45); background: var(--wine-dark); border-radius: 1.75rem; padding: .6rem; scroll-margin-top: 16px; }
 .gsl .tool__in { background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 1.25rem; padding: clamp(1.1rem, 3vw, 2rem); }
 .gsl .entry label { display: block; font-family: var(--display); font-size: 1.45rem; color: #fff; margin-bottom: .7rem; letter-spacing: .01em; }
