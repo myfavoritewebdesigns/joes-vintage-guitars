@@ -273,16 +273,17 @@
 .gsl .ex__chart:hover { background: var(--gold-light); }
 .gsl .ex__chart:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
 .gsl .ex img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.gsl .ex__body { flex: 1; padding: .8rem .95rem 1rem; display: grid; grid-template-rows: auto auto auto 1fr; gap: .2rem; }
-.gsl .ex__num { font-family: var(--mono); font-weight: 800; letter-spacing: .08em; font-size: 1.15rem; color: var(--ink); }
-.gsl .ex__name { font-weight: 800; color: var(--wine-dark); }
+.gsl .ex__body { flex: 1; padding: .8rem .95rem 1rem; display: grid; grid-template-rows: auto auto 1fr; gap: .3rem; }
+.gsl .ex__name { font-size: 1.05rem; font-weight: 800; line-height: 1.25; color: var(--wine-dark); }
+.gsl .ex__num { font-family: var(--mono); font-weight: 800; letter-spacing: .06em; color: var(--ink); white-space: nowrap; }
+.gsl .ex__date { display: block; }
 .gsl .ex__year { margin-top: .15rem; font-size: .95rem; font-weight: 800; line-height: 1.35; color: var(--ink); }
 .gsl .ex__era { font-size: .85rem; line-height: 1.35; color: #66573f; }
 .gsl .ex__year b, .gsl .ex__era b { font-weight: 600; color: #66573f; }
 @media (max-width: 1000px) {
   .gsl .ex-grid { gap: .7rem; }
   .gsl .ex__body { padding: .6rem .65rem .75rem; }
-  .gsl .ex__num { font-size: .95rem; letter-spacing: .04em; }
+  .gsl .ex__num { letter-spacing: .03em; }
   .gsl .ex__name { font-size: .9rem; line-height: 1.25; }
   .gsl .ex__year { font-size: .84rem; }
   .gsl .ex__era, .gsl .ex__chart { font-size: .75rem; }

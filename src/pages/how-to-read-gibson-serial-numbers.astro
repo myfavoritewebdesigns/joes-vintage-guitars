@@ -319,7 +319,7 @@ const schema = {
               <div class="ex">
               <div class="ex__main">
                 <LicensedImage src={example.image} alt={example.alt} emitSchema={example.ownSchema} widths={[360, 720]} ownSizes sizes="(max-width: 680px) calc(50vw - 34px), (max-width: 1023px) calc(25vw - 24px), (max-width: 1399px) calc(25vw - 38px), 318px" />
-                <span class="ex__body"><span class="ex__num">{example.n}</span><span class="ex__name">{example.name}</span><span class="ex__year"><b>This example:</b> {example.year}</span><span class="ex__era"><b>{example.era ? 'Format used:' : 'Used on:'}</b> {example.era ?? example.usedOn}</span></span>
+                <span class="ex__body"><span class="ex__name">{example.name}</span><span class="ex__year"><b>This example:</b> <span class="ex__num">{example.n}</span><span class="ex__date">{example.year}</span></span><span class="ex__era"><b>{example.era ? 'Format used:' : 'Used on:'}</b> {example.era ?? example.usedOn}</span></span>
               </div>
               <div class="ex__charts">
                 {example.charts
