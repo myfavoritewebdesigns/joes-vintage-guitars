@@ -13,7 +13,11 @@ metaDescription: "Compare vintage Gibson values by era, including Les Pauls and 
 ogImage: "/images/blog/how-the-year-of-manufacture-of-your-vintage-gibson-guitar-affects-its-price/How-The-Year-Of-Manufacture-Of-Your-Vintage-Gibson-Guitar-Affects-Its-Price-1.jpg"
 wpId: 3980
 ---
-<figure>![1976 Gibson Les Paul Custom headstock, vintage Norlin-era Gibson guitar value and identification](../../assets/blog/how-the-year-of-manufacture-of-your-vintage-gibson-guitar-affects-its-price/IMG_2291-scaled.jpg)</figure>
+<figure>
+
+![1976 Gibson Les Paul Custom headstock, vintage Norlin-era Gibson guitar value and identification](../../assets/blog/how-the-year-of-manufacture-of-your-vintage-gibson-guitar-affects-its-price/IMG_2291-scaled.jpg)
+
+</figure>
 
 If you own a vintage Gibson guitar, the year it was built is one of the most important factors in determining what it's worth. Not all Gibsons are created equal. A Les Paul from 1959 and a Les Paul from 1975 can differ in value by tens of thousands of dollars, even if they look nearly identical on the surface. Understanding **how Gibson guitar value changes by year of manufacture** matters if you're looking to sell, insure, or simply understand what you have.
 
@@ -125,9 +129,9 @@ The switch from dot inlays to block inlays happened around 1962 on the ES-335. W
 
 </figure>
 
-### Flying V and Explorer (1966 to 1969)
+### Flying V (1966 to 1969)
 
-Gibson originally introduced the Flying V and Explorer in 1958, but the radical designs were commercial failures and production was halted quickly. Gibson reissued both in 1966. Original late-1960s reissue examples are quite rare and command strong prices. Players and collectors compete equally for them.
+Gibson originally introduced the Flying V and Explorer in 1958, but the radical designs were commercial failures and production was halted quickly. Gibson brought the Flying V back in 1966. The Explorer was not part of that return. Original late-1960s Flying Vs are quite rare and command strong prices. Players and collectors compete equally for them.
 
 Guitars from the late 1960s can vary somewhat in quality as Gibson's production volumes increased during the guitar boom of that decade, but this era still sits well above the Norlin era in collector esteem and build consistency.
 
