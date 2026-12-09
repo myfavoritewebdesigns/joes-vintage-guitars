@@ -54,7 +54,7 @@ CBS acquired Fender in 1965; Gibson's ownership change, to Norlin through Chicag
 
 Here is the short version before the detail sections. A factory-correct 1966 ES-335 should show most or all of the following:
 
--   **Serial number:** Six digits ink stamped into the back of the headstock, roughly 300000 to 420000. A faint stamp is normal for the year and is not by itself suspicious.
+-   **Serial number:** Six digits pressed into the back of the headstock. 1966 numbers turn up between 348093 and 429193 and in many ranges from 500000 to 858999, and most of those higher ranges can also mean another year. A faint stamp is normal for the year and is not by itself suspicious.
 -   **Label:** Orange oval label inside the bass f-hole reading "STYLE ES-335 T" and "Kalamazoo, Michigan," with a serial that matches the headstock stamp.
 -   **Body:** Thinline semi-hollow double cutaway, maple top, back, and sides over a solid maple center block, 1 3/4" deep. Single-ply body binding, bound f-holes.
 -   **Horns:** Slightly pointed at the tips, more so than the rounder 1958 to 1961 dot neck horns.
@@ -76,7 +76,7 @@ Here is the short version before the detail sections. A factory-correct 1966 ES-
 
 Gibson's serial number system in the mid-1960s is more reliable than Fender's contemporary system but still has quirks and overlaps that require understanding. The serial number alone can confirm a guitar is consistent with 1966 production, but it must be cross-referenced with the orange label and physical features to build a complete dating case.
 
-### The Ink Stamp on the Back of the Headstock
+### The Serial Number Pressed Into the Headstock
 
 The 1966 ES-335's serial number is **impressed (stamped) directly into the wood** of the headstock back. The number is physically indented into the mahogany beneath the finish. It is also inked onto the orange label inside the body. The impression in the wood is the primary reference.
 
@@ -86,7 +86,7 @@ Angling a flashlight across the headstock back at a low angle (raking light) oft
 
 <figure>
 
-![1966 Gibson ES-335 serial number ink stamp on back of headstock, 6-digit number showing period-correct fading and aging on cherry lacquer](../../assets/blog/1966-gibson-es-335-authentication-guide/1966-gibson-es-335-serial-number-close-up-scaled.jpg)
+![1966 Gibson ES-335 serial number 846395 pressed into the back of the headstock, showing period-correct fading and aging on cherry lacquer](../../assets/blog/1966-gibson-es-335-authentication-guide/1966-gibson-es-335-serial-number-close-up-scaled.jpg)
 
 <figcaption><strong>Serial number on the back of a 1966 Gibson ES-335 headstock.</strong> The number is physically impressed (stamped) into the wood beneath the finish. It can be difficult to read when finish has filled the impression, raking a light across the surface reveals the indentation. The same serial number appears inked on the orange oval label inside the body.</figcaption>
 
@@ -94,7 +94,12 @@ Angling a flashlight across the headstock back at a low angle (raking light) oft
 
 ### 1966 Serial Ranges
 
-Gibson used a 6-digit serial number system during this period with no letter prefix. The approximate range for 1966 production is **300000 to 420000**, though this range overlaps significantly with late 1965 and early 1967 production due to Gibson's batch-production numbering practices. A number in the 300000 to 420000 range tells you "mid-1960s" with confidence; pinning it to specifically 1966 requires the orange label and physical feature confirmation. For a complete breakdown of Gibson's serial number systems across all eras, see our [Gibson serial number dating guide](/how-to-read-gibson-serial-numbers/).
+Gibson's serial numbers in this period have no letter prefix, and Gibson reused the same numbers in different years. On the [1961 to 1970 chart in my Gibson serial number dating guide](/how-to-read-gibson-serial-numbers/#reused), 1966 numbers turn up in two places:
+
+-   **348093 to 429193:** 1966 ranges are mixed in with 1965 and 1967 ranges here, and 406667 to 409670 can be 1966, 1967 or 1968.
+-   **500000 to 858999:** a long run of scattered ranges, most of which can also mean another year. For example, 801000 to 812838 and 828002 to 858999 read 1966 or 1969.
+
+The ES-335 in this guide is serial **846395**, a 1966 whose number also fits 1969. Numbers from 300000 to 348092 are listed for 1965, 1967 or 1968 on the same chart, never 1966. Pinning a number to 1966 takes the orange label and the physical features covered in this guide.
 
 Gibson serial numbers in the 1960s were not strictly sequential by production date. Numbers were assigned in batches and instruments of the same model built weeks or months apart can have numbers that appear out of sequence. Never date a mid-1960s Gibson by serial number alone. Always cross-reference with the orange label date, the FON (factory order number) if present inside the body, and the physical specification details covered in this guide.
 
@@ -427,7 +432,7 @@ Inside the body of the 1966 ES-335, visible through the bass-side f-hole, is the
 -   **Color:** Orange, unmistakably orange on a genuine example. Not red, not yellow, not tan.
 -   **Shape:** Oval. The label includes "UNION MADE" and "HEREBY GUARANTEED" text, these are period-specific details to look for on a genuine 1966 label.
 -   **Model designation:** "STYLE ES-335 TDC", the suffixes stand for Thinline, Dual pickup, Cutaway. This model designation should match the instrument you're looking at.
--   **Serial number:** The serial number is printed on the label and should match the ink stamp on the back of the headstock. A mismatch between label and headstock serial is a significant red flag.
+-   **Serial number:** The serial number is printed on the label and should match the number pressed into the back of the headstock. A mismatch between label and headstock serial is a significant red flag.
 -   **Kalamazoo, Michigan:** The label reads "Made in Kalamazoo, Michigan, U.S.A.", correct for all pre-1984 Gibson electric guitars. Nashville production began in 1974 for some models; by 1984 Kalamazoo had closed. A 1966 label should read Kalamazoo.
 
 <figure>
@@ -600,7 +605,7 @@ Use this checklist as a starting framework. No single item is definitive, authen
 
 Serial Number & Label
 
--   **6-digit serial in ~300000 to 420000 range, ink-stamped on back of headstock**
+-   **6-digit serial pressed into the back of the headstock, in a 1966 range on the 1961 to 1970 chart (348093 to 429193 or 500000 to 858999, many shared with other years)**
 -   Serial may be faint, use raking light to read; faintness alone is not suspicious
 -   Orange oval label inside body (bass f-hole), reads "STYLE ES-335 T" and "Kalamazoo, Michigan"
 -   Serial number on label matches headstock stamp
