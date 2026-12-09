@@ -6,11 +6,17 @@
 .fsl .tool { margin-top: 1.4rem; }
 .fsl .entry label { margin-top: 0; }
 
-/* The cut-out Stratocaster is taller and narrower than the Gibson map guitar. */
-.fsl .map-grid { grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr); }
-.fsl .map { aspect-ratio: 602 / 1874; max-width: 11rem; }
-.fsl .spot--right { transform: translate(-1.2rem, -50%); gap: .55rem; }
-.fsl .spot--left { flex-direction: row-reverse; gap: .4rem; transform: translate(calc(-100% + 1.2rem), -50%); }
+/* The map holds two cut-outs at the same height: the back of a Stratocaster on the left (602 wide) and the
+   front of a Telecaster-style guitar on the right (640 wide), with a gap between. 1352 x 1874 in all. */
+.fsl .map-grid { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); }
+.fsl .map { aspect-ratio: 1352 / 1874; max-width: 20rem; margin-bottom: 1.7rem; }
+.fsl .map .map__photo { position: absolute; top: 0; height: 100%; }
+.fsl .map .map__photo--back { left: 0; width: 44.53%; }
+.fsl .map .map__photo--front { right: 0; width: 47.34%; }
+.fsl .map__side { position: absolute; top: calc(100% + .45rem); transform: translateX(-50%); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); }
+.fsl .map__side--back { left: 22.1%; }
+.fsl .map__side--front { left: 76.3%; }
+.fsl .spot--above { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + 1.2rem)); }
 .fsl .spot--below { flex-direction: column; transform: translate(-50%, -1.2rem); }
 .fsl .map .pop { top: 14%; bottom: auto; }
 .fsl .opt[disabled] { opacity: .45; cursor: default; }
@@ -82,7 +88,7 @@
 }
 @media (max-width: 720px) {
   .fsl .map-grid { grid-template-columns: 1fr; }
-  .fsl .map { max-width: 9.5rem; }
+  .fsl .map { max-width: 18rem; }
   .fsl .jp { grid-template-columns: 1fr; }
   .fsl-yc .yc__one { grid-template-columns: 1fr; }
 }

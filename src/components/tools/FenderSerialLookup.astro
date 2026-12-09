@@ -17,6 +17,7 @@ import type { ImageMetadata } from "astro";
 import { resolveImage } from "../../lib/images";
 import { contact, hrefs } from "../../config/site";
 import stratMap from "../../assets/serial-lookup/fender-stratocaster-1967-back-serial-location-map.png";
+import teleMap from "../../assets/serial-lookup/fender-broadcaster-reissue-front-serial-location-map.png";
 
 interface Props {
   /** Where the no-JS form submit and the noscript note send people. */
@@ -62,6 +63,7 @@ const config = {
 };
 // Hotspot positions in the script are percentages of this cut-out.
 const guitarMap = await getImage({ src: stratMap, width: 352, widths: [176, 264, 352, 528], format: "webp", quality: 84 });
+const frontMap = await getImage({ src: teleMap, width: 352, widths: [176, 264, 352, 528], format: "webp", quality: 84 });
 ---
 
 <div class="gsl fsl" data-fsl>
@@ -94,7 +96,10 @@ const guitarMap = await getImage({ src: stratMap, width: 352, widths: [176, 264,
   </div>
 
   <template id="fsl-guitar-template">
-    <img class="map__photo" src={guitarMap.src} srcset={guitarMap.srcSet.attribute} sizes="(max-width: 720px) 9.5rem, 11rem" width={guitarMap.attributes.width} height={guitarMap.attributes.height} alt="Back of a sunburst 1967 Fender Stratocaster from Joe’s shop" decoding="async" draggable="false" />
+    <img class="map__photo map__photo--back" src={guitarMap.src} srcset={guitarMap.srcSet.attribute} sizes="10rem" width={guitarMap.attributes.width} height={guitarMap.attributes.height} alt="Back of a sunburst 1967 Fender Stratocaster from Joe’s shop" decoding="async" draggable="false" />
+    <img class="map__photo map__photo--front" src={frontMap.src} srcset={frontMap.srcSet.attribute} sizes="10rem" width={frontMap.attributes.width} height={frontMap.attributes.height} alt="Front of a butterscotch Fender Broadcaster reissue from Joe’s shop" decoding="async" draggable="false" />
+    <span class="map__side map__side--back" aria-hidden="true">Back</span>
+    <span class="map__side map__side--front" aria-hidden="true">Front</span>
   </template>
   <script is:inline id="fsl-photos" type="application/json" set:html={JSON.stringify(config)} />
 </div>
@@ -123,18 +128,19 @@ const guitarMap = await getImage({ src: stratMap, width: 352, widths: [176, 264,
     const guitar = $<HTMLTemplateElement>("#fsl-guitar-template")!.innerHTML;
 
     // ---------- Where a Fender serial can be ----------
-    // Keyed by the resolver's own card values. spot = [x%, y%] on the cut-out back of the 1967 Stratocaster.
-    type Place = { key: string; tag: string; photo: string; spot: [number, number]; side: "left" | "right" | "below"; copy: string };
-    const PLATE: Place = { key: "plate", tag: "Neck plate", photo: "neckPlate", spot: [49.7, 64.2], side: "right",
+    // Keyed by the resolver's own card values. spot = [x%, y%] on the map, which holds two cut-outs side by side:
+    // the back of the 1967 Stratocaster (left 44.5%) and the front of a Broadcaster reissue (right 47.3%).
+    type Place = { key: string; tag: string; photo: string; spot: [number, number]; side: "above" | "below"; copy: string };
+    const PLATE: Place = { key: "plate", tag: "Neck plate", photo: "neckPlate", spot: [22.1, 64.2], side: "below",
       copy: "The metal plate on the back of the body, where the neck bolts on. Most Fenders from 1954 to 1976 have the number here." };
     const PLACES: Record<string, Place> = {
       neck: PLATE,
       neckplate: PLATE,
-      bridge: { key: "bridge", tag: "Bridge plate (on the front)", photo: "bridgePlate", spot: [48.5, 84], side: "below",
+      bridge: { key: "bridge", tag: "Bridge plate", photo: "bridgePlate", spot: [75.9, 81.9], side: "below",
         copy: "Stamped into the metal bridge plate on the front. Only the earliest Telecasters, Esquires and Precision Basses, 1950 to 1954." },
-      headstock: { key: "headstock", tag: "Headstock", photo: "headstock", spot: [44.4, 8], side: "right",
+      headstock: { key: "headstock", tag: "Headstock", photo: "headstock", spot: [77.6, 9.6], side: "below",
         copy: "Printed on the front or back of the headstock. Fender moved the serial here in 1976." },
-      neckheel: { key: "neckheel", tag: "Back of the neck", photo: "neckHeel", spot: [49.7, 56.4], side: "left",
+      neckheel: { key: "neckheel", tag: "Back of the neck", photo: "neckHeel", spot: [22.1, 56.4], side: "above",
         copy: "Printed on the back of the neck just above the neck plate, under the words Made in Japan or Crafted in Japan." },
     };
     const EXPLORE: [string, string][] = [["headstock", "Headstock"], ["neckheel", "Back of the Neck"], ["neck", "Neck Plate"], ["bridge", "Bridge Plate"]];
