@@ -35,6 +35,7 @@ const photoSources: Record<string, [ImageMetadata, string]> = {
   bridgePlate: [sn("fender-bridge-plate-serial-number-scaled.jpg"), "Serial number stamped into a Fender Telecaster bridge plate"],
   headstock: [sn("fender-front-of-headstock-serial-number.jpg"), "Serial number on the front of a Fender headstock"],
   neckHeel: [sn("fender-back-of-neck-serial-number-scaled.jpg"), "Crafted in Japan serial number on the back of a Fender neck, just above the neck plate"],
+  tremCover: [sn("fender-tremolo-cover-serial-number-scaled.jpg"), "Serial number stamped into the plastic tremolo cover on the back of a 1954 Fender Stratocaster"],
   japan: [sn("crafted-japan.jpg"), "Crafted in Japan printed above the serial number on the back of a Fender neck"],
   guitar: [sn("guitar.jpg"), "Fender Telecaster"],
   bass: [sn("bass.jpg"), "Fender bass"],
@@ -143,7 +144,10 @@ const frontMap = await getImage({ src: teleMap, width: 352, widths: [176, 264, 3
       neckheel: { key: "neckheel", tag: "Back of the neck", photo: "neckHeel", spot: [22.1, 56.4], side: "above",
         copy: "Printed on the back of the neck just above the neck plate, under the words Made in Japan or Crafted in Japan." },
     };
-    const EXPLORE: [string, string][] = [["headstock", "Headstock"], ["neckheel", "Back of the Neck"], ["neck", "Neck Plate"], ["bridge", "Bridge Plate"]];
+    // Only on the "Where to look" map: the resolver never asks about it, since 1954 Stratocaster numbers read the same either way.
+    PLACES.tremcover = { key: "tremcover", tag: "Tremolo cover", photo: "tremCover", spot: [21.6, 84], side: "below",
+      copy: "Stamped into the plastic tremolo cover on the back of the body. 1954 Stratocasters only." };
+    const EXPLORE: [string, string][] = [["headstock", "Headstock"], ["neckheel", "Back of the Neck"], ["neck", "Neck Plate"], ["tremcover", "Tremolo Cover"], ["bridge", "Bridge Plate"]];
 
     // ---------- State ----------
     let raw = "";
@@ -558,7 +562,7 @@ const frontMap = await getImage({ src: teleMap, width: 352, widths: [176, 264, 3
         <div class="step">
           <div class="step__top"><button type="button" class="link-btn" data-close>× Close</button><span class="step__count">Finding your number</span></div>
           <h2 class="step__title" tabindex="-1" data-focus>Where to look on a Fender</h2>
-          <p class="step__help">Hover over or tap the numbered spots. Found it? Type it in the box above. On 1954 Stratocasters only, the number is stamped into the plastic tremolo cover on the back.</p>
+          <p class="step__help">Hover over or tap the numbered spots. Found it? Type it in the box above.</p>
           ${renderMap(EXPLORE)}
           <div class="step__foot"><a class="link-btn" href="#locate" data-chart>See Joe’s serial number locator chart</a></div>
         </div>`);
