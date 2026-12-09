@@ -1,0 +1,173 @@
+---
+// Worked-example section on the Fender serial hub: Joe's 1967 Stratocaster (serial 204663 on the F plate,
+// neck stamped 13 SEP 67 B) with a hover/tap spot for each feature that backs up the serial. Every fact here
+// comes from Joe's own post, /post/1967-fender-stratocaster-authentication-guide/. All text and photos are in
+// the page; the script at the bottom only adds the pop-ups.
+// Styles: src/styles/gibson-serial-lookup.css (.yc) + src/styles/fender-serial-lookup.css (.fsl-yc).
+import "../styles/gibson-serial-lookup.css";
+import "../styles/fender-serial-lookup.css";
+import { getImage } from "astro:assets";
+import LicensedImage from "./primitives/LicensedImage.astro";
+import guitarCutout from "../assets/serial-lookup/fender-stratocaster-1967-back-serial-location-map.png";
+import platePhoto from "../assets/blog/1967-fender-stratocaster-authentication-guide/1967-fender-stratocaster-neck-plate-serial.jpg";
+import heelPhoto from "../assets/blog/1967-fender-stratocaster-authentication-guide/1967-fender-stratocaster-neck-heel-date-stamp.jpg";
+import tunerPhoto from "../assets/blog/1967-fender-stratocaster-authentication-guide/1967-fender-stratocaster-f-tuners.jpg";
+import logoPhoto from "../assets/blog/1967-fender-stratocaster-authentication-guide/1967-fender-stratocaster-headstock-transition-logo.jpg";
+import harnessPhoto from "../assets/blog/1967-fender-stratocaster-authentication-guide/1967-fender-stratocaster-wiring-harness.jpg";
+
+const map = await getImage({ src: guitarCutout, width: 352, widths: [176, 264, 352, 528], format: "webp", quality: 84 });
+const serial = await getImage({ src: platePhoto, width: 360, height: 240, fit: "cover", format: "webp", quality: 80 });
+
+// spot = [x%, y%] on the cut-out (the back of the guitar); tag = which side of the ring the label sits on.
+const checks = [
+  {
+    key: "plate", name: "Neck plate", title: "The Neck Plate", verdict: "Points to 1967", spot: [49.7, 64.2], tag: "right", strong: false,
+    short: "204663 on the F plate sits in the 1967 range.",
+    text: "The four-bolt neck plate on a 1967 is the F plate, with the large “F” stamped into it and the serial number above the F. This one reads 204663, which sits squarely in the 1967 range. Fender was not strict about pulling plates in order, so the ranges overlap from year to year. That is why the serial is where you start, not where you stop.",
+    photo: platePhoto, alt: "Chrome four-bolt F neck plate on the back of a 1967 Fender Stratocaster, stamped with serial number 204663 above the large Fender F logo", cap: "Serial 204663, above the F",
+    href: "#f-plate", link: "F-plate serial chart",
+  },
+  {
+    key: "heel", name: "Neck heel stamp", title: "The Neck Heel Stamp", verdict: "September 1967", spot: [49.7, 57.6], tag: "left", strong: true,
+    short: "13 SEP 67 B: a Stratocaster neck, September 1967.",
+    text: "The end of the neck is stamped 13 SEP 67 B in black ink. 13 is the model code for a Stratocaster, SEP 67 is September 1967, and B is the 1 5/8 inch nut width. The neck date and the serial agree, which is the first thing you want to see.",
+    photo: heelPhoto, alt: "Neck heel of a 1967 Fender Stratocaster stamped 13 SEP 67 B in black ink", cap: "Neck heel stamp: 13 SEP 67 B",
+    href: "/fender-neck-dates/", link: "Fender neck date guide",
+  },
+  {
+    key: "tuners", name: "Tuners", title: "The Tuners", verdict: "Later in 1967", spot: [52.3, 8.9], tag: "right", strong: false,
+    short: "Fender “F” tuners, phased in during 1967.",
+    text: "Early 1967 Stratocasters still wear double-line Kluson Deluxe tuners. During 1967 Fender began switching to its own “F” stamped tuners, and by 1968 those were standard. This guitar has the F tuners, which fits a September 1967 build right at the changeover. On a guitar dated early 1967 or before, they would be a reason to look harder.",
+    photo: tunerPhoto, alt: "Back of a 1967 Fender Stratocaster headstock showing six Fender F stamped tuners with octagonal metal buttons", cap: "The F on each cover is the quick tell",
+    href: "/fender-physical-features/#tuners", link: "Fender tuner guide",
+  },
+  {
+    key: "logo", name: "Logo (on the front)", title: "The Headstock Logo", verdict: "Fits 1967", spot: [39.7, 4.5], tag: "left", strong: false,
+    short: "Gold transition logo, not the bold black CBS logo.",
+    text: "Turn the guitar over. The logo is the gold “transition” decal, gold script with a thin black drop shadow. Fender used it from late 1964 until the bold black CBS logo replaced it around late 1967 into 1968. A gold logo on a guitar with a September 1967 neck is what you should see.",
+    photo: logoPhoto, alt: "Front of the large CBS headstock on a 1967 Fender Stratocaster, showing the gold transition Fender Stratocaster logo and patent numbers", cap: "Gold transition logo on the large headstock",
+    href: "/fender-physical-features/#logo", link: "Fender logo guide",
+  },
+  {
+    key: "pots", name: "Pots (under the pickguard)", title: "The Pot Codes", verdict: "Look for 67", spot: [33, 78], tag: "right", strong: false,
+    short: "A 1967 guitar should have pots dated 1967 or a little earlier.",
+    text: "The pots are made by CTS or Stackpole, with a date code stamped on the can. CTS codes begin with 137 and Stackpole codes begin with 304, followed by the year and the week. On a 1967 guitar you are looking for 67 in the year spot. Fender bought pots in batches, so they can date a little earlier than the guitar, which is normal. A pot dated 1969 on an otherwise 1967 guitar means the harness was worked on.",
+    photo: harnessPhoto, alt: "Wiring harness of a 1967 Fender Stratocaster lifted out on the pickguard, showing the three pickups, cloth-covered wire and three potentiometers", cap: "The harness, lifted out on the pickguard",
+    href: "/fender-pot-codes/", link: "Fender pot code guide",
+  },
+];
+---
+
+<section id="worked-example" class="gsl yc fsl-yc" aria-labelledby="worked-example-heading" tabindex="-1">
+  <div class="fsl-yc__in">
+    <p class="fsl-eyebrow">Cross-Checking In Practice</p>
+    <h2 id="worked-example-heading">Worked Example: Is 204663 Really A 1967 Stratocaster?</h2>
+    <div class="yc__intro">
+      <img src={serial.src} width={360} height={240} alt="Serial number 204663 stamped on the F neck plate of the Stratocaster" loading="lazy" decoding="async" />
+      <p>The serial number on this sunburst Stratocaster, <strong>204663</strong>, points to <strong>1967</strong>. A serial alone never dates a Fender, so here is how the rest of the guitar backs it up. Hover over or tap the numbered spots.</p>
+    </div>
+    <div class="yc__grid">
+      <div class="yc__stick">
+        <div class="yc__map" data-yc-map>
+          <img class="yc__guitar" src={map.src} srcset={map.srcSet.attribute} sizes="(max-width: 860px) 168px, 250px" width={map.attributes.width} height={map.attributes.height} alt="Back of a sunburst 1967 Fender Stratocaster with serial number 204663" loading="lazy" decoding="async" draggable="false" />
+          {checks.map((c, i) => (
+            <button type="button" class={`spot yc__spot yc__spot--${c.tag}`} style={`left:${c.spot[0]}%;top:${c.spot[1]}%`} data-yc-spot={c.key} aria-label={`${i + 1}: ${c.title}`} aria-controls={`year-check-${c.key}`}>
+              <span class="spot__dot"><b>{i + 1}</b></span><span class="spot__tag">{c.name}</span>
+            </button>
+          ))}
+          <div class="pop" data-yc-pop hidden></div>
+        </div>
+      </div>
+      <ol class="yc__cards">
+        {checks.map((c, i) => (
+          <li class="yc__card" id={`year-check-${c.key}`} data-yc-card={c.key} data-yc-short={c.short} tabindex="-1">
+            <div class="yc__head">
+              <span class="yc__n" aria-hidden="true">{i + 1}</span>
+              <h3>{c.title}</h3>
+              <span class:list={["yc__verdict", c.strong && "yc__verdict--strong"]}>{c.verdict}</span>
+            </div>
+            <div class="yc__one">
+              <figure><LicensedImage src={c.photo} alt={c.alt} width={640} loading="lazy" decoding="async" sizes="(max-width: 720px) calc(100vw - 60px), 272px" /><figcaption>{c.cap}</figcaption></figure>
+              <p>{c.text} <a href={c.href}>{c.link}&nbsp;→</a></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <p class="yc__end">Parts get swapped, so don’t rely on one clue. Here the serial, the neck stamp, the tuners and the logo all agree on 1967, and the neck stamp and tuners place it late in the year. See the rest of this guitar in the <a href="/post/1967-fender-stratocaster-authentication-guide/">1967 Stratocaster guide</a>.</p>
+  </div>
+</section>
+
+<script>
+  // Pop-ups for the worked-example guitar. Hovering, focusing or tapping a spot shows that check's photo
+  // and headline over the guitar; the full text is already in the cards.
+  const root = document.getElementById("worked-example");
+  if (root) {
+    const map = root.querySelector<HTMLElement>("[data-yc-map]")!;
+    const pop = root.querySelector<HTMLElement>("[data-yc-pop]")!;
+    const spots = [...root.querySelectorAll<HTMLElement>("[data-yc-spot]")];
+    const cards = [...root.querySelectorAll<HTMLElement>("[data-yc-card]")];
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    let open: string | null = null;
+    let touch = false;
+    let quiet = false;
+
+    const mark = (key: string | null) => {
+      spots.forEach((s) => s.classList.toggle("is-hot", s.dataset.ycSpot === key));
+      cards.forEach((c) => c.classList.toggle("is-hot", c.dataset.ycCard === key));
+    };
+    const hide = () => { open = null; pop.hidden = true; mark(null); };
+    const jump = (key: string) => {
+      const card = cards.find((c) => c.dataset.ycCard === key)!;
+      hide();
+      card.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" });
+      card.focus({ preventScroll: true });
+      mark(key);
+    };
+    const show = (key: string) => {
+      const card = cards.find((c) => c.dataset.ycCard === key)!;
+      const photo = card.querySelector("img")!;
+      open = key;
+      mark(key);
+      pop.replaceChildren();
+      const img = document.createElement("img");
+      img.src = photo.currentSrc || photo.src;
+      img.alt = photo.alt;
+      const body = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = `${card.querySelector(".yc__n")!.textContent}. ${card.querySelector("h3")!.textContent}: ${card.querySelector(".yc__verdict")!.textContent}`;
+      const text = document.createElement("p");
+      text.textContent = card.dataset.ycShort || "";
+      const go = document.createElement("button");
+      go.type = "button";
+      go.className = "pop__go";
+      go.textContent = "Read the details →";
+      go.addEventListener("click", () => jump(key));
+      body.append(title, text, go);
+      pop.append(img, body);
+      pop.hidden = false;
+    };
+
+    map.addEventListener("pointerdown", (e) => { touch = e.pointerType === "touch"; }, true);
+    spots.forEach((s) => {
+      const key = s.dataset.ycSpot!;
+      s.addEventListener("mouseenter", () => { if (!touch) show(key); });
+      s.addEventListener("focus", () => { if (!quiet) show(key); });
+      s.addEventListener("click", () => show(key));
+    });
+    cards.forEach((c) => {
+      c.addEventListener("mouseenter", () => { if (!open) mark(c.dataset.ycCard!); });
+      c.addEventListener("mouseleave", () => { if (!open) mark(null); });
+    });
+    map.addEventListener("mouseleave", (e) => { if (!touch && !pop.contains(e.relatedTarget as Node)) hide(); });
+    map.addEventListener("focusout", (e) => { if (e.relatedTarget && !map.contains(e.relatedTarget as Node)) hide(); });
+    document.addEventListener("pointerdown", (e) => { if (open && !(e.target as HTMLElement).closest("[data-yc-spot], [data-yc-pop]")) hide(); });
+    map.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !open) return;
+      const spot = spots.find((s) => s.dataset.ycSpot === open);
+      const inside = pop.contains(document.activeElement);
+      hide();
+      if (inside && spot) { quiet = true; spot.focus(); quiet = false; }
+    });
+  }
+</script>

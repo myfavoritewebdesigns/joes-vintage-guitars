@@ -11,7 +11,8 @@
  * system; new Joe-sourced facts land in that registry via PR #1 (VG-0113..0116).
  */
 import Layout from "../layouts/Layout.astro";
-import FenderSerialTool from "../components/tools/FenderSerialTool.astro";
+import FenderSerialLookup from "../components/tools/FenderSerialLookup.astro";
+import FenderYearChecks from "../components/FenderYearChecks.astro";
 import LicensedImage from "../components/primitives/LicensedImage.astro";
 import { resolveImage, assetSrc, ogCardSize } from "../lib/images";
 import { contact, hrefs, SITE_URL } from "../config/site";
@@ -130,11 +131,25 @@ const modelBasses: ModelGuide[] = [
 ];
 const modelSlugs = [...modelGuitars, ...modelBasses].map((m) => m.href);
 
+// Format cards above the charts. Each card only restates what its chart section below already says.
+const serialFormats = [
+  { name: "Bridge Plate", look: "Digits stamped into the bridge plate, on the front", used: "1950 to 1954", chart: "#bridge-plate", photo: "fender-bridge-plate-serial-number-scaled.jpg", alt: "Serial number stamped into a Fender Telecaster bridge plate" },
+  { name: "4 And 5 Digit Neck Plate", look: "4 or 5 digits on the neck plate", used: "1954 to 1963", chart: "#neck-plate-serials", photo: "fender-neck-plate-serial-number.jpg", alt: "Serial number stamped on a Fender neck plate" },
+  { name: "L-Series Neck Plate", look: "An L and 5 digits on the neck plate", used: "1963 to 1965", chart: "#l-series", photo: "fender-l-plate-serial-number-guide-1-scaled-1.jpg", alt: "L-series serial number on a Fender neck plate" },
+  { name: "F-Plate", look: "6 digits above a large F on the neck plate", used: "1965 to 1976", chart: "#f-plate", photo: "1967-fender-f-plate-serial-number.jpg", alt: "F neck plate stamped 204663 on a 1967 Fender Stratocaster" },
+  { name: "Headstock Serial", look: "A letter or two and digits, printed on the headstock", used: "1976 to present", chart: "#headstock-serials", photo: "fender-s-prefix-serial-number.jpg", alt: "S-prefix serial number on a Fender headstock" },
+  { name: "V-Prefix Reissue", look: "A V and digits on the neck plate", used: "Vintage reissues, 1982 to present", chart: "#v-prefix", photo: "fender-v-prefix-serial-number-reissue-scaled.jpg", alt: "V-prefix serial number on the neck plate of a Fender vintage reissue" },
+  { name: "Custom Shop", look: "Starts with CN, CZ or R", used: "Custom Shop guitars", chart: "#custom-shop", photo: "fender-cn-prefix-serial-number.jpg", alt: "CN-prefix serial number on a Fender Custom Shop guitar" },
+  { name: "Mexico And Japan", look: "MN or MZ for Mexico. Made in Japan or Crafted in Japan above the number", used: "Imports", chart: "#import-serials", photo: "mn-prefix.jpg", alt: "MN-prefix serial number on a Made in Mexico Fender headstock" },
+];
+
 const tocItems: [string, string, number][] = [
   ["#lookup", "Serial Number Lookup", 2],
   ["#locate", "Where To Find Your Serial #", 2],
   ["#cross-check", "Cross-Check Dating Features", 2],
+  ["#worked-example", "Worked Example: A 1967 Strat", 2],
   ["#by-model", "Date It By Model", 2],
+  ["#serial-formats", "Serial Formats At A Glance", 2],
   ["#charts", "Serial Numbers By Year", 2],
   ["#bridge-plate", "Bridge Plate (1950 To 1954)", 3],
   ["#neck-plate-serials", "4 & 5 Digit Neck Plate (1954 To 1963)", 3],
@@ -270,10 +285,7 @@ const breadcrumbSchema = {
           <span>Joe Dampt</span><span>12 years buying vintage Fenders full-time</span><span>10,000+ appraised</span><span>All 50 states</span>
         </div>
 
-        <div class="toolplate">
-          <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
-          <FenderSerialTool tablesHref="#charts" />
-        </div>
+        <FenderSerialLookup tablesHref="#charts" />
 
         <div class="plate plate--locate" role="group" aria-label="Serial number locations">
           <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
@@ -364,7 +376,8 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <div class="rule"></div>
+    <!-- BLOCK 3A: WORKED EXAMPLE (Joe's 1967 Stratocaster) -->
+    <FenderYearChecks />
 
     <!-- BLOCK 3B: THE MODEL AXIS -->
     <section id="by-model">
@@ -402,6 +415,28 @@ const breadcrumbSchema = {
         </div>
 
         <p class="note-sm mt">Serial number charts are not on those pages, because a serial does not know what model it was stamped for. The full ranges live here, <a class="spoke" href="#charts">further down this page</a>, and every model guide points back to them.</p>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- BLOCK 3C: SERIAL FORMATS AT A GLANCE -->
+    <section id="serial-formats" class="gsl fsl-formats" aria-labelledby="serial-formats-heading">
+      <div class="fsl-formats__in">
+        <p class="fsl-eyebrow">Know What You're Looking At</p>
+        <h2 id="serial-formats-heading">Fender Serial Formats, With Real Examples</h2>
+        <p class="fsl-formats__lede">Fender changed where it put the serial number, and what the number looked like, several times. Find the one that matches your guitar and jump to its chart.</p>
+        <div class="ex-grid">
+          {serialFormats.map((f) => (
+            <div class="ex">
+              <div class="ex__main">
+                <LicensedImage src={meta(f.photo)} alt={f.alt} width={480} loading="lazy" decoding="async" sizes="(max-width: 700px) 46vw, 255px" />
+                <span class="ex__body"><span class="ex__name">{f.name}</span><span class="ex__look"><b>Looks like:</b> {f.look}</span><span class="ex__era"><b>Used:</b> {f.used}</span></span>
+              </div>
+              <div class="ex__charts"><a class="ex__chart" href={f.chart} aria-label={`Jump to the chart: ${f.name}`}>Jump to the chart ↓</a></div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
