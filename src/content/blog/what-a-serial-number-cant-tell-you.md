@@ -2,7 +2,7 @@
 title: "What A Serial Number Can't Tell You: How A Dealer Actually Checks A Vintage Guitar"
 seoTitle: "Vintage Guitar Checks: What A Serial Number Can't Tell You"
 pubDate: "2026-08-26T12:00:00"
-modified: "2026-09-21T11:45:00-07:00"
+modified: "2026-12-10T12:00:00-07:00"
 excerpt: "On this 1965 Candy Apple Red Strat the silver under the red and the checking off the neck plate do the work a serial can't. A 1966 Lake Placid Blue Jazzmaster shows the same gap on an offset."
 category: "value-evaluation"
 categoryName: "Value & Evaluation"
@@ -208,7 +208,7 @@ You can decode a serial from a published chart in a couple of minutes. Finishing
 
 **Paid dealer appraisal.** This is a written valuation, sometimes with an originality opinion attached, and those are two different documents. [Carter Vintage](https://cartervintage.com/appraisals) publishes two packages: $150 for an online-only appraisal from photos, and $250 for an in-person appraisal. Carter's own page says they don't recommend an online appraisal as a certification of originality, because issues that aren't in the photos can undo the write-up. I'll say the same about any photo job, including mine. A hands-on inspection can change the conclusion.
 
-**Independent lab analysis.** When the price lives in the finish (custom colors, bursts, six-figure instruments), chemistry and comparative data can answer questions a light and a loupe can't. Premier Guitar covered how Vintage Verified does that work in Nashville, with spectrometers and a reference set, in [Under The Microscope](https://www.premierguitar.com/features/gear-features/how-vintage-verified-is-revolutionizing-guitar-authentication). In the [Vintage Verified essay](https://www.vintageverified.com/joes-vintage) I already wrote that a finish analysis there starts at around five hundred dollars. That figure is theirs, as of that essay, and it's an estimate of cost, not a quote I can issue. A lab report tells you whether materials are consistent with the claimed year. It doesn't price the guitar, and it doesn't replace looking at solder and screw holes.
+**Independent lab analysis.** When the price lives in the finish (custom colors, bursts, six-figure instruments), chemistry and comparative data can answer questions a light and a loupe can't. Premier Guitar covered how Vintage Verified does that work in Nashville, with spectrometers and a reference set, in [Under The Microscope](https://www.premierguitar.com/features/gear-features/how-vintage-verified-is-revolutionizing-guitar-authentication). In the [Vintage Verified essay](https://www.vintageverified.com/joes-vintage) I already wrote that a finish analysis there starts at around five hundred dollars. That figure is theirs, as of that essay, and it's an estimate of cost, not a quote I can issue. A lab report tells you whether materials are consistent with the claimed year. It doesn't price the guitar, and it doesn't replace looking at solder and screw holes. Ram Tuli and I spend about ten minutes on fakes and lab testing in my episode of [Vintage Guitar magazine's Buy That Guitar podcast](/videos/buy-that-guitar-podcast-joe-dampt/?t=2449).
 
 Don't pay lab money to answer a serial-chart question, and don't treat a free photo appraisal as a finish certification on a custom color Strat.
 
