@@ -51,20 +51,16 @@
 
 /* Jump buttons under the tool sit on the page's cream background, not a dark hero. */
 .fsl .jump-links { margin-top: 1.1rem; display: flex; flex-flow: row wrap; }
-.fsl .jump-charts { border-color: var(--wine-dark); background: #fff; color: var(--wine-dark); font-size: .98rem; padding: .7rem 1.1rem; }
-.fsl .jump-charts svg, .fsl .jump-charts__arrow { color: var(--wine); }
-.fsl .jump-charts:hover, .fsl .jump-charts:focus-visible { background: var(--wine-dark); color: #fff; }
-.fsl .jump-charts:hover svg, .fsl .jump-charts:hover .jump-charts__arrow, .fsl .jump-charts:focus-visible svg, .fsl .jump-charts:focus-visible .jump-charts__arrow { color: var(--gold-light); }
+.fsl .jump-charts { font-size: .98rem; padding: .7rem 1.1rem; }
 .fsl .noscript { margin: .9rem 0 0; font-size: .92rem; color: rgba(245,240,232,.8); }
 .fsl .noscript a { color: var(--gold-light); }
 
 /* Format cards: a light band, wider than the article column. */
 .fsl-formats { color: var(--ink); padding-block: clamp(2rem, 4.5vw, 3rem); }
-.fsl-formats__in, .fsl-yc__in { width: min(94vw, 1080px); margin-inline: auto; }
-.fsl-formats .fsl-eyebrow, .fsl-yc .fsl-eyebrow { display: inline-flex; align-items: center; gap: .6em; margin: 0; font-family: var(--display); font-weight: 600; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--wine); }
-.fsl-formats .fsl-eyebrow::before, .fsl-yc .fsl-eyebrow::before { content: ""; width: 24px; height: 3px; background: var(--gold); }
-.fsl-formats h2, .fsl-yc h2 { margin: .5rem 0 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3.1vw, 2rem); line-height: 1.12; letter-spacing: .01em; text-wrap: balance; color: #3e2a14; }
-.fsl-formats__lede { margin: .7rem 0 1.4rem; max-width: 44rem; color: #6c5238; }
+.fsl-formats__in, .fsl-yc__in { width: min(calc(100% - 2.5rem), 61rem); margin-inline: auto; }
+.fsl-formats .fsl-eyebrow, .fsl-yc .fsl-eyebrow { display: inline-flex; align-items: center; gap: .6em; margin: 0; font-weight: 800; font-size: .7rem; letter-spacing: .17em; line-height: 1.3; text-transform: uppercase; color: var(--wine); }
+.fsl-formats h2, .fsl-yc h2 { margin: .5rem 0 0; font-family: var(--display); font-weight: 600; font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: .98; letter-spacing: -.035em; text-wrap: balance; color: #2a2d33; }
+.fsl-formats__lede { margin: 1.1rem 0 1.6rem; max-width: 44rem; color: #6c5238; }
 .fsl-formats .ex__look { font-size: .92rem; font-weight: 800; line-height: 1.35; color: var(--ink); }
 .fsl-formats .ex__look b, .fsl-formats .ex__era b { font-weight: 600; color: #66573f; }
 

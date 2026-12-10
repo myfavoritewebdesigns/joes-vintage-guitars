@@ -267,19 +267,16 @@ const breadcrumbSchema = {
   <script slot="head" is:inline src="/scripts/lite-yt-embed.js" defer></script>
   <script slot="head" is:inline>(function(){var m={"#adv-pot-codes":"/fender-pot-codes/","#adv-neck-heel":"/fender-neck-dates/","#adv-body-dates":"/fender-body-dates/","#adv-pickup-dates":"/fender-pickup-dates/","#logo-evolution":"/fender-physical-features/#logo"};function g(){var t=m[location.hash];if(t)location.replace(t);}g();window.addEventListener("hashchange",g);})();</script>
 
-  <!-- Archetype B header backdrop: solid bands the absolute site Header sits on -->
-  <div class="fshub-header-backdrop" aria-hidden="true">
-    <div class="fshub-header-backdrop__dark"></div>
-    <div class="fshub-header-backdrop__cream"></div>
-  </div>
 
 
   <div class="fshub">
     <!-- BLOCK 1: HERO + TOOL -->
     <section class="hero" id="lookup">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__line" aria-hidden="true"></div>
       <div class="measure stack">
-        <span class="eyebrow">Fender Serial Number Lookup</span>
-        <h1>Fender Serial Number Lookup: Free Decoder & Dating Guide</h1>
+        <span class="eyebrow">Free Reference Tool</span>
+        <h1>Fender Serial <em>Number Lookup</em><span class="h1sub"><span class="sr-only">: </span>Free Decoder & Dating Guide</span></h1>
         <p class="lead">Type your serial for an instant read on era and factory. Most lookups stop there. This page tells you what the number can and cannot prove, then walks you through the cross-checks that confirm the year, the same way I do it at the bench.</p>
         <p class="jvg-guide-context">If you're starting from scratch, my guide to <a class="underline underline-offset-4" href="/how-old-is-my-guitar/">finding a guitar's age</a> explains how serial numbers and parts fit together.</p>
         <div class="trust">
@@ -688,9 +685,6 @@ const breadcrumbSchema = {
 </Layout>
 
 <style>
-  .fshub-header-backdrop{position:relative;isolation:isolate;z-index:0;}
-  .fshub-header-backdrop__dark{background:var(--color-brand-brown,#3e2a14);height:54px;}
-  .fshub-header-backdrop__cream{background:var(--color-brand-brown,#3e2a14);height:56px;border-bottom:6px solid var(--color-brand-brown-tan,#d2b48c);}
 
   .fshub{
     --paper:#f5efe3; --panel:#ffffff; --panel-2:#f3ead6; --inset:#fffdf8;
@@ -891,6 +885,29 @@ const breadcrumbSchema = {
   .fshub-toc-sheet__body{padding:8px 10px;}
   .fshub-toc-sheet__body .fshub-toc__list{font-size:14px;}
   .fshub-toc-sheet__body .fshub-toc__list a{padding:8px 6px;}
+  /* Gibson-page look: slate hero under the site header, cream body, large display headings */
+  .fshub{--paper:#faf6ef;--ink:#2a2d33;--ink-strong:#2a2d33;--muted:#62656b;--line:#d9c6a3;--rust:#be4b25;--measure:min(calc(100% - 2.5rem),61rem);}
+  .fshub .measure>p,.fshub .stack>p{max-width:46rem;}
+  .fshub h2{font-size:clamp(2.1rem,4vw,3.2rem);letter-spacing:-.035em;line-height:.98;}
+  .fshub .eyebrow{font-family:var(--font-sans),system-ui,sans-serif;font-weight:800;font-size:.7rem;letter-spacing:.17em;line-height:1.3;}
+  .fshub .eyebrow::before{display:none;}
+  .fshub .hero{position:relative;overflow:hidden;background:#2a2d33;color:#f5f0e8;padding:10rem 0 3.5rem;}
+  .fshub .hero__glow{position:absolute;width:44rem;height:44rem;right:-8rem;top:-16rem;border-radius:999px;background:radial-gradient(circle,rgba(200,152,58,.2),transparent 68%);pointer-events:none;}
+  .fshub .hero__line{position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#eedfc0,transparent);}
+  .fshub .hero .measure{position:relative;}
+  .fshub .hero .eyebrow{color:#eedfc0;font-size:.75rem;letter-spacing:.24em;gap:.75rem;}
+  .fshub .hero .eyebrow::before{display:block;width:2.5rem;height:1px;background:#eedfc0;}
+  .fshub .hero h1{font-weight:400;font-size:clamp(2.6rem,6.5vw,5.4rem);line-height:.93;letter-spacing:-.04em;text-transform:none;color:#fff;text-wrap:initial;}
+  .fshub .hero h1 em{font-family:var(--font-script,"Margi"),Georgia,serif;font-size:.93em;font-weight:400;letter-spacing:0;color:#eedfc0;}
+  .fshub .hero h1 .h1sub{display:block;margin-top:1rem;font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.2;letter-spacing:.01em;color:rgba(245,240,232,.85);}
+  .fshub .hero .lead{max-width:44rem;font-size:1.1rem;color:rgba(245,240,232,.8);}
+  .fshub .hero .jvg-guide-context{margin:0;color:rgba(245,240,232,.72);}
+  .fshub .hero .jvg-guide-context a{color:#eedfc0;font-weight:700;}
+  .fshub .hero .trust{font-family:var(--font-sans),system-ui,sans-serif;font-size:.88rem;color:rgba(245,240,232,.6);}
+  .fshub .hero .trust span::before{background:#c8983a;}
+  .fshub .hero+section{padding-top:2.2rem;}
+  .fshub .appraise h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.02em;line-height:1.05;}
+  @media (min-width:1024px){.fshub .hero{padding:18rem 0 5rem;}}
 </style>
 
 <script is:inline>
