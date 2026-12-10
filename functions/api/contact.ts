@@ -22,6 +22,8 @@ interface Env {
   MAILGUN_REGION?: string;
   /** hCaptcha secret key. If unset, captcha verification is skipped (dev). */
   HCAPTCHA_SECRET?: string;
+  /** Shared HMAC secret for the dashboard copy. Server-side only, never in browser JS. */
+  FORM_SIGNING_KEY: string;
 }
 
 /** Verify an hCaptcha token against hcaptcha siteverify. */
@@ -53,9 +55,14 @@ const json = (body: unknown, status = 200) =>
 interface PagesContext {
   request: Request;
   env: Env;
+  waitUntil(promise: Promise<unknown>): void;
 }
 
-export const onRequestPost = async ({ request, env }: PagesContext): Promise<Response> => {
+/** Ensures the missing-signing-key warning is logged only once per isolate. */
+let warnedMissingSigningKey = false;
+
+export const onRequestPost = async (context: PagesContext): Promise<Response> => {
+  const { request, env } = context;
   // Fail loudly in logs if the project isn't configured, but don't leak details.
   if (!env.MAILGUN_API_KEY || !env.MAILGUN_DOMAIN || !env.MAILGUN_TO) {
     console.error("[api/contact] Missing Mailgun env vars");
@@ -91,6 +98,26 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
     console.warn("[api/contact] HCAPTCHA_SECRET not set — skipping captcha verification");
   }
 
+  if (env.FORM_SIGNING_KEY) {
+    // Send to the dashboard first, in the background, independent of the Mailgun email below.
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    const nonce = crypto.randomUUID();
+    const forwarded = JSON.stringify(payload);
+    const copy = (async () => {
+      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.FORM_SIGNING_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      const bytes = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${timestamp}.${nonce}.${forwarded}`)));
+      const signature = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      await fetch('https://dashboard.joesvintageguitarsaz.com/t/form', {
+        method: 'POST', body: forwarded, redirect: 'error', signal: AbortSignal.timeout(10000),
+        headers: { 'Content-Type': 'application/json', 'X-Form-Timestamp': timestamp, 'X-Form-Nonce': nonce, 'X-Form-Signature': signature },
+      });
+    })().catch(() => { console.warn('[api/contact] Dashboard copy failed'); });
+    try { context.waitUntil(copy); } catch { /* the copy still runs; never fail the form over it */ }
+  } else if (!warnedMissingSigningKey) {
+    warnedMissingSigningKey = true;
+    console.warn("[api/contact] FORM_SIGNING_KEY not set, skipping dashboard copy");
+  }
+
   const formId = String(payload.formId ?? "unknown");
   const name = String(payload.name ?? payload["your-name"] ?? "").trim();
   const email = String(payload.email ?? payload["your-email"] ?? "").trim();
@@ -105,7 +132,8 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
   }
 
   // Build a readable plaintext body from every submitted field.
-  const skip = new Set(["_gotcha", "formId", "submittedAt", "h-captcha-response", "g-recaptcha-response"]);
+  // dashboard_session_id is for the dashboard copy only, so keep it out of the email.
+  const skip = new Set(["_gotcha", "formId", "submittedAt", "h-captcha-response", "g-recaptcha-response", "dashboard_session_id"]);
   const lines = Object.entries(payload)
     .filter(([k, v]) => !skip.has(k) && v != null && String(v).trim() !== "")
     .map(([k, v]) => `${k}: ${String(v)}`);
