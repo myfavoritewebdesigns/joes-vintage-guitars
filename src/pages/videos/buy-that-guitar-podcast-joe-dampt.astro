@@ -1,0 +1,434 @@
+---
+/**
+ * "Buy That Guitar" podcast episode page (second of the per-video watch pages).
+ *
+ * Why this page exists: Vintage Guitar magazine's podcast had Joe on as the guest
+ * for Episode 4.8 (published 2026-12-10). The host, Ram Tuli, praised this website
+ * on the record, and the episode pages on vintageguitar.com, Spotify and YouTube
+ * all link to the site. Joe asked for a page that carries the quote, the video and
+ * a summary of what was covered, so the sell pages have something on this site to
+ * point their attribution at.
+ *
+ * Same pattern as /videos/where-to-find-fender-serial-numbers/: a real YouTube
+ * <iframe> (not the lite-youtube facade) so the video is on the page at load, with
+ * chapter links that seek the player in place.
+ *
+ * NO transcript on purpose. The episode is Vintage Guitar's recording, so this page
+ * summarizes it in Joe's own words and quotes the host only in short, attributed,
+ * timestamped lines. Chapter times and the quotes were read from Spotify's
+ * auto-generated transcript on 2026-12-10; the YouTube upload is the same length
+ * (4,552 seconds), so the times carry over.
+ *
+ * No Review or AggregateRating markup: Google ignores self-published praise in
+ * review schema and it breaks their guidelines.
+ *
+ * The three serial hubs are frozen until about 2027-01-12 and are NOT edited here.
+ * This page links to them; they do not link back yet.
+ */
+import Layout from "../../layouts/Layout.astro";
+import LicensedImage from "../../components/primitives/LicensedImage.astro";
+import { resolveImage } from "../../lib/images";
+import { contact, hrefs, SITE_URL } from "../../config/site";
+
+const meta = (file: string) => resolveImage("images/fender-sn/" + file)!;
+
+const PAGE_PATH = "/videos/buy-that-guitar-podcast-joe-dampt/";
+const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
+
+const YT_ID = "EZlls5eWxC0";
+const YT_TITLE = "Joe Dampt of Joe's Vintage Guitars";
+const YT_PARAMS = "rel=0&modestbranding=1&enablejsapi=1";
+const VIDEO_SECONDS = 4552;
+
+const VG_EPISODE_URL = "https://www.vintageguitar.com/92759/buy-that-guitar-podcast-with-special-guest-joe-dampt-of-joes-vintage-guitars/";
+const SPOTIFY_URL = "https://open.spotify.com/episode/3Az9OcKx3egDX88Noc3rqo";
+const YOUTUBE_URL = `https://www.youtube.com/watch?v=${YT_ID}`;
+
+const fmt = (s: number) => {
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
+};
+
+// What Ram Tuli said about this website, word for word, with the second it starts.
+const quotes: [number, string][] = [
+  [440, "Your website is outstanding… It is the best without a doubt."],
+  [583, "You'll spend hours on there because there's just a lot of information there and it's all accurate stuff."],
+];
+
+// [start seconds, chapter name, what we covered]
+const chapters: [number, string, string][] = [
+  [39, "Introductions", "Ram and I recorded this one in person. He opens with the 1960s Gretsch he asked me to find for him a year ago."],
+  [191, "Who Buys Golden Era Guitars Now", "Ram asks if the market ends with the baby boomers. A significant share of the people I sell to are younger, and they name the same players: Hendrix, Clapton, and Johnny Marr."],
+  [440, "Why I Built This Website", "Ram calls the site the best and asks why I publish so much. I wanted the guide I wished I'd had as a kid, with close-up photos that show what changed, when, and what's right or wrong."],
+  [600, "How I Got Started", "A Sigma from a yard sale at age 12, a Harmony Bobcat I still own, and buying guitars I couldn't afford to keep until it turned into a business."],
+  [758, "Brown Fender Amps", "We talk about the Vibrasonic Ram played at my shop, why I own three of them, and why big vintage amps sell for less than they deserve."],
+  [1084, "How I Price An Appraisal", "I use the Vintage Guitar Price Guide and confirmed sold prices. An insurance value asks what it would cost to replace. A market value asks what it would sell for today, and that can move in a month."],
+  [1366, "Juniors, 1970s Strats And SG Specials", "Les Paul Junior prices are backing off their peak, early 1970s Stratocasters did what I never expected, and we agree the early SG Special is the most undervalued Gibson."],
+  [1965, "Archtops", "You can't find a Super 400 or an L-5 to buy, and you can't sell one when you have it. Only a handful of people are buying them."],
+  [2125, "Buying Trips And How Sellers Reach Me", "I do six or seven buying trips, each planned around the people who've called me. Most sellers start by sending photos of the front and back."],
+  [2318, "Authenticating Before I Pay", "When a guitar needs hands-on inspection, I have it sent to me, check it, and then we talk. About 5 percent go back, and I always show the seller the reason with photos."],
+  [2449, "Fakes And Lab Testing", "Why I wrote an article for Vintage Verified, what feedback it drew, and why a third party that doesn't buy or sell guitars is good for the market."],
+  [2719, "How Rare Each Custom Color Is", "Ram walks through the rarity ranking he built for pre-CBS Stratocaster custom colors with help from longtime collectors."],
+  [3098, "What The Art World Learned", "A gallery scandal over forged paintings, the pigment that gave the forgers away, and the lab tests art dealers now treat as standard."],
+  [3673, "Refinished Fenders", "Ram buys refinished Stratocasters on purpose so he can play them. I've seen a well done refinish on an offset sell for more than a sunburst."],
+  [3933, "Why The Jaguar Is My Favorite", "Ram isn't a fan. I am: short scale, strung with 11s or 12s, and usually a shim in the neck pocket. Roy Clark on a gold Jaguar is what sold me as a kid."],
+  [4351, "Closing", "Ram's summary: the market is healthy and younger buyers are coming in. We both expect the blue chip models to hold up."],
+];
+
+const nextSteps: [string, string, string][] = [
+  ["/how-to-read-gibson-serial-numbers/", "Gibson Serial Number Guide", "The serial lookup and dating guide Ram mentions when he talks about serial number information."],
+  ["/fender-guitars-serial-number-guide/", "Fender Serial Number Guide", "Serial charts, neck dates and pot codes, because a Fender serial alone won't give you the year."],
+  ["/post/fender-custom-color-authentication-guide/", "Fender Custom Color Authentication", "How I check a custom color finish by hand, the subject of the second half of the episode."],
+  ["/post/what-a-serial-number-cant-tell-you/", "What A Serial Number Can't Tell You", "How a dealer checks a vintage guitar beyond the number."],
+  ["/post/vintage-fender-jaguar-guide/", "Fender Jaguar Guide", "Dating and authenticating my favorite Fender model."],
+  ["/post/what-guitar-did-johnny-marr-play/", "Johnny Marr's Guitars", "The article I mention when Ram brings up the Johnny Marr auction."],
+  ["/vintage-gibson-sg-special-value-guide/", "SG Special Value Guide", "Values for the Gibson Ram and I both call undervalued."],
+  ["/free-appraisal/", "Free Appraisal", "Send photos and I'll date and value your guitar for free."],
+];
+
+// ---- Schema ----
+const DATE_PUBLISHED = "2026-12-10";
+const DATE_MODIFIED = "2026-12-10";
+const DESCRIPTION =
+  "Joe Dampt of Joe's Vintage Guitars joins host Ram Tuli on Vintage Guitar magazine's Buy That Guitar podcast to talk about younger buyers, appraisals, market cycles, fakes, lab testing of finishes, and Fender custom colors.";
+const seriesNode = {
+  "@type": "PodcastSeries",
+  name: "Buy That Guitar",
+  url: "https://www.vintageguitar.com/category/podcasts/",
+  publisher: { "@type": "Organization", name: "Vintage Guitar magazine", url: "https://www.vintageguitar.com/" },
+};
+const videoSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": `${PAGE_URL}#video`,
+  name: "Joe Dampt Of Joe's Vintage Guitars On The Buy That Guitar Podcast",
+  description: DESCRIPTION,
+  thumbnailUrl: [`https://i.ytimg.com/vi/${YT_ID}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${YT_ID}/hqdefault.jpg`],
+  uploadDate: "2026-12-10T08:04:41-08:00",
+  duration: "PT75M52S",
+  embedUrl: `https://www.youtube.com/embed/${YT_ID}`,
+  contentUrl: YOUTUBE_URL,
+  inLanguage: "en-US",
+  isFamilyFriendly: true,
+  publisher: { "@type": "Organization", name: "Vintage Guitar magazine", url: "https://www.vintageguitar.com/" },
+  actor: [
+    { "@id": `${SITE_URL}/about-me/#person` },
+    { "@type": "Person", name: "Ram Tuli", jobTitle: "Host, Buy That Guitar podcast" },
+  ],
+  keywords: "Buy That Guitar podcast, Vintage Guitar magazine, Joe Dampt, vintage guitar market, guitar appraisal, Fender custom colors, finish authentication",
+  hasPart: chapters.map(([start, name], i) => ({
+    "@type": "Clip",
+    name,
+    startOffset: start,
+    endOffset: i + 1 < chapters.length ? chapters[i + 1][0] : VIDEO_SECONDS,
+    url: `${PAGE_URL}?t=${start}`,
+  })),
+};
+const episodeSchema = {
+  "@context": "https://schema.org",
+  "@type": "PodcastEpisode",
+  "@id": `${PAGE_URL}#episode`,
+  name: "Joe Dampt of Joe's Vintage Guitars",
+  episodeNumber: "4.8",
+  description: DESCRIPTION,
+  datePublished: "2026-12-10",
+  timeRequired: "PT75M52S",
+  url: VG_EPISODE_URL,
+  sameAs: [SPOTIFY_URL, YOUTUBE_URL],
+  partOfSeries: seriesNode,
+  about: { "@id": `${SITE_URL}/about-me/#person` },
+  video: { "@id": `${PAGE_URL}#video` },
+};
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": PAGE_URL,
+  url: PAGE_URL,
+  name: "Joe Dampt On Vintage Guitar Magazine's Buy That Guitar Podcast",
+  inLanguage: "en-US",
+  description: DESCRIPTION,
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  datePublished: DATE_PUBLISHED,
+  dateModified: DATE_MODIFIED,
+  author: { "@id": `${SITE_URL}/about-me/#person` },
+  publisher: { "@id": `${SITE_URL}/` },
+  about: { "@id": `${SITE_URL}/about-me/#person` },
+  mainEntity: { "@id": `${PAGE_URL}#video` },
+  hasPart: { "@id": `${PAGE_URL}#episode` },
+  breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
+  relatedLink: nextSteps.map(([href]) => `${SITE_URL}${href}`),
+};
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${PAGE_URL}#breadcrumb`,
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
+    { "@type": "ListItem", position: 2, name: "About Joe", item: `${SITE_URL}/about-me/` },
+    { "@type": "ListItem", position: 3, name: "Buy That Guitar Podcast", item: PAGE_URL },
+  ],
+};
+---
+
+<Layout
+  title="Joe Dampt On Vintage Guitar Magazine's Buy That Guitar Podcast"
+  description="Watch Joe Dampt on Vintage Guitar magazine's Buy That Guitar podcast: younger buyers, appraisals, fakes, lab testing and Fender custom colors, with chapters."
+  canonical={PAGE_PATH}
+  ogType="website"
+  noIndex={false}
+  publishedTime={DATE_PUBLISHED}
+  modifiedTime={DATE_MODIFIED}
+  structuredData={[pageSchema, videoSchema, episodeSchema, breadcrumbSchema]}
+>
+  <!-- Archetype B header backdrop: solid bands the absolute site Header sits on -->
+  <div class="btg-header-backdrop" aria-hidden="true">
+    <div class="btg-header-backdrop__dark"></div>
+    <div class="btg-header-backdrop__cream"></div>
+  </div>
+
+  <div class="btg">
+    <section class="hero" id="top">
+      <div class="measure stack">
+        <a class="back" href="/about-me/">Back To About Joe</a>
+        <span class="eyebrow">Podcast Appearance</span>
+        <h1>Joe Dampt On Vintage Guitar Magazine's Buy That Guitar Podcast</h1>
+        <div class="player" id="video">
+          <iframe
+            id="btg-player"
+            src={`https://www.youtube.com/embed/${YT_ID}?${YT_PARAMS}`}
+            title={YT_TITLE}
+            width="1280"
+            height="720"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="trust">
+          <span>Episode 4.8</span><span>Hosted By Ram Tuli</span><span>1 hour 15 minutes</span><span>Published December 10, 2026</span>
+        </div>
+        <p class="lead">Ram Tuli, who hosts <em>Buy That Guitar</em> for Vintage Guitar magazine, had me on to talk about the vintage market from a younger dealer's side of the counter. We covered who's buying golden era guitars now, how I price an appraisal, why I built this website the way I did, and what laboratory testing of finishes means for Fender custom colors. Jump to any topic with the chapters below.</p>
+        <p class="listen">Listen on <a href={VG_EPISODE_URL} target="_blank" rel="noopener">Vintage Guitar</a>, <a href={SPOTIFY_URL} target="_blank" rel="noopener">Spotify</a> or <a href={YOUTUBE_URL} target="_blank" rel="noopener">YouTube</a>.</p>
+      </div>
+    </section>
+
+    <section id="quote" class="pt0">
+      <div class="measure stack">
+        <h2>What Ram Said About This Website</h2>
+        <div class="quotes">
+          {quotes.map(([start, text]) => (
+            <figure class="quote">
+              <blockquote><p>“{text}”</p></blockquote>
+              <figcaption>
+                <span class="who">Ram Tuli</span>, host of Vintage Guitar magazine's <a href={VG_EPISODE_URL} target="_blank" rel="noopener"><cite>Buy That Guitar</cite> podcast</a>
+                <a class="seek qtime" href={`?t=${start}`} data-seek={start}>Hear It At {fmt(start)}</a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p>Ram also credits the site for giving out serial number and build information, which he says was hard to come by when he started collecting, and tells his listeners to come here for information from a collector's standpoint. I built these guides because they're the ones I wanted when I was a kid getting obsessed with old guitars.</p>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section id="chapters">
+      <div class="measure stack">
+        <h2>What We Talked About</h2>
+        <p class="note-sm">Tap a time to jump the video to that part of the conversation.</p>
+        <ol class="chapters">
+          {chapters.map(([start, name, what]) => (
+            <li>
+              <a class="seek" href={`?t=${start}`} data-seek={start}><span class="ts">{fmt(start)}</span><span class="nm">{name}</span></a>
+              <p>{what}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section id="next">
+      <div class="measure stack">
+        <h2>Guides We Mentioned</h2>
+        <ul class="cards">
+          {nextSteps.map(([href, name, what]) => (
+            <li><a href={href}><span class="cname">{name}</span><span class="cwhat">{what}</span></a></li>
+          ))}
+        </ul>
+        <p class="note-sm">The article I wrote on finish testing is on the <a href="https://www.vintageverified.com/joes-vintage" target="_blank" rel="noopener">Vintage Verified</a> site.</p>
+      </div>
+    </section>
+
+    <section class="pt0">
+      <div class="measure">
+        <div class="appraise" id="appraisal">
+          <span class="eyebrow">Free Expert Appraisal</span>
+          <h2>Have A Guitar You're Curious About?</h2>
+          <p>Send me photos of the front and back and tell me what you know. I'll identify it and tell you what it's worth, free, and you don't have to sell it.</p>
+          <div class="row">
+            <a class="call" href={hrefs.tel}>Call Or Text Joe: {contact.phone}</a>
+            <a class="send" href="/free-appraisal/">Or Send Photos Online</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pt0">
+      <div class="measure"><div class="bio" id="about-joe">
+        <LicensedImage src={meta("about-me-joe-1.jpg")} alt="Joe Dampt, owner of Joe's Vintage Guitars, holding a vintage guitar" width={150} />
+        <div>
+          <div class="who"><a href="/about-me/">Joe Dampt</a></div>
+          <div class="cred">Owner, Joe's Vintage Guitars · Mesa, AZ · 12 years full-time · 10,000+ appraised · 2,100+ positive reviews</div>
+          <p class="biotext">Joe Dampt is the owner of Joe's Vintage Guitars in Mesa, Arizona, where he's spent more than twelve years buying, appraising, and authenticating vintage instruments full-time. He's personally valued over 10,000 guitars for sellers in all 50 states.</p>
+        </div>
+      </div></div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .btg-header-backdrop{position:relative;isolation:isolate;z-index:0;}
+  .btg-header-backdrop__dark{background:var(--color-brand-brown,#3e2a14);height:54px;}
+  .btg-header-backdrop__cream{background:var(--color-brand-brown,#3e2a14);height:56px;border-bottom:6px solid var(--color-brand-brown-tan,#d2b48c);}
+
+  .btg{
+    --paper:#f5efe3; --panel:#ffffff; --panel-2:#f3ead6;
+    --ink:var(--color-brand-brown,#3e2a14); --ink-strong:var(--color-brand-brown,#3e2a14);
+    --muted:var(--color-brand-brown-muted,#7a6a54); --line:#ddd0b6;
+    --gold:var(--color-brand-gold,#c8983a); --gold-deep:#8c6a24;
+    --rust:var(--color-brand-rust,#a03a1e); --rust-bright:var(--color-brand-rust-bright,#be4b25);
+    --amber:#f3e3c2; --amber-line:#e3c88a;
+    --shadow:0 1px 2px rgba(58,40,23,.06), 0 10px 30px rgba(58,40,23,.08);
+    --fd:var(--font-display), "Oswald", system-ui, sans-serif;
+    --fm:ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+    --measure:min(92vw,880px);
+    background:var(--paper); color:var(--ink); font-size:17px; line-height:1.6;
+    padding-bottom:1rem;
+  }
+  .btg [id]{scroll-margin-top:90px;}
+  .btg h1,.btg h2{font-family:var(--fd);font-weight:600;line-height:1.12;margin:0;color:var(--ink-strong);text-wrap:balance;}
+  .btg h1{font-size:clamp(1.7rem,3.8vw,2.5rem);letter-spacing:.005em;text-transform:uppercase;}
+  .btg h2{font-size:clamp(1.45rem,3vw,1.9rem);letter-spacing:.01em;}
+  .btg p{margin:0;}
+  .btg a{color:var(--gold-deep);text-underline-offset:2px;}
+  .btg a:hover{color:var(--rust);}
+  .btg .measure{width:var(--measure);margin-inline:auto;}
+  .btg section{padding-block:clamp(1.5rem,3.6vw,2.4rem);}
+  .btg .pt0{padding-top:0;}
+  .btg .rule{height:1px;background:var(--line);width:min(94vw,1080px);margin-inline:auto;}
+  .btg .stack{display:flex;flex-direction:column;gap:1rem;}
+  .btg .note-sm{font-size:.95rem;color:var(--muted);}
+  .btg .eyebrow{font-family:var(--fd);font-weight:600;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);display:inline-flex;align-items:center;gap:.6em;}
+  .btg .eyebrow::before{content:"";width:24px;height:3px;background:var(--gold);}
+  .btg a.spoke{color:var(--gold-deep);text-decoration:none;border-bottom:1.5px dotted var(--gold);font-weight:600;}
+  .btg a.spoke:hover{color:var(--rust);border-bottom-color:var(--rust);}
+  .btg a.back{position:relative;z-index:31;font-family:var(--fd);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--rust);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;}
+  .btg a.back::before{content:"\2190";font-size:1rem;}
+  .btg a.back:hover{color:var(--rust-bright);}
+
+  .btg .hero{padding-top:clamp(1.2rem,3vw,2rem);padding-bottom:1.4rem;}
+  /* The hanging logo (220, 160 or 110px wide; 284, 212 or 156px tall with its
+     shadow) overlaps the centered column below 1440px. Clear its height minus
+     the 116px header backdrop, the same clearance guide-presentation.css uses. */
+  @media (max-width:1439px){.btg .hero{padding-top:168px;}}
+  @media (max-width:1023px){.btg .hero{padding-top:96px;}}
+  @media (max-width:639px){.btg .hero{padding-top:40px;}}
+  .btg .hero .stack{gap:.85rem;}
+  .btg .player{position:relative;aspect-ratio:16/9;width:100%;background:#000;border:1px solid rgba(200,152,58,.35);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);}
+  .btg .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;}
+  .btg .lead{font-size:1.1rem;color:var(--ink);}
+  .btg .trust{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-family:var(--fm);font-size:.76rem;color:var(--muted);}
+  .btg .trust span{display:inline-flex;align-items:center;gap:.45rem;}
+  .btg .trust span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rust);}
+
+  .btg .chapters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.7rem;}
+  .btg .chapters li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.3rem;}
+  .btg .chapters a.seek{display:flex;align-items:baseline;gap:.6rem;text-decoration:none;color:var(--ink-strong);font-family:var(--fd);font-weight:600;font-size:1.02rem;}
+  .btg .chapters a.seek:hover .nm{color:var(--rust);}
+  .btg .chapters .ts{font-family:var(--fm);font-size:.8rem;font-weight:700;color:#fff;background:var(--rust);border-radius:5px;padding:.08rem .45rem;flex:0 0 auto;}
+  .btg .chapters p{font-size:.92rem;color:var(--muted);line-height:1.5;}
+
+  .btg .warnbox{background:#fbe9e6;border:1px solid #e4a99d;border-left:6px solid var(--rust);border-radius:10px;padding:.9rem 1.1rem;}
+  .btg .warnbox__head{display:block;font-family:var(--fd);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);font-size:.85rem;margin-bottom:.3rem;}
+  .btg .warnbox p{color:var(--ink);font-size:.95rem;}
+
+  .btg .transcript{display:flex;flex-direction:column;gap:1.1rem;}
+  .btg .tblock{display:grid;grid-template-columns:4.2rem 1fr;gap:.9rem;align-items:start;}
+  .btg a.tstamp{font-family:var(--fm);font-size:.85rem;font-weight:700;color:var(--rust);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:.15rem .4rem;text-align:center;margin-top:.15rem;}
+  .btg a.tstamp:hover{background:var(--rust);color:#fff;border-color:var(--rust);}
+  .btg .tparas{display:flex;flex-direction:column;gap:.7rem;}
+  @media (max-width:560px){
+    .btg .tblock{grid-template-columns:1fr;gap:.4rem;}
+    .btg a.tstamp{justify-self:start;}
+  }
+
+  .btg .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.7rem;}
+  .btg .cards a{display:flex;flex-direction:column;gap:.25rem;height:100%;box-sizing:border-box;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:.8rem .95rem;box-shadow:var(--shadow);}
+  .btg .cards a:hover{border-left-color:var(--rust);}
+  .btg .cards .cname{font-family:var(--fd);font-weight:600;font-size:1.05rem;color:var(--ink-strong);}
+  .btg .cards a:hover .cname{color:var(--rust);}
+  .btg .cards .cwhat{font-size:.92rem;color:var(--muted);line-height:1.5;}
+
+  .btg .appraise{background:var(--amber);border:1px solid var(--amber-line);border-left:5px solid var(--rust);border-radius:12px;padding:clamp(1.4rem,3.5vw,2rem);box-shadow:var(--shadow);}
+  .btg .appraise h2{margin:.3rem 0 .5rem;}
+  .btg .appraise p{color:var(--ink);font-size:1.02rem;}
+  .btg .appraise .row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem;align-items:center;}
+  .btg .appraise .call{font-family:var(--fd);font-weight:700;font-size:1.15rem;letter-spacing:.02em;color:#fff;background:var(--rust);text-decoration:none;padding:.7rem 1.3rem;border-radius:8px;}
+  .btg .appraise .call:hover{background:var(--rust-bright);color:#fff;}
+  .btg .appraise .send{font-family:var(--fd);font-weight:600;text-transform:uppercase;font-size:.86rem;letter-spacing:.04em;color:var(--rust);text-decoration:none;border-bottom:2px solid var(--gold);}
+
+  .btg .bio{display:flex;gap:1rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.3rem;background:var(--panel);}
+  .btg .bio img{flex:0 0 auto;width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+  .btg .bio .who{font-family:var(--fd);font-weight:600;font-size:1.2rem;text-transform:uppercase;letter-spacing:.02em;}
+  .btg .bio .who a{color:var(--ink-strong);text-decoration:none;border-bottom:2px solid var(--gold);}
+  .btg .bio .cred{font-family:var(--fm);font-size:.72rem;color:var(--muted);margin-top:.2rem;}
+  .btg .bio .biotext{margin-top:.55rem;font-size:.95rem;color:var(--muted);}
+
+  .btg .listen{font-size:.98rem;color:var(--muted);}
+  .btg .quotes{display:grid;gap:.9rem;}
+  .btg .quote{margin:0;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:1.1rem 1.3rem;box-shadow:var(--shadow);}
+  .btg .quote blockquote{margin:0;}
+  .btg .quote blockquote p{font-family:var(--fd);font-weight:600;font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.3;color:var(--ink-strong);}
+  .btg .quote figcaption{margin-top:.7rem;font-size:.95rem;color:var(--muted);}
+  .btg .quote .who{font-weight:700;color:var(--ink);}
+  .btg .quote cite{font-style:italic;}
+  .btg a.qtime{display:inline-block;margin-left:.6rem;font-family:var(--fm);font-size:.78rem;font-weight:700;color:var(--rust);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:.1rem .45rem;white-space:nowrap;}
+  .btg a.qtime:hover{background:var(--rust);color:#fff;border-color:var(--rust);}
+</style>
+
+<script is:inline define:vars={{ ytId: YT_ID, ytParams: YT_PARAMS }}>
+  (function () {
+    var player = document.getElementById("btg-player");
+    if (!player) return;
+    var base = "https://www.youtube.com/embed/" + ytId + "?" + ytParams;
+
+    // Clip URLs in the schema are this page with ?t=NNN. Honor them by starting
+    // the player at that second.
+    var t = parseInt(new URLSearchParams(location.search).get("t") || "", 10);
+    if (t > 0) player.src = base + "&start=" + t;
+
+    function send(msg) {
+      if (player.contentWindow) player.contentWindow.postMessage(JSON.stringify(msg), "*");
+    }
+    // Tell the embed to accept postMessage commands (enablejsapi=1 is in the src).
+    player.addEventListener("load", function () {
+      send({ event: "listening", id: "btg-player", channel: "widget" });
+    });
+
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest && e.target.closest("a[data-seek]");
+      if (!link) return;
+      e.preventDefault();
+      var s = parseInt(link.getAttribute("data-seek"), 10) || 0;
+      // Repeat the handshake in case the embed finished loading before this script ran.
+      send({ event: "listening", id: "btg-player", channel: "widget" });
+      send({ event: "command", func: "seekTo", args: [s, true] });
+      send({ event: "command", func: "playVideo", args: [] });
+      player.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  })();
+</script>
