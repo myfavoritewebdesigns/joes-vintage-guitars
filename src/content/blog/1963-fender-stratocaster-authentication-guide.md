@@ -34,7 +34,7 @@ There's a basic order of operations I follow with any Strat someone's calling a 
 
 ### Serial Number: L-Series (Mostly)
 
-A real 1963 Stratocaster wears an L-series serial on a four-bolt chrome neck plate. The L-series ran from late 1962 into early 1965, so the L by itself doesn't pin a guitar to a specific year. For '63 production you're looking at roughly the L20000s through the L40000s, give or take. Fender wasn't pulling serials in strict order back then either. I've seen two guitars from the same week of '63 with plates four hundred apart. [See our full Fender serial number guide](/fender-guitars-serial-number-guide/) for the complete L-series reference.
+A real 1963 Stratocaster wears an L-series serial on a four-bolt chrome neck plate. The L-series ran from late 1962 into early 1965, so the L by itself doesn't pin a guitar to a specific year. For '63 production you're looking at roughly L00001 to L20000. Numbers from L20000 to L55000 belong to 1964. The plate on this guitar reads L17163. Fender wasn't pulling serials in strict order back then either. I've seen two guitars from the same week of '63 with plates four hundred apart. [See our full Fender serial number guide](/fender-guitars-serial-number-guide/) for the complete L-series reference.
 
 <figure>
 
@@ -44,7 +44,7 @@ A real 1963 Stratocaster wears an L-series serial on a four-bolt chrome neck pla
 
 </figure>
 
-**The early '63 holdover.** One quirk to know about. Guitars built in January and very early 1963 sometimes still wear the older six-digit numeric serials in the 80000 or 90000 range, left over from late '62 production. If you're holding a Strat with an 80000 or 90000 plate and the pot codes say 1963, don't assume it's a misdated '62. Sometimes it really is an early '63. Cross-check against the pots before making the call. I see one or two of these come through every year, and the phone call to the seller is always a fun one.
+**The early '63 holdover.** One quirk to know about. Guitars built in January and very early 1963 sometimes still wear the older five-digit numeric serials in the 80000 or 90000 range, left over from late '62 production. If you're holding a Strat with an 80000 or 90000 plate and the pot codes say 1963, don't assume it's a misdated '62. Sometimes it really is an early '63. Cross-check against the pots before making the call. I see one or two of these come through every year, and the phone call to the seller is always a fun one.
 
 ### Pot Codes: The One Thing That's Hard to Fake
 
@@ -58,7 +58,7 @@ Pots are the part of the guitar I trust most when I'm dating it. Three of them s
 
 </figure>
 
-For a real '63, you want pots dated late 1962 through mid-1963. Most of the '63 Strats that have come across my bench show pot codes somewhere between week 30 of '62 and week 35 of '63. Find a pot dated 1968 or 1972 sitting in there, and you know somebody pulled the originals out.
+For a real '63, you want pots dated 1963 or a little earlier. A pot code gives the earliest date the guitar could have been put together, not the build date itself. Fender pulled pots from a parts bin where they could sit for weeks or months, so late-1962 codes are normal on a '63. What a pot can't be is newer than the guitar. This one reads week 47 of 1963, and the neck stamp below reads November 1963. Find a pot dated 1968 or 1972 sitting in there, and you know somebody pulled the originals out. Our [Fender pot code guide](/fender-pot-codes/) walks through reading every format.
 
 ### Neck Heel Stamp
 
@@ -72,7 +72,7 @@ Take the strings off, pull the four neck bolts, lift the neck out of the pocket.
 
 </figure>
 
-The heel stamp should agree with the pot codes within a few months. Necks were generally finished and assembled within weeks of the pots being stamped. If the heel says March '63 and the pots say September '64, somebody bolted the wrong neck to the wrong body.
+The heel stamp should agree with the pot codes within a few months. Pots could wait in the parts bin for weeks or months before assembly, so a gap of a few months is normal. On this guitar the two line up almost exactly: 2NOV63B on the heel, week 47 of 1963 on the pot. If the heel says March '63 and the pots say September '64, somebody bolted the wrong neck to the wrong body.
 
 ### Body Date: Don't Panic If It's Missing
 
@@ -233,7 +233,7 @@ Original cases are worth real money on their own, sometimes $1,500 to $3,000 dep
 Short version. The must-haves for a clean original '63 Stratocaster:
 
 -   **L-series serial** on the neck plate (or rare 80000/90000 holdover for very early '63)
--   **Pot codes** dating late 1962 through mid 1963 (CTS 137, Stackpole 304, or Centralab 134)
+-   **Pot codes** dated 1963 or a little earlier, never newer than the rest of the guitar (CTS 137, Stackpole 304, or Centralab 134)
 -   **Black ink heel stamp** agreeing with the pot codes
 -   **Curved Brazilian rosewood fingerboard** (no slab boards on '63s)
 -   **Clay dots**, with either wide or narrow 12th fret spacing depending on month
