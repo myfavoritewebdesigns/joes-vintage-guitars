@@ -49,21 +49,17 @@ faqs:
   - q: "What Other Woods Look Like Brazilian Rosewood?"
     a: "Madagascar rosewoods, cocobolo, Amazon rosewood and some Indian rosewood can resemble Brazilian. Stain and decorative veneer add further confusion. A dark, figured outer layer doesn't establish either the species or solid construction. Check the model specification, interior wood and repair history before deciding which identification methods are needed."
 ---
-<style>
-.blog-prose .rosewood-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0}
-.blog-prose .rosewood-pair figure{margin:0;min-width:0}
-.blog-prose figure p{margin:0}
-.blog-prose .rosewood-pair img{width:100%;height:auto}
-.blog-prose .rosewood-table{overflow-x:auto;margin:24px 0}
-.blog-prose .rosewood-table table{display:table;overflow:visible;white-space:normal;table-layout:fixed;width:100%;min-width:640px}
-@media(max-width:600px){.blog-prose .rosewood-pair{grid-template-columns:1fr;gap:28px}}
-</style>
+<div class="rosewood-intro">
 
 To tell Brazilian rosewood from Indian rosewood on a vintage guitar, **start with the year and model**, compare the grain and color, then look at the unfinished wood inside. Those clues together can make a strong case. Looks alone can't prove the species; definitive identification requires appropriate laboratory testing of the wood.
 
 Brazilian rosewood is *Dalbergia nigra*. East Indian rosewood is *Dalbergia latifolia*. Both can be brown, darkly striped and fairly straight-grained. The 1950 D-28 below is a useful example of how plain Brazilian rosewood can look.
 
 Joe's identified Martin photographs supply the back-and-side comparisons here. If your guitar falls between examples, keep the identification provisional and [send photos for a free appraisal](/free-appraisal/) before describing it for sale.
+
+</div>
+
+<section class="rosewood-chapter" aria-labelledby="quick-comparison">
 
 <h2 id="quick-comparison">How To Tell Brazilian Rosewood From Indian Rosewood</h2>
 
@@ -85,6 +81,10 @@ Color and figure help you choose what to examine more closely. They don't work a
 </div>
 
 The botanical names and color ranges are documented in the Wood Database's entries for [Brazilian rosewood](https://www.wood-database.com/brazilian-rosewood/) and [East Indian rosewood](https://www.wood-database.com/east-indian-rosewood/). The photographs also show why a color chart can't settle the question: both groups include warm brown backs with narrow dark lines.
+
+</section>
+
+<section class="rosewood-chapter" aria-labelledby="year-and-model">
 
 <h2 id="year-and-model">Start With The Year And The Model</h2>
 
@@ -117,6 +117,10 @@ When did Martin stop using Brazilian rosewood? For standard complete sets, 1969 
 Gibson requires the same distinction between components and bodies. The Advanced Jumbo and Heritage are rosewood-bodied examples, but their body wood needs separate research from a Les Paul fingerboard. Gibson's [1966 catalog](https://acousticmusic.org/wp-content/uploads/2016/02/Gibson-1966-Catalog.pdf) describes the Heritage's rosewood back and sides. Start with the [Gibson serial guide](/how-to-read-gibson-serial-numbers/), then match the model's construction.
 
 Guild's [1967 price list](https://www.gad.net/Blog/wp-content/uploads/2019/07/Guild-1967-11-PriceList.pdf) specifies rosewood backs and sides for the F-50R, while Gretsch's [1965 catalog](https://www.vintageguitarandbass.com/gretsch/catalogues/1965_11.php) specifies a rosewood fingerboard on the Sun Valley. Those descriptions establish where rosewood was used. They don't supply a species boundary that can safely be extended to the entire brand.
+
+</section>
+
+<section class="rosewood-chapter rosewood-chapter--gallery" aria-labelledby="brazilian-examples">
 
 <h2 id="brazilian-examples">What Brazilian Rosewood Looks Like</h2>
 
@@ -210,6 +214,10 @@ The 1962 back and 1965 detail show the more conspicuous look people often expect
 
 Use both the full view and the close-up. The 1934 C-2 makes broad color changes easy to see; the 1966 D-28 detail shows much finer lines beside the center strip. A tight crop without the whole back can exaggerate how unusual a small area is.
 
+</section>
+
+<section class="rosewood-chapter rosewood-chapter--gallery" aria-labelledby="indian-examples">
+
 <h2 id="indian-examples">What Indian Rosewood Looks Like</h2>
 
 Indian rosewood often shows regular lengthwise striping, but the examples here range from warm orange-brown to much darker bands. An East Indian rosewood guitar can have attractive figure and strong color contrast. Purple isn't a required color, and orange doesn't prove Brazilian.
@@ -279,6 +287,10 @@ On the Norman Blake 000-28 and D-28 Marquis, follow the dark stripes rather than
 </div>
 
 The small 5-28 has broad dark bands, while the D-45 shows a finer pattern across much of its back. Both are Indian examples supplied by Joe. Keep that range in mind when an online listing treats even color or perfectly straight lines as mandatory.
+
+</section>
+
+<section class="rosewood-chapter rosewood-chapter--gallery" aria-labelledby="side-by-side">
 
 <h2 id="side-by-side">Compare Martin Backs And Sides Side By Side</h2>
 
@@ -350,6 +362,10 @@ Sides add a second view of the wood set. Photograph both sides, including the wa
 
 The tail photograph records how the sides meet at the end strip. It also helps keep photographs tied to the same guitar. Don't infer the back's species from a decorative strip, binding or a contrasting end piece.
 
+</section>
+
+<section class="rosewood-chapter" aria-labelledby="inside-the-guitar">
+
 <h2 id="inside-the-guitar">Look Inside The Guitar</h2>
 
 An interior view lets you compare unfinished back and side surfaces with the exterior. It can also reveal repairs or a construction question that the glossy outside hides. Start with the model and serial stamp so the wood photographs have a dated instrument attached to them.
@@ -369,6 +385,10 @@ Photograph the inside back between the braces and the side near the waist. The n
 For a suspected laminated back, compare corresponding interior and exterior areas. A clearly different grain pattern can suggest separate layers, but matching grain doesn't prove solid wood. A repair or replacement section can complicate the comparison. The edge of the soundhole shows the top's construction, so it cannot by itself establish whether the back and sides are laminated.
 
 Don't scrape an interior patch to make it cleaner for a photograph. If the view is too dark or obstructed, send the outside pictures and say what you couldn't reach.
+
+</section>
+
+<section class="rosewood-chapter rosewood-chapter--gallery" aria-labelledby="fingerboards-and-bridges">
 
 <h2 id="fingerboards-and-bridges">Fingerboards And Bridges Need Closer Examination</h2>
 
@@ -476,6 +496,10 @@ When did Gibson stop using Brazilian rosewood? Our Goldtop and ES-330 histories 
 
 Also check whether the part should be rosewood at all. The 1976 000-45 shown above has an ebony fingerboard and bridge. Its Indian rosewood body doesn't make every dark wooden part Indian rosewood.
 
+</section>
+
+<section class="rosewood-chapter" aria-labelledby="lookalike-woods">
+
 <h2 id="lookalike-woods">Woods That Get Mistaken For Brazilian</h2>
 
 Several woods can resemble Brazilian closely enough that a photograph remains inconclusive. A seller's trade name is a starting point for research, especially on a custom guitar or an instrument with replacement parts.
@@ -487,6 +511,10 @@ Several woods can resemble Brazilian closely enough that a photograph remains in
 - **Stained Wood And Decorative Veneer:** A dark surface or a patterned outer layer doesn't establish what lies underneath. Confirm solid or laminated construction separately from species.
 
 For a 1970s Japanese copy, use its exact model and period catalog. Don't assume a rosewood appearance means solid Brazilian, or that all Japanese instruments shared one material. Some catalog terms describe a finish or appearance. The inside-and-outside comparison helps identify questions for inspection; it doesn't replace the specifications.
+
+</section>
+
+<section class="rosewood-chapter" aria-labelledby="identification-tests">
 
 <h2 id="identification-tests">Tests That Help And Tests That Don't</h2>
 
@@ -520,6 +548,10 @@ A ringing tap doesn't prove Brazilian rosewood. A finished guitar combines a top
 
 Playability and sound still matter when choosing a guitar. You might prefer an Indian example to a Brazilian one beside it. Researcher Jim Woodhouse's [account of a blinded back-wood study](https://euphonics.org/6-6-testing-received-wisdom/) explains why its results don't establish a simple ranking by species. Keep your preference separate from identification: paying a collector premium won't guarantee that you'll prefer the sound.
 
+</section>
+
+<section class="rosewood-chapter" aria-labelledby="rosewood-value">
+
 <h2 id="rosewood-value">What Brazilian Rosewood Does To Guitar Value</h2>
 
 Brazilian rosewood guitar value depends on the complete instrument. Confirmed original Brazilian back-and-side sets can place Martins in a different comparison group, but there isn't a percentage to add to every guitar with a Brazilian part.
@@ -531,6 +563,10 @@ The [Martin dreadnought value guide](/martin-d-28-d-18-d-45-dreadnought-value-gu
 Original finish, replaced parts, cracks and repair quality can change the comparison. A refinished Brazilian guitar needs its own assessment beside a clean Indian example. On an electric guitar, the fingerboard is one component among the neck, body, pickups and hardware. A Brazilian rosewood fingerboard doesn't turn every electric into the same collector proposition as a Brazilian-backed Martin.
 
 For an inherited guitar, preserve the case, receipts and repair information before arranging work. Our [Martin buying page](/sell-my-martin-guitar/) explains the information Joe uses to discuss an appraisal and offer.
+
+</section>
+
+<section class="rosewood-chapter" aria-labelledby="selling-and-shipping">
 
 <h2 id="selling-and-shipping">Selling Or Shipping A Brazilian Rosewood Guitar</h2>
 
@@ -550,6 +586,10 @@ For a U.S. export, begin with [U.S. Fish and Wildlife Service's wood and timber 
 - [The USDA study on Brazilian and Amazon rosewood](https://research.fs.usda.gov/treesearch/22095) gives the methods, sample limitations and measured extract responses.
 - [USFWS wood-product permit guidance](https://www.fws.gov/international-affairs/permits/wood-timber-and-other-tree-products) connects owners to species listings, application information and border-clearance resources.
 
+</section>
+
+<section class="rosewood-chapter rosewood-chapter--closing" aria-labelledby="photo-checklist">
+
 <h2 id="photo-checklist">How To Photograph Your Guitar For Identification</h2>
 
 Send the whole instrument and the details together. Joe can begin an appraisal from clear photographs and ask for closer views where needed. Leave the guitar as you found it; polishing, oiling or repairs can make the original condition harder to assess.
@@ -564,3 +604,5 @@ Send the whole instrument and the details together. Joe can begin an appraisal f
 If you can't get an interior shot, send the accessible views first. Say which parts have been replaced or repaired, even if you don't know when. A description such as "possibly Brazilian; species unconfirmed" is more useful than repeating an unsupported claim from an old advertisement.
 
 Find [Joe's Vintage Guitars on Google Maps](https://maps.google.com/?cid=474893161839765348) or send your photographs through our [free guitar appraisal form](/free-appraisal/). Joe can help identify the model, assess the evidence for the wood and explain what the guitar's condition means for its value.
+
+</section>

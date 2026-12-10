@@ -1,0 +1,74 @@
+[
+  {
+    "viewport": 320,
+    "scrollWidth": 320,
+    "headingFits": true,
+    "sidebarClearsHero": true,
+    "sidebarPosition": "fixed",
+    "sidebarClearOfArticle": true,
+    "sidebarTop": 0
+  },
+  {
+    "viewport": 600,
+    "scrollWidth": 600,
+    "headingFits": true,
+    "sidebarClearsHero": true,
+    "sidebarPosition": "fixed",
+    "sidebarClearOfArticle": true,
+    "sidebarTop": 0
+  },
+  {
+    "viewport": 768,
+    "scrollWidth": 768,
+    "headingFits": true,
+    "sidebarClearsHero": true,
+    "sidebarPosition": "fixed",
+    "sidebarClearOfArticle": true,
+    "sidebarTop": 0
+  },
+  {
+    "viewport": 1024,
+    "scrollWidth": 1024,
+    "headingFits": true,
+    "sidebarClearsHero": true,
+    "sidebarPosition": "fixed",
+    "sidebarClearOfArticle": true,
+    "sidebarTop": 0
+  },
+  {
+    "viewport": 1280,
+    "scrollWidth": 1280,
+    "headingFits": true,
+    "sidebarClearsHero": true,
+    "sidebarPosition": "fixed",
+    "sidebarClearOfArticle": true,
+    "sidebarTop": 0
+  },
+  {
+    "viewport": 1349,
+    "scrollWidth": 1349,
+    "headingFits": true,
+    "sidebarClearsHero": true,
+    "sidebarPosition": "fixed",
+    "sidebarClearOfArticle": true,
+    "sidebarTop": 0
+  },
+  {
+    "viewport": 1350,
+    "scrollWidth": 1350,
+    "headingFits": true,
+    "sidebarClearsHero": true,
+    "sidebarPosition": "sticky",
+    "sidebarClearOfArticle": true,
+    "sidebarTop": 140
+  },
+  {
+    "viewport": 1920,
+    "scrollWidth": 1920,
+    "headingFits": true,
+    "sidebarClearsHero": true,
+    "sidebarPosition": "sticky",
+    "sidebarClearOfArticle": true,
+    "sidebarTop": 140
+  }
+]
