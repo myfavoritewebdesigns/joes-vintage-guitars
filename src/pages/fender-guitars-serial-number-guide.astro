@@ -19,6 +19,7 @@ import { contact, hrefs, SITE_URL } from "../config/site";
 import { telecasterValueGuides } from "../data/telecasterValueGuides";
 
 const meta = (file: string) => resolveImage("images/fender-sn/" + file)!;
+const bmeta = (slug: string, file: string) => resolveImage(`images/blog/${slug}/${file}`)!;
 const img = (file: string) => assetSrc("images/fender-sn/" + file);
 
 const PAGE_PATH = "/fender-guitars-serial-number-guide/";
@@ -96,36 +97,37 @@ const spokeSlugs = [
 // The model axis. The five spokes above read any Fender by method; these read one
 // model year by year. Each hook is that page's own fastest check, taken from its
 // lede so the card and the page agree.
-type ModelGuide = { name: string; years: string; href: string; hook: string };
+// photo = the lead photo of that guide, with its alt text; low = the guitar body sits at the bottom of a tall photo.
+type ModelGuide = { name: string; years: string; href: string; hook: string; photo: ImageMetadata; alt: string; low?: boolean };
 const modelGuitars: ModelGuide[] = [
   {
-    name: "Stratocaster", years: "1954 to 1971", href: "/fender-stratocaster-dating-guide/",
+    name: "Stratocaster", years: "1954 to 1971", href: "/fender-stratocaster-dating-guide/", photo: bmeta("1962-fender-stratocaster-authentication-guide", "1962-fender-stratocaster-sunburst-8-scaled.jpg"), alt: "A 1962 Fender Stratocaster in three-color sunburst",
     hook: "Almost nothing on a Stratocaster gives you a year on its own. The two dates Fender actually wrote, on the neck heel and inside the body, are the accurate ones, and the rest of the guitar is there to corroborate them.",
   },
   {
-    name: "Telecaster", years: "1950 to 1971", href: "/fender-telecaster-dating-guide/",
+    name: "Telecaster", years: "1950 to 1971", href: "/fender-telecaster-dating-guide/", photo: bmeta("1952-fender-telecaster-authentication-guide", "1952-fender-telecaster-body-scaled.jpg"), alt: "A 1952 Fender Telecaster in butterscotch blonde with its original black phenolic pickguard",
     hook: "A black guard or a white one puts the guitar either side of the summer of 1954 before you have picked it up. The bridge, the saddles, the board, and even the name each changed on their own schedule.",
   },
   {
-    name: "Jazzmaster", years: "1958 to 1971", href: "/fender-jazzmaster-dating-guide/",
+    name: "Jazzmaster", years: "1958 to 1971", href: "/fender-jazzmaster-dating-guide/", photo: bmeta("fender-jazzmaster-evolution-guide-1958-1971", "1959-fender-jazzmaster-gold-guard-full-front-scaled.jpg"), alt: "A 1959 Fender Jazzmaster in three-color sunburst with its original gold anodized aluminum pickguard", low: true,
     hook: "The pickguard cuts the run into three and the inlays cut it into three again, so most examples date to a couple of years from a photograph. Includes the gold anodized guard that shipped for about nine months.",
   },
   {
-    name: "Jaguar", years: "1962 to 1975", href: "/fender-jaguar-dating-guide/",
+    name: "Jaguar", years: "1962 to 1975", href: "/fender-jaguar-dating-guide/", photo: bmeta("vintage-fender-jaguar-guide", "1966-fender-jaguar-olympic-white-1-scaled.jpg"), alt: "A 1966 Fender Jaguar in original Olympic White finish",
     hook: "Start anywhere except the headstock. One gold decal ran from the 1962 launch to about the middle of 1968, straight through the CBS changeover, so the patent block under it does the dating instead.",
   },
   {
-    name: "Mustang", years: "1964 to 1982", href: "/fender-mustang-dating-guide/",
+    name: "Mustang", years: "1964 to 1982", href: "/fender-mustang-dating-guide/", photo: bmeta("fender-mustang-history-value", "1971-fender-mustang-competition-blue-front.jpg"), alt: "A 1971 Fender Competition Mustang in Competition Blue with a racing stripe and a pearloid pickguard",
     hook: "It arrived after most of the transitions the Fender checklist is built on, so a slab board or a spaghetti logo is a red flag rather than a date. What dates it instead is hardware no other Fender wore.",
   },
 ];
 const modelBasses: ModelGuide[] = [
   {
-    name: "Precision Bass", years: "1951 to 1975", href: "/fender-precision-bass-dating-guide/",
+    name: "Precision Bass", years: "1951 to 1975", href: "/fender-precision-bass-dating-guide/", photo: bmeta("gold-guard-fender-precision-bass", "1959-fender-precision-bass-full-shot-scaled.jpg"), alt: "A 1959 Fender Precision Bass with its gold anodized aluminum pickguard and maple fingerboard", low: true,
     hook: "Ask which one before you ask which year. Three genuinely different instruments wear this name, and sorting out which of them you are holding gets you most of the way to the year.",
   },
   {
-    name: "Jazz Bass", years: "1960 to 1975", href: "/fender-jazz-bass-dating-guide/",
+    name: "Jazz Bass", years: "1960 to 1975", href: "/fender-jazz-bass-dating-guide/", photo: bmeta("vintage-fender-jazz-bass-guide", "1966-fender-jazz-bass-lake-placid-blue-1-scaled.jpg"), alt: "A 1966 Fender Jazz Bass in Lake Placid Blue custom color",
     hook: "Count the knobs. Two stacked concentric knobs to late 1961, three separate ones after, and you can answer that from any photograph of the body.",
   },
 ];
@@ -321,30 +323,35 @@ const breadcrumbSchema = {
         <p class="note-sm">A serial gets you close, but serial numbers are not 100% reliable, so you have to cross-check to land on an exact year. A real number can also be copied onto a counterfeit. If that is your concern, start with my <a class="spoke" href="/how-to-spot-a-fake-fender/">guide to spotting a fake Fender</a>. The parts pin down the real date. There are five ways in, and each one is a full step-by-step guide:</p>
         <div class="cards3">
           <a class="mcard" href="/fender-pot-codes/">
+            <span class="mcard__img"><LicensedImage src={meta("fender-1965-potentiometer.jpg")} alt="A CTS potentiometer inside a 1965 Fender, its casing stamped with the code 137 6518" width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
             <span class="num">Path 1: Electronics</span>
             <h3>Potentiometer Date Codes</h3>
             <p>Decode the EIA codes on your volume and tone pots. A pot code sets the earliest date your guitar could've been built, a strong cross-check against the serial.</p>
             <span class="go">Decode Pot Codes</span>
           </a>
           <a class="mcard" href="/fender-neck-dates/">
+            <span class="mcard__img"><LicensedImage src={meta("fender-neck-heel-pencil-date-decoder.jpg")} alt="A Fender neck heel with a pencil date marking in month-year format" width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
             <span class="num">Path 2: The Neck</span>
             <h3>Neck-Heel Date Stamps</h3>
             <p>Locate the handwritten pencil dates and rubber-stamped codes on the butt end of the neck, the most reliable single tell.</p>
             <span class="go">Read Neck Dates</span>
           </a>
           <a class="mcard" href="/fender-body-dates/">
+            <span class="mcard__img"><LicensedImage src={meta("1955-fender-stratocaster-body-date.jpg")} alt="A pencil date on the body of a 1955 Fender Stratocaster" width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
             <span class="num">Path 3: The Body</span>
             <h3>Body Dates</h3>
             <p>Locate the date markings Fender left on the body itself and what they look like from era to era.</p>
             <span class="go">Read Body Dates</span>
           </a>
           <a class="mcard" href="/fender-pickup-dates/">
+            <span class="mcard__img"><LicensedImage src={meta("1966-fender-stratocaster-pickup-dates.jpg")} alt="The underside of a 1966 Fender Stratocaster pickguard, its three pickups each dated on the base in November 1966" width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
             <span class="num">Path 4: The Pickups</span>
             <h3>Pickup Date Codes</h3>
             <p>Read the date on the base of a pickup, then use the pickup's own build, the pole pieces, the bobbin color, and the coil wire, to place it in an era.</p>
             <span class="go">Read Pickup Dates</span>
           </a>
           <a class="mcard" href="/fender-physical-features/">
+            <span class="mcard__img"><LicensedImage src={bmeta("1967-fender-stratocaster-authentication-guide", "1967-fender-stratocaster-headstock-transition-logo.jpg")} alt="Front of the large CBS headstock on a 1967 Fender Stratocaster, showing the gold transition Fender Stratocaster logo and patent numbers" width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
             <span class="num">Path 5: The Parts</span>
             <h3>Logos, Guards, Saddles And Tuners</h3>
             <p>Everything you can check without picking up a screwdriver. The headstock logo, the pickguard material, the bridge saddles, the tuners, and the fretboard inlays all changed at known points.</p>
@@ -380,6 +387,7 @@ const breadcrumbSchema = {
           <div class="cards3">
             {modelGuitars.map((m) => (
               <a class="mcard" href={m.href}>
+                <span class:list={["mcard__img", m.low && "mcard__img--low"]}><LicensedImage src={m.photo} alt={m.alt} width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
                 <span class="num">{m.years}</span>
                 <h3>{m.name}</h3>
                 <p>{m.hook}</p>
@@ -394,6 +402,7 @@ const breadcrumbSchema = {
           <div class="cards3">
             {modelBasses.map((m) => (
               <a class="mcard" href={m.href}>
+                <span class:list={["mcard__img", m.low && "mcard__img--low"]}><LicensedImage src={m.photo} alt={m.alt} width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
                 <span class="num">{m.years}</span>
                 <h3>{m.name}</h3>
                 <p>{m.hook}</p>
@@ -758,6 +767,9 @@ const breadcrumbSchema = {
   .fshub .cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;}
   .fshub a.mcard{display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:inherit;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:1.2rem;background:var(--panel);transition:transform .12s,box-shadow .12s;}
   .fshub a.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-top-color:var(--rust);}
+  .fshub a.mcard .mcard__img{display:block;margin:-1.2rem -1.2rem .35rem;border-radius:7px 7px 0 0;overflow:hidden;background:var(--panel-2);}
+  .fshub a.mcard .mcard__img :global(img){display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;}
+  .fshub a.mcard .mcard__img--low :global(img){object-position:50% 100%;}
   .fshub a.mcard .num{font-family:var(--fm);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);}
   .fshub a.mcard p{font-size:.92rem;color:var(--muted);flex:1;}
   .fshub a.mcard .go{font-family:var(--fd);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gold-deep);}
