@@ -6,6 +6,8 @@ import { getImage, Image } from "astro:assets";
 import LicensedImage from "../../components/primitives/LicensedImage.astro";
 import ValueGuidePhotos from "../../components/ValueGuidePhotos.astro";
 import LicensedMarkdownPhotos from "../../components/LicensedMarkdownPhotos.astro";
+import RosewoodGuideHero from "../../components/RosewoodGuideHero.astro";
+import "../../styles/rosewood-guide.css";
 import GuideHero from '../../components/GuideHero.astro';
 import presentationPaths from '../../data/gap2-presentation-paths.json';
 import comparisonHero from '../../assets/blog/1959-gibson-es-335-authentication-guide/1959-gibson-es-335t-sunburst-scaled.jpg';
@@ -75,6 +77,7 @@ const martinModelHistory = martinModelHistories.find(guide => guide.slug === ent
 const rickenbackerModel = rickenbackerModels.find(model => ['authentication','value'].some(kind => rickenbackerGuideSlug(model,kind as 'authentication'|'value') === entry.id));
 const rickenbackerKind = entry.id.endsWith('-authentication-guide') ? 'authentication' : 'value';
 const isVintageSellingGuide = entry.id === "what-to-consider-when-selling-a-vintage-guitar";
+const isRosewoodGuide = entry.id === "brazilian-vs-indian-rosewood-vintage-guitar";
 const isBurstYearGuide = /^19(?:58|59|60)-gibson-les-paul-standard-guide$/.test(entry.id);
 const isNorlinGuide = ["norlin-les-paul-custom-year-guide", "1968-gibson-les-paul-custom-guide", "1969-gibson-les-paul-custom-guide", "1970-gibson-les-paul-custom-guide", "1968-1969-1970-les-paul-custom-dating-guide"].includes(entry.id);
 const isGap2ValueConversion = ["fender-mustang-history-value","vintage-gibson-hummingbird-history-value-guide","gibson-es-345-history-value","gibson-firebird-history-authentication-value","gibson-es-5-switchmaster-history-value","gibson-l5-ces-value-guide"].includes(entry.id);
@@ -572,7 +575,7 @@ const articleSchema = {
 ---
 
 <Layout
-  bodyClass={isAuctionRecords ? "blog-post-page mg-page mx-page" : modelGuide ? "blog-post-page mg-page" : isVintageSellingGuide ? "blog-post-page vintage-selling-guide-page" : isNorlinGuide ? "blog-post-page norlin-guide-page" : isOneOwner1956Martin00021Story ? "blog-post-page martin-1956-00021-story-page" : isOneOwner1955MartinD28Story ? "blog-post-page martin-1955-story-page" : isOneOwner1949MartinStory ? "blog-post-page martin-1949-story-page" : isGibsonSGFamilyGuide ? "blog-post-page sgf-guide-page" : isLesPaulFamilyGuide ? "blog-post-page lpf-page" : isEs225Guide ? "blog-post-page es225-guide-page" : isFirebirdGuide ? "blog-post-page firebird-guide-page" : isJaguarGuide ? "blog-post-page jaguar-guide-page" : "blog-post-page"}
+  bodyClass={isRosewoodGuide ? "blog-post-page rosewood-guide-page" : isAuctionRecords ? "blog-post-page mg-page mx-page" : modelGuide ? "blog-post-page mg-page" : isVintageSellingGuide ? "blog-post-page vintage-selling-guide-page" : isNorlinGuide ? "blog-post-page norlin-guide-page" : isOneOwner1956Martin00021Story ? "blog-post-page martin-1956-00021-story-page" : isOneOwner1955MartinD28Story ? "blog-post-page martin-1955-story-page" : isOneOwner1949MartinStory ? "blog-post-page martin-1949-story-page" : isGibsonSGFamilyGuide ? "blog-post-page sgf-guide-page" : isLesPaulFamilyGuide ? "blog-post-page lpf-page" : isEs225Guide ? "blog-post-page es225-guide-page" : isFirebirdGuide ? "blog-post-page firebird-guide-page" : isJaguarGuide ? "blog-post-page jaguar-guide-page" : "blog-post-page"}
   title={pageTitle}
   noIndex={data.draft}
   description={data.metaDescription || data.excerpt}
@@ -660,8 +663,10 @@ const articleSchema = {
   ) : isMartinSmallBodyGuide ? (
     <MartinSmallBodyGuide faqs={martinGuideFaqs} />
   ) : (
-    <div class:list={{ "bpost-guide-body": hasGuideHero }}>
-  {!hasGuideHero && !isFirebirdGuide && <div class="bpost-header-backdrop" aria-hidden="true"></div>}
+    <>
+    {isRosewoodGuide && heroMeta && <RosewoodGuideHero image={heroMeta} alt={data.heroImageAlt || data.title} caption={data.heroImageCaption || ""} author={data.author} date={data.pubDate} excerpt={data.excerpt} />}
+    <div class:list={{ "bpost-guide-body": hasGuideHero, "rosewood-body": isRosewoodGuide }}>
+  {!hasGuideHero && !isFirebirdGuide && !isRosewoodGuide && <div class="bpost-header-backdrop" aria-hidden="true"></div>}
 
   {data.toc.length > 0 && !isNorlinGuide && (
     <>
@@ -700,7 +705,7 @@ const articleSchema = {
   )}
 
   <article class:list={["bpost", { "bpost--martin-value": isMartinValueArticle }]}>
-    {!hasGuideHero && !isFirebirdGuide && <div class="bpost__inner">
+    {!hasGuideHero && !isFirebirdGuide && !isRosewoodGuide && <div class="bpost__inner">
       <nav class="bpost__crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a><span aria-hidden="true">/</span>
         <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
@@ -720,7 +725,7 @@ const articleSchema = {
       {entry.id === 'gibson-shipping-totals-1948-1979' && <GibsonShipmentLookup />}
     </div>}
 
-    {!hasGuideHero && !isFirebirdGuide && data.heroImage && (
+    {!hasGuideHero && !isFirebirdGuide && !isRosewoodGuide && data.heroImage && (
       <figure class:list={["bpost__hero", { "bpost__hero--captioned": data.heroImageCaption }]}>
         {data.heroImageCaption && <figcaption class="bpost__hero-caption">
           {data.heroImageCaption}
@@ -756,7 +761,7 @@ const articleSchema = {
         <ul>{data.toc.map(t => <li><a href={t.href}>{t.label}</a></li>)}</ul>
       </nav>}
       <div class="blog-prose">
-        {entry.id === 'gibson-shipping-totals-1948-1979' ? <GibsonProductionGuide /> : isGap2ValueConversion || isMartinValueArticle ? <ValueGuidePhotos allImages><Content /></ValueGuidePhotos> : (isBurstYearGuide || isNorlinGuide || ["hardtail-stratocaster-vintage-guide", "how-the-year-of-manufacture-of-your-vintage-gibson-guitar-affects-its-price"].includes(entry.id)) ? <LicensedMarkdownPhotos><Content /></LicensedMarkdownPhotos> : <Content />}
+        {entry.id === 'gibson-shipping-totals-1948-1979' ? <GibsonProductionGuide /> : isGap2ValueConversion || isMartinValueArticle ? <ValueGuidePhotos allImages><Content /></ValueGuidePhotos> : (isBurstYearGuide || isNorlinGuide || ["brazilian-vs-indian-rosewood-vintage-guitar", "hardtail-stratocaster-vintage-guide", "how-the-year-of-manufacture-of-your-vintage-gibson-guitar-affects-its-price"].includes(entry.id)) ? <LicensedMarkdownPhotos><Content /></LicensedMarkdownPhotos> : <Content />}
         {data.faqs.length > 0 && !data.faqsInline && <section class="post-faq" aria-labelledby="faq">
           <h2 id="faq">Frequently Asked Questions</h2>
           {data.faqs.map(item => <div class="post-faq-answer">
@@ -802,6 +807,7 @@ const articleSchema = {
     </section>
   )}
     </div>
+    </>
   )}
 
   {datingBrand && !isFenderAmpGuide && <BrandDatingGuides brand={datingBrand} featuredGuide={featuredDatingGuide} />}

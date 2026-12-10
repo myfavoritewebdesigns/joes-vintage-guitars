@@ -1,0 +1,40 @@
+---
+import type { ImageMetadata } from "astro";
+import LicensedImage from "./primitives/LicensedImage.astro";
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  caption: string;
+  author: string;
+  date: Date;
+  excerpt?: string;
+}
+const { image, alt, caption, author, date, excerpt } = Astro.props;
+---
+
+<header class="rosewood-cover">
+  <div class="rosewood-cover__inner">
+    <nav class="rosewood-cover__eyebrow" aria-label="Breadcrumb">
+      <a href="/blog/">The JVG Journal</a><span aria-hidden="true">/</span>
+      <a href="/category/value-evaluation/">Value &amp; Evaluation</a>
+    </nav>
+    <div class="rosewood-cover__heading">
+      <h1>Brazilian Rosewood <span>Vs Indian Rosewood</span> <small>On Vintage Guitars</small></h1>
+      <div class="rosewood-cover__dek">
+        <p>{excerpt}</p>
+        <p class="rosewood-cover__byline">By <a href="/about-me/">{author}</a><br />
+          <time datetime={date.toISOString()}>{date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
+        </p>
+        <a class="rosewood-cover__jump" href="#quick-comparison">Explore The Guide <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <figure class="rosewood-cover__photo">
+      <div class="rosewood-cover__labels" aria-hidden="true">
+        <span>Brazilian <small>1967 Martin D-28</small></span>
+        <span>Indian <small>2005 Martin D-45</small></span>
+      </div>
+      <LicensedImage src={image} alt={alt} caption={caption} width={Math.min(image.width, 1800)} loading="eager" fetchpriority="high" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1472px) calc(100vw - 72px), 1400px" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  </div>
+</header>
