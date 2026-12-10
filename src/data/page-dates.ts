@@ -12,7 +12,7 @@ export interface PageDates { published: string; modified: string; source: "wordp
 
 export const pageDates: Record<string, PageDates> = {
   "/": { published: "2022-05-06", modified: "2026-11-30", source: "wordpress" },
-  "/about-me/": { published: "2026-02-04", modified: "2026-12-02", source: "wordpress" },
+  "/about-me/": { published: "2026-02-04", modified: "2026-12-10", source: "wordpress" },
   "/consignment/": { published: "2026-06-09", modified: "2026-11-30", source: "repo" },
   "/contact-me/": { published: "2022-05-11", modified: "2026-10-02", source: "wordpress" },
   "/free-appraisal/": { published: "2022-05-11", modified: "2026-12-10", source: "wordpress" },
