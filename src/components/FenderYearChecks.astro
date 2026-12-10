@@ -9,6 +9,7 @@ import "../styles/fender-serial-lookup.css";
 import { getImage } from "astro:assets";
 import LicensedImage from "./primitives/LicensedImage.astro";
 import guitarCutout from "../assets/serial-lookup/fender-stratocaster-1967-back-serial-location-map.png";
+import frontCutout from "../assets/serial-lookup/fender-stratocaster-1967-front-year-check-map.png";
 import platePhoto from "../assets/blog/1967-fender-stratocaster-authentication-guide/1967-fender-stratocaster-neck-plate-serial.jpg";
 import heelPhoto from "../assets/blog/1967-fender-stratocaster-authentication-guide/1967-fender-stratocaster-neck-heel-date-stamp.jpg";
 import tunerPhoto from "../assets/blog/1967-fender-stratocaster-authentication-guide/1967-fender-stratocaster-f-tuners.jpg";
@@ -16,40 +17,42 @@ import logoPhoto from "../assets/blog/1967-fender-stratocaster-authentication-gu
 import harnessPhoto from "../assets/blog/1967-fender-stratocaster-authentication-guide/1967-fender-stratocaster-wiring-harness.jpg";
 
 const map = await getImage({ src: guitarCutout, width: 352, widths: [176, 264, 352, 528], format: "webp", quality: 84 });
+const front = await getImage({ src: frontCutout, width: 352, widths: [176, 264, 352, 528], format: "webp", quality: 84 });
 const serial = await getImage({ src: platePhoto, width: 360, height: 240, fit: "cover", format: "webp", quality: 80 });
 
-// spot = [x%, y%] on the cut-out (the back of the guitar); tag = which side of the ring the label sits on.
+// spot = [x%, y%] on the map, which holds two cut-outs of the same guitar side by side: the back (left 46.5%)
+// and the front (right 46.5%). tag = whether the label sits above or below the ring.
 const checks = [
   {
-    key: "plate", name: "Neck plate", title: "The Neck Plate", verdict: "Points to 1967", spot: [49.7, 64.2], tag: "right", strong: false,
+    key: "plate", name: "Neck plate", title: "The Neck Plate", verdict: "Points to 1967", spot: [23.1, 64.2], tag: "below", strong: false,
     short: "204663 on the F plate sits in the 1967 range.",
     text: "The four-bolt neck plate on a 1967 is the F plate, with the large “F” stamped into it and the serial number above the F. This one reads 204663, which sits squarely in the 1967 range. Fender was not strict about pulling plates in order, so the ranges overlap from year to year. That is why the serial is where you start, not where you stop.",
     photo: platePhoto, alt: "Chrome four-bolt F neck plate on the back of a 1967 Fender Stratocaster, stamped with serial number 204663 above the large Fender F logo", cap: "Serial 204663, above the F",
     href: "#f-plate", link: "F-plate serial chart",
   },
   {
-    key: "heel", name: "Neck heel stamp", title: "The Neck Heel Stamp", verdict: "September 1967", spot: [49.7, 57.6], tag: "left", strong: true,
+    key: "heel", name: "Neck heel stamp", title: "The Neck Heel Stamp", verdict: "September 1967", spot: [23.1, 57.6], tag: "above", strong: true,
     short: "13 SEP 67 B: a Stratocaster neck, September 1967.",
     text: "The end of the neck is stamped 13 SEP 67 B in black ink. 13 is the model code for a Stratocaster, SEP 67 is September 1967, and B is the 1 5/8 inch nut width. The neck date and the serial agree, which is the first thing you want to see.",
     photo: heelPhoto, alt: "Neck heel of a 1967 Fender Stratocaster stamped 13 SEP 67 B in black ink", cap: "Neck heel stamp: 13 SEP 67 B",
     href: "/fender-neck-dates/", link: "Fender neck date guide",
   },
   {
-    key: "tuners", name: "Tuners", title: "The Tuners", verdict: "Later in 1967", spot: [52.3, 8.9], tag: "right", strong: false,
+    key: "tuners", name: "Tuners", title: "The Tuners", verdict: "Later in 1967", spot: [24.3, 8.9], tag: "below", strong: false,
     short: "Fender “F” tuners, phased in during 1967.",
     text: "Early 1967 Stratocasters still wear double-line Kluson Deluxe tuners. During 1967 Fender began switching to its own “F” stamped tuners, and by 1968 those were standard. This guitar has the F tuners, which fits a September 1967 build right at the changeover. On a guitar dated early 1967 or before, they would be a reason to look harder.",
     photo: tunerPhoto, alt: "Back of a 1967 Fender Stratocaster headstock showing six Fender F stamped tuners with octagonal metal buttons", cap: "The F on each cover is the quick tell",
     href: "/fender-physical-features/#tuners", link: "Fender tuner guide",
   },
   {
-    key: "logo", name: "Logo (on the front)", title: "The Headstock Logo", verdict: "Fits 1967", spot: [39.7, 4.5], tag: "left", strong: false,
+    key: "logo", name: "Logo", title: "The Headstock Logo", verdict: "Fits 1967", spot: [81.1, 13.7], tag: "below", strong: false,
     short: "Gold transition logo, not the bold black CBS logo.",
     text: "Turn the guitar over. The logo is the gold “transition” decal, gold script with a thin black drop shadow. Fender used it from late 1964 until the bold black CBS logo replaced it around late 1967 into 1968. A gold logo on a guitar with a September 1967 neck is what you should see.",
     photo: logoPhoto, alt: "Front of the large CBS headstock on a 1967 Fender Stratocaster, showing the gold transition Fender Stratocaster logo and patent numbers", cap: "Gold transition logo on the large headstock",
     href: "/fender-physical-features/#logo", link: "Fender logo guide",
   },
   {
-    key: "pots", name: "Pots (under the pickguard)", title: "The Pot Codes", verdict: "Look for 67", spot: [33, 78], tag: "right", strong: false,
+    key: "pots", name: "Pots (under guard)", title: "The Pot Codes", verdict: "Look for 67", spot: [90.1, 82.9], tag: "below", strong: false,
     short: "A 1967 guitar should have pots dated 1967 or a little earlier.",
     text: "The pots are made by CTS or Stackpole, with a date code stamped on the can. CTS codes begin with 137 and Stackpole codes begin with 304, followed by the year and the week. On a 1967 guitar you are looking for 67 in the year spot. Fender bought pots in batches, so they can date a little earlier than the guitar, which is normal. A pot dated 1969 on an otherwise 1967 guitar means the harness was worked on.",
     photo: harnessPhoto, alt: "Wiring harness of a 1967 Fender Stratocaster lifted out on the pickguard, showing the three pickups, cloth-covered wire and three potentiometers", cap: "The harness, lifted out on the pickguard",
@@ -69,7 +72,10 @@ const checks = [
     <div class="yc__grid">
       <div class="yc__stick">
         <div class="yc__map" data-yc-map>
-          <img class="yc__guitar" src={map.src} srcset={map.srcSet.attribute} sizes="(max-width: 860px) 168px, 250px" width={map.attributes.width} height={map.attributes.height} alt="Back of a sunburst 1967 Fender Stratocaster with serial number 204663" loading="lazy" decoding="async" draggable="false" />
+          <img class="yc__guitar yc__guitar--back" src={map.src} srcset={map.srcSet.attribute} sizes="176px" width={map.attributes.width} height={map.attributes.height} alt="Back of a sunburst 1967 Fender Stratocaster with serial number 204663" loading="lazy" decoding="async" draggable="false" />
+          <img class="yc__guitar yc__guitar--front" src={front.src} srcset={front.srcSet.attribute} sizes="176px" width={front.attributes.width} height={front.attributes.height} alt="Front of the same sunburst 1967 Fender Stratocaster" loading="lazy" decoding="async" draggable="false" />
+          <span class="yc__side yc__side--back" aria-hidden="true">Back</span>
+          <span class="yc__side yc__side--front" aria-hidden="true">Front</span>
           {checks.map((c, i) => (
             <button type="button" class={`spot yc__spot yc__spot--${c.tag}`} style={`left:${c.spot[0]}%;top:${c.spot[1]}%`} data-yc-spot={c.key} aria-label={`${i + 1}: ${c.title}`} aria-controls={`year-check-${c.key}`}>
               <span class="spot__dot"><b>{i + 1}</b></span><span class="spot__tag">{c.name}</span>

@@ -73,8 +73,16 @@
 .fsl-yc:focus { outline: none; }
 .fsl-yc .fsl-eyebrow { color: var(--gold-light); }
 .fsl-yc h2 { color: #fff; }
-.fsl-yc .yc__map { aspect-ratio: 602 / 1874; min-height: 30rem; height: min(46rem, calc(100vh - 6rem)); }
-.fsl-yc .yc__grid { grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr); }
+/* The map holds the back (602 wide) and front (602 wide) of the same guitar at one height, with a 90 gap. */
+.fsl-yc .yc__map { aspect-ratio: 1294 / 1874; min-height: 26rem; height: min(34rem, calc(100vh - 8rem)); margin-bottom: 1.6rem; }
+.fsl-yc .yc__map .yc__guitar { position: absolute; top: 0; width: 46.52%; height: 100%; }
+.fsl-yc .yc__guitar--back { left: 0; }
+.fsl-yc .yc__guitar--front { right: 0; }
+.fsl-yc .yc__side { position: absolute; top: calc(100% + .5rem); transform: translateX(-50%); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); }
+.fsl-yc .yc__side--back { left: 23.3%; }
+.fsl-yc .yc__side--front { left: 76.7%; }
+.fsl-yc .yc__spot--above { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + 1.2rem)); }
+.fsl-yc .yc__grid { grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr); }
 .fsl-yc .yc__map .pop { top: 16%; }
 .fsl-yc .yc__one { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
 .fsl-yc .yc__one figure { margin: 0; }
@@ -84,7 +92,8 @@
 .fsl-yc .yc__card h3 { text-transform: none; }
 @media (max-width: 860px) {
   .fsl-yc .yc__grid { grid-template-columns: 1fr; }
-  .fsl-yc .yc__map { height: auto; min-height: 0; width: min(10.5rem, 44vw); }
+  .fsl-yc .yc__map { height: auto; min-height: 0; width: min(21rem, 86vw); }
+  .fsl-yc .yc__spot--above { transform: translate(-50%, calc(-100% + 1rem)); }
 }
 @media (max-width: 720px) {
   .fsl .map-grid { grid-template-columns: 1fr; }
