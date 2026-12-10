@@ -11,13 +11,15 @@
  * system; new Joe-sourced facts land in that registry via PR #1 (VG-0113..0116).
  */
 import Layout from "../layouts/Layout.astro";
-import FenderSerialTool from "../components/tools/FenderSerialTool.astro";
+import FenderSerialLookup from "../components/tools/FenderSerialLookup.astro";
+import FenderYearChecks from "../components/FenderYearChecks.astro";
 import LicensedImage from "../components/primitives/LicensedImage.astro";
 import { resolveImage, assetSrc, ogCardSize } from "../lib/images";
 import { contact, hrefs, SITE_URL } from "../config/site";
 import { telecasterValueGuides } from "../data/telecasterValueGuides";
 
 const meta = (file: string) => resolveImage("images/fender-sn/" + file)!;
+const bmeta = (slug: string, file: string) => resolveImage(`images/blog/${slug}/${file}`)!;
 const img = (file: string) => assetSrc("images/fender-sn/" + file);
 
 const PAGE_PATH = "/fender-guitars-serial-number-guide/";
@@ -95,46 +97,60 @@ const spokeSlugs = [
 // The model axis. The five spokes above read any Fender by method; these read one
 // model year by year. Each hook is that page's own fastest check, taken from its
 // lede so the card and the page agree.
-type ModelGuide = { name: string; years: string; href: string; hook: string };
+// photo = the lead photo of that guide, with its alt text; low = the guitar body sits at the bottom of a tall photo.
+type ModelGuide = { name: string; years: string; href: string; hook: string; photo: ImageMetadata; alt: string; low?: boolean };
 const modelGuitars: ModelGuide[] = [
   {
-    name: "Stratocaster", years: "1954 to 1971", href: "/fender-stratocaster-dating-guide/",
+    name: "Stratocaster", years: "1954 to 1971", href: "/fender-stratocaster-dating-guide/", photo: bmeta("1962-fender-stratocaster-authentication-guide", "1962-fender-stratocaster-sunburst-8-scaled.jpg"), alt: "A 1962 Fender Stratocaster in three-color sunburst",
     hook: "Almost nothing on a Stratocaster gives you a year on its own. The two dates Fender actually wrote, on the neck heel and inside the body, are the accurate ones, and the rest of the guitar is there to corroborate them.",
   },
   {
-    name: "Telecaster", years: "1950 to 1971", href: "/fender-telecaster-dating-guide/",
+    name: "Telecaster", years: "1950 to 1971", href: "/fender-telecaster-dating-guide/", photo: bmeta("1952-fender-telecaster-authentication-guide", "1952-fender-telecaster-body-scaled.jpg"), alt: "A 1952 Fender Telecaster in butterscotch blonde with its original black phenolic pickguard",
     hook: "A black guard or a white one puts the guitar either side of the summer of 1954 before you have picked it up. The bridge, the saddles, the board, and even the name each changed on their own schedule.",
   },
   {
-    name: "Jazzmaster", years: "1958 to 1971", href: "/fender-jazzmaster-dating-guide/",
+    name: "Jazzmaster", years: "1958 to 1971", href: "/fender-jazzmaster-dating-guide/", photo: bmeta("fender-jazzmaster-evolution-guide-1958-1971", "1959-fender-jazzmaster-gold-guard-full-front-scaled.jpg"), alt: "A 1959 Fender Jazzmaster in three-color sunburst with its original gold anodized aluminum pickguard", low: true,
     hook: "The pickguard cuts the run into three and the inlays cut it into three again, so most examples date to a couple of years from a photograph. Includes the gold anodized guard that shipped for about nine months.",
   },
   {
-    name: "Jaguar", years: "1962 to 1975", href: "/fender-jaguar-dating-guide/",
+    name: "Jaguar", years: "1962 to 1975", href: "/fender-jaguar-dating-guide/", photo: bmeta("vintage-fender-jaguar-guide", "1966-fender-jaguar-olympic-white-1-scaled.jpg"), alt: "A 1966 Fender Jaguar in original Olympic White finish",
     hook: "Start anywhere except the headstock. One gold decal ran from the 1962 launch to about the middle of 1968, straight through the CBS changeover, so the patent block under it does the dating instead.",
   },
   {
-    name: "Mustang", years: "1964 to 1982", href: "/fender-mustang-dating-guide/",
+    name: "Mustang", years: "1964 to 1982", href: "/fender-mustang-dating-guide/", photo: bmeta("fender-mustang-history-value", "1971-fender-mustang-competition-blue-front.jpg"), alt: "A 1971 Fender Competition Mustang in Competition Blue with a racing stripe and a pearloid pickguard",
     hook: "It arrived after most of the transitions the Fender checklist is built on, so a slab board or a spaghetti logo is a red flag rather than a date. What dates it instead is hardware no other Fender wore.",
   },
 ];
 const modelBasses: ModelGuide[] = [
   {
-    name: "Precision Bass", years: "1951 to 1975", href: "/fender-precision-bass-dating-guide/",
+    name: "Precision Bass", years: "1951 to 1975", href: "/fender-precision-bass-dating-guide/", photo: bmeta("gold-guard-fender-precision-bass", "1959-fender-precision-bass-full-shot-scaled.jpg"), alt: "A 1959 Fender Precision Bass with its gold anodized aluminum pickguard and maple fingerboard", low: true,
     hook: "Ask which one before you ask which year. Three genuinely different instruments wear this name, and sorting out which of them you are holding gets you most of the way to the year.",
   },
   {
-    name: "Jazz Bass", years: "1960 to 1975", href: "/fender-jazz-bass-dating-guide/",
+    name: "Jazz Bass", years: "1960 to 1975", href: "/fender-jazz-bass-dating-guide/", photo: bmeta("vintage-fender-jazz-bass-guide", "1966-fender-jazz-bass-lake-placid-blue-1-scaled.jpg"), alt: "A 1966 Fender Jazz Bass in Lake Placid Blue custom color",
     hook: "Count the knobs. Two stacked concentric knobs to late 1961, three separate ones after, and you can answer that from any photograph of the body.",
   },
 ];
 const modelSlugs = [...modelGuitars, ...modelBasses].map((m) => m.href);
 
+// Format cards above the charts. Each card only restates what its chart section below already says.
+const serialFormats = [
+  { name: "Bridge Plate", look: "Digits stamped into the bridge plate, on the front", used: "1950 to 1954", chart: "#bridge-plate", photo: "fender-bridge-plate-serial-number-scaled.jpg", alt: "Serial number stamped into a Fender Telecaster bridge plate" },
+  { name: "4 And 5 Digit Neck Plate", look: "4 or 5 digits on the neck plate", used: "1954 to 1963", chart: "#neck-plate-serials", photo: "fender-neck-plate-serial-number.jpg", alt: "Serial number stamped on a Fender neck plate" },
+  { name: "L-Series Neck Plate", look: "An L and 5 digits on the neck plate", used: "1963 to 1965", chart: "#l-series", photo: "fender-l-plate-serial-number-guide-1-scaled-1.jpg", alt: "L-series serial number on a Fender neck plate" },
+  { name: "F-Plate", look: "6 digits above a large F on the neck plate", used: "1965 to 1976", chart: "#f-plate", photo: "1967-fender-f-plate-serial-number.jpg", alt: "F neck plate stamped 204663 on a 1967 Fender Stratocaster" },
+  { name: "Headstock Serial", look: "A letter or two and digits, printed on the headstock", used: "1976 to present", chart: "#headstock-serials", photo: "fender-s-prefix-serial-number.jpg", alt: "S-prefix serial number on a Fender headstock" },
+  { name: "V-Prefix Reissue", look: "A V and digits on the neck plate", used: "Vintage reissues, 1982 to present", chart: "#v-prefix", photo: "fender-v-prefix-serial-number-reissue-scaled.jpg", alt: "V-prefix serial number on the neck plate of a Fender vintage reissue" },
+  { name: "Custom Shop", look: "Starts with CN, CZ or R", used: "Custom Shop guitars", chart: "#custom-shop", photo: "fender-cn-prefix-serial-number.jpg", alt: "CN-prefix serial number on a Fender Custom Shop guitar" },
+  { name: "Mexico And Japan", look: "MN or MZ for Mexico. Made in Japan or Crafted in Japan above the number", used: "Imports", chart: "#import-serials", photo: "mn-prefix.jpg", alt: "MN-prefix serial number on a Made in Mexico Fender headstock" },
+];
+
 const tocItems: [string, string, number][] = [
   ["#lookup", "Serial Number Lookup", 2],
-  ["#locate", "Where To Find Your Serial #", 2],
   ["#cross-check", "Cross-Check Dating Features", 2],
+  ["#worked-example", "Worked Example: A 1967 Strat", 2],
   ["#by-model", "Date It By Model", 2],
+  ["#serial-formats", "Serial Formats At A Glance", 2],
   ["#charts", "Serial Numbers By Year", 2],
   ["#bridge-plate", "Bridge Plate (1950 To 1954)", 3],
   ["#neck-plate-serials", "4 & 5 Digit Neck Plate (1954 To 1963)", 3],
@@ -251,40 +267,24 @@ const breadcrumbSchema = {
   <script slot="head" is:inline src="/scripts/lite-yt-embed.js" defer></script>
   <script slot="head" is:inline>(function(){var m={"#adv-pot-codes":"/fender-pot-codes/","#adv-neck-heel":"/fender-neck-dates/","#adv-body-dates":"/fender-body-dates/","#adv-pickup-dates":"/fender-pickup-dates/","#logo-evolution":"/fender-physical-features/#logo"};function g(){var t=m[location.hash];if(t)location.replace(t);}g();window.addEventListener("hashchange",g);})();</script>
 
-  <!-- Archetype B header backdrop: solid bands the absolute site Header sits on -->
-  <div class="fshub-header-backdrop" aria-hidden="true">
-    <div class="fshub-header-backdrop__dark"></div>
-    <div class="fshub-header-backdrop__cream"></div>
-  </div>
 
 
   <div class="fshub">
     <!-- BLOCK 1: HERO + TOOL -->
     <section class="hero" id="lookup">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__line" aria-hidden="true"></div>
       <div class="measure stack">
-        <span class="eyebrow">Fender Serial Number Lookup</span>
-        <h1>Fender Serial Number Lookup: Free Decoder & Dating Guide</h1>
+        <span class="eyebrow">Free Reference Tool</span>
+        <h1>Fender Serial <em>Number Lookup</em><span class="h1sub"><span class="sr-only">: </span>Free Decoder & Dating Guide</span></h1>
         <p class="lead">Type your serial for an instant read on era and factory. Most lookups stop there. This page tells you what the number can and cannot prove, then walks you through the cross-checks that confirm the year, the same way I do it at the bench.</p>
         <p class="jvg-guide-context">If you're starting from scratch, my guide to <a class="underline underline-offset-4" href="/how-old-is-my-guitar/">finding a guitar's age</a> explains how serial numbers and parts fit together.</p>
         <div class="trust">
           <span>Joe Dampt</span><span>12 years buying vintage Fenders full-time</span><span>10,000+ appraised</span><span>All 50 states</span>
         </div>
 
-        <div class="toolplate">
-          <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
-          <FenderSerialTool tablesHref="#charts" />
-        </div>
+        <FenderSerialLookup tablesHref="#charts" />
 
-        <div class="plate plate--locate" role="group" aria-label="Serial number locations">
-          <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
-          <details class="locate" id="locate">
-            <summary>I Need Help Finding My Serial Number</summary>
-            <div class="locimg">
-              <LicensedImage src={meta("fender-serial-number-locator-chart.jpg")} alt="Fender serial number locator chart showing the neck heel, headstock, neck plate, bridge plate, and tremolo cover locations" width={760} />
-              <p class="cap">Six possible spots: the neck plate, the bridge plate, the front or back of the headstock, the neck heel, and, on 1954 Strats only, stamped into the plastic tremolo cover. Where it sits already narrows the era.</p>
-            </div>
-          </details>
-        </div>
       </div>
     </section>
 
@@ -320,30 +320,35 @@ const breadcrumbSchema = {
         <p class="note-sm">A serial gets you close, but serial numbers are not 100% reliable, so you have to cross-check to land on an exact year. A real number can also be copied onto a counterfeit. If that is your concern, start with my <a class="spoke" href="/how-to-spot-a-fake-fender/">guide to spotting a fake Fender</a>. The parts pin down the real date. There are five ways in, and each one is a full step-by-step guide:</p>
         <div class="cards3">
           <a class="mcard" href="/fender-pot-codes/">
+            <span class="mcard__img"><LicensedImage src={meta("fender-1965-potentiometer.jpg")} alt="A CTS potentiometer inside a 1965 Fender, its casing stamped with the code 137 6518" width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
             <span class="num">Path 1: Electronics</span>
             <h3>Potentiometer Date Codes</h3>
             <p>Decode the EIA codes on your volume and tone pots. A pot code sets the earliest date your guitar could've been built, a strong cross-check against the serial.</p>
             <span class="go">Decode Pot Codes</span>
           </a>
           <a class="mcard" href="/fender-neck-dates/">
+            <span class="mcard__img"><LicensedImage src={meta("fender-neck-heel-pencil-date-decoder.jpg")} alt="A Fender neck heel with a pencil date marking in month-year format" width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
             <span class="num">Path 2: The Neck</span>
             <h3>Neck-Heel Date Stamps</h3>
             <p>Locate the handwritten pencil dates and rubber-stamped codes on the butt end of the neck, the most reliable single tell.</p>
             <span class="go">Read Neck Dates</span>
           </a>
           <a class="mcard" href="/fender-body-dates/">
+            <span class="mcard__img"><LicensedImage src={meta("1955-fender-stratocaster-body-date.jpg")} alt="A pencil date on the body of a 1955 Fender Stratocaster" width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
             <span class="num">Path 3: The Body</span>
             <h3>Body Dates</h3>
             <p>Locate the date markings Fender left on the body itself and what they look like from era to era.</p>
             <span class="go">Read Body Dates</span>
           </a>
           <a class="mcard" href="/fender-pickup-dates/">
+            <span class="mcard__img"><LicensedImage src={meta("1966-fender-stratocaster-pickup-dates.jpg")} alt="The underside of a 1966 Fender Stratocaster pickguard, its three pickups each dated on the base in November 1966" width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
             <span class="num">Path 4: The Pickups</span>
             <h3>Pickup Date Codes</h3>
             <p>Read the date on the base of a pickup, then use the pickup's own build, the pole pieces, the bobbin color, and the coil wire, to place it in an era.</p>
             <span class="go">Read Pickup Dates</span>
           </a>
           <a class="mcard" href="/fender-physical-features/">
+            <span class="mcard__img"><LicensedImage src={bmeta("1967-fender-stratocaster-authentication-guide", "1967-fender-stratocaster-headstock-transition-logo.jpg")} alt="Front of the large CBS headstock on a 1967 Fender Stratocaster, showing the gold transition Fender Stratocaster logo and patent numbers" width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
             <span class="num">Path 5: The Parts</span>
             <h3>Logos, Guards, Saddles And Tuners</h3>
             <p>Everything you can check without picking up a screwdriver. The headstock logo, the pickguard material, the bridge saddles, the tuners, and the fretboard inlays all changed at known points.</p>
@@ -364,7 +369,8 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <div class="rule"></div>
+    <!-- BLOCK 3A: WORKED EXAMPLE (Joe's 1967 Stratocaster) -->
+    <FenderYearChecks />
 
     <!-- BLOCK 3B: THE MODEL AXIS -->
     <section id="by-model">
@@ -378,6 +384,7 @@ const breadcrumbSchema = {
           <div class="cards3">
             {modelGuitars.map((m) => (
               <a class="mcard" href={m.href}>
+                <span class:list={["mcard__img", m.low && "mcard__img--low"]}><LicensedImage src={m.photo} alt={m.alt} width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
                 <span class="num">{m.years}</span>
                 <h3>{m.name}</h3>
                 <p>{m.hook}</p>
@@ -392,6 +399,7 @@ const breadcrumbSchema = {
           <div class="cards3">
             {modelBasses.map((m) => (
               <a class="mcard" href={m.href}>
+                <span class:list={["mcard__img", m.low && "mcard__img--low"]}><LicensedImage src={m.photo} alt={m.alt} width={480} loading="lazy" decoding="async" sizes="(max-width: 600px) calc(100vw - 2.5rem), 320px" /></span>
                 <span class="num">{m.years}</span>
                 <h3>{m.name}</h3>
                 <p>{m.hook}</p>
@@ -402,6 +410,28 @@ const breadcrumbSchema = {
         </div>
 
         <p class="note-sm mt">Serial number charts are not on those pages, because a serial does not know what model it was stamped for. The full ranges live here, <a class="spoke" href="#charts">further down this page</a>, and every model guide points back to them.</p>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- BLOCK 3C: SERIAL FORMATS AT A GLANCE -->
+    <section id="serial-formats" class="gsl fsl-formats" aria-labelledby="serial-formats-heading">
+      <div class="fsl-formats__in">
+        <p class="fsl-eyebrow">Know What You're Looking At</p>
+        <h2 id="serial-formats-heading">Fender Serial Formats, With Real Examples</h2>
+        <p class="fsl-formats__lede">Fender changed where it put the serial number, and what the number looked like, several times. Find the one that matches your guitar and jump to its chart.</p>
+        <div class="ex-grid">
+          {serialFormats.map((f) => (
+            <div class="ex">
+              <div class="ex__main">
+                <LicensedImage src={meta(f.photo)} alt={f.alt} width={480} loading="lazy" decoding="async" sizes="(max-width: 700px) 46vw, 255px" />
+                <span class="ex__body"><span class="ex__name">{f.name}</span><span class="ex__look"><b>Looks like:</b> {f.look}</span><span class="ex__era"><b>Used:</b> {f.used}</span></span>
+              </div>
+              <div class="ex__charts"><a class="ex__chart" href={f.chart} aria-label={`Jump to the chart: ${f.name}`}>Jump to the chart ↓</a></div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -655,9 +685,6 @@ const breadcrumbSchema = {
 </Layout>
 
 <style>
-  .fshub-header-backdrop{position:relative;isolation:isolate;z-index:0;}
-  .fshub-header-backdrop__dark{background:var(--color-brand-brown,#3e2a14);height:54px;}
-  .fshub-header-backdrop__cream{background:var(--color-brand-brown,#3e2a14);height:56px;border-bottom:6px solid var(--color-brand-brown-tan,#d2b48c);}
 
   .fshub{
     --paper:#f5efe3; --panel:#ffffff; --panel-2:#f3ead6; --inset:#fffdf8;
@@ -716,13 +743,6 @@ const breadcrumbSchema = {
   .fshub .verdict b{color:var(--rust);}
   .fshub .result .note{font-size:.92rem;color:var(--muted);margin-top:.45rem;}
   .fshub .cta-inline{display:inline-block;margin-top:.55rem;font-family:var(--fd);font-weight:600;text-transform:uppercase;font-size:.8rem;letter-spacing:.04em;color:var(--rust);text-decoration:none;border-bottom:2px solid var(--gold);}
-  .fshub details.locate{margin-top:.9rem;border:1px solid var(--line);border-radius:8px;background:var(--inset);overflow:hidden;}
-  .fshub details.locate>summary{cursor:pointer;list-style:none;padding:.7rem .9rem;font-family:var(--fd);font-weight:500;font-size:.95rem;color:var(--ink);display:flex;align-items:center;gap:.5rem;}
-  .fshub details.locate>summary::-webkit-details-marker{display:none;}
-  .fshub details.locate>summary::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#2f2011;font-family:var(--fd);font-weight:700;font-size:.8rem;}
-  .fshub details.locate .locimg{padding:.9rem;border-top:1px solid var(--line);}
-  .fshub details.locate img{display:block;width:100%;height:auto;border-radius:6px;}
-  .fshub details.locate .cap{margin-top:.5rem;font-size:.82rem;color:var(--muted);}
   .fshub .faqs{display:flex;flex-direction:column;gap:.6rem;margin-top:.4rem;}
   .fshub details.faq{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;box-shadow:var(--shadow);}
   .fshub details.faq>summary{cursor:pointer;list-style:none;padding:.85rem 1.05rem;font-family:var(--fd);font-weight:600;font-size:1rem;color:var(--ink-strong);display:flex;justify-content:space-between;align-items:center;gap:.8rem;}
@@ -741,6 +761,9 @@ const breadcrumbSchema = {
   .fshub .cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;}
   .fshub a.mcard{display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:inherit;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:1.2rem;background:var(--panel);transition:transform .12s,box-shadow .12s;}
   .fshub a.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-top-color:var(--rust);}
+  .fshub a.mcard .mcard__img{display:block;margin:-1.2rem -1.2rem .35rem;border-radius:7px 7px 0 0;overflow:hidden;background:var(--panel-2);}
+  .fshub a.mcard .mcard__img :global(img){display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;}
+  .fshub a.mcard .mcard__img--low :global(img){object-position:50% 100%;}
   .fshub a.mcard .num{font-family:var(--fm);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);}
   .fshub a.mcard p{font-size:.92rem;color:var(--muted);flex:1;}
   .fshub a.mcard .go{font-family:var(--fd);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gold-deep);}
@@ -862,6 +885,29 @@ const breadcrumbSchema = {
   .fshub-toc-sheet__body{padding:8px 10px;}
   .fshub-toc-sheet__body .fshub-toc__list{font-size:14px;}
   .fshub-toc-sheet__body .fshub-toc__list a{padding:8px 6px;}
+  /* Gibson-page look: slate hero under the site header, cream body, large display headings */
+  .fshub{--paper:#faf6ef;--ink:#2a2d33;--ink-strong:#2a2d33;--muted:#62656b;--line:#d9c6a3;--rust:#be4b25;--measure:min(calc(100% - 2.5rem),61rem);}
+  .fshub .measure>p,.fshub .stack>p{max-width:46rem;}
+  .fshub h2{font-size:clamp(2.1rem,4vw,3.2rem);letter-spacing:-.035em;line-height:.98;}
+  .fshub .eyebrow{font-family:var(--font-sans),system-ui,sans-serif;font-weight:800;font-size:.7rem;letter-spacing:.17em;line-height:1.3;}
+  .fshub .eyebrow::before{display:none;}
+  .fshub .hero{position:relative;overflow:hidden;background:#2a2d33;color:#f5f0e8;padding:10rem 0 3.5rem;}
+  .fshub .hero__glow{position:absolute;width:44rem;height:44rem;right:-8rem;top:-16rem;border-radius:999px;background:radial-gradient(circle,rgba(200,152,58,.2),transparent 68%);pointer-events:none;}
+  .fshub .hero__line{position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#eedfc0,transparent);}
+  .fshub .hero .measure{position:relative;}
+  .fshub .hero .eyebrow{color:#eedfc0;font-size:.75rem;letter-spacing:.24em;gap:.75rem;}
+  .fshub .hero .eyebrow::before{display:block;width:2.5rem;height:1px;background:#eedfc0;}
+  .fshub .hero h1{font-weight:400;font-size:clamp(2.6rem,6.5vw,5.4rem);line-height:.93;letter-spacing:-.04em;text-transform:none;color:#fff;text-wrap:initial;}
+  .fshub .hero h1 em{font-family:var(--font-script,"Margi"),Georgia,serif;font-size:.93em;font-weight:400;letter-spacing:0;color:#eedfc0;}
+  .fshub .hero h1 .h1sub{display:block;margin-top:1rem;font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.2;letter-spacing:.01em;color:rgba(245,240,232,.85);}
+  .fshub .hero .lead{max-width:44rem;font-size:1.1rem;color:rgba(245,240,232,.8);}
+  .fshub .hero .jvg-guide-context{margin:0;color:rgba(245,240,232,.72);}
+  .fshub .hero .jvg-guide-context a{color:#eedfc0;font-weight:700;}
+  .fshub .hero .trust{font-family:var(--font-sans),system-ui,sans-serif;font-size:.88rem;color:rgba(245,240,232,.6);}
+  .fshub .hero .trust span::before{background:#c8983a;}
+  .fshub .hero+section{padding-top:2.2rem;}
+  .fshub .appraise h2{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.02em;line-height:1.05;}
+  @media (min-width:1024px){.fshub .hero{padding:18rem 0 5rem;}}
 </style>
 
 <script is:inline>
@@ -879,9 +925,5 @@ const breadcrumbSchema = {
     document.addEventListener('click', function (e) { if (sheet && fab && !sheet.contains(e.target) && !fab.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
     if (sheet) sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest('a[href="#locate"]');
-      if (a) { var d = document.getElementById('locate'); if (d && d.tagName === 'DETAILS') d.open = true; }
-    });
   })();
 </script>
