@@ -79,7 +79,7 @@ const frontMap = await getImage({ src: teleMap, width: 352, widths: [176, 264, 3
         <p class="error" id="fsl-error" role="alert"></p>
         <div class="entry__under">
           <span class="sniff" id="fsl-sniff" hidden aria-live="polite"></span>
-          <div class="entry__links"><a href="#locate" id="fsl-find-link">Where’s my number?</a></div>
+          <div class="entry__links"><a href="#fender-serial-tool" id="fsl-find-link">Where’s my number?</a></div>
         </div>
       </form>
       <noscript>
@@ -564,11 +564,9 @@ const frontMap = await getImage({ src: teleMap, width: 352, widths: [176, 264, 3
           <h2 class="step__title" tabindex="-1" data-focus>Where to look on a Fender</h2>
           <p class="step__help">Hover over or tap the numbered spots. Found it? Type it in the box above.</p>
           ${renderMap(EXPLORE)}
-          <div class="step__foot"><a class="link-btn" href="#locate" data-chart>See Joe’s serial number locator chart</a></div>
         </div>`);
       wireMap(EXPLORE);
       $("[data-close]", stage)!.addEventListener("click", () => { explore = false; if (raw) { render(); return; } clearStage(); input.focus(); });
-      $("[data-chart]", stage)!.addEventListener("click", () => { const d = document.getElementById("locate"); if (d instanceof HTMLDetailsElement) d.open = true; });
     };
 
     // ---------- Start ----------

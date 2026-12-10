@@ -145,7 +145,6 @@ const serialFormats = [
 
 const tocItems: [string, string, number][] = [
   ["#lookup", "Serial Number Lookup", 2],
-  ["#locate", "Where To Find Your Serial #", 2],
   ["#cross-check", "Cross-Check Dating Features", 2],
   ["#worked-example", "Worked Example: A 1967 Strat", 2],
   ["#by-model", "Date It By Model", 2],
@@ -287,16 +286,6 @@ const breadcrumbSchema = {
 
         <FenderSerialLookup tablesHref="#charts" />
 
-        <div class="plate plate--locate" role="group" aria-label="Serial number locations">
-          <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
-          <details class="locate" id="locate">
-            <summary>I Need Help Finding My Serial Number</summary>
-            <div class="locimg">
-              <LicensedImage src={meta("fender-serial-number-locator-chart.jpg")} alt="Fender serial number locator chart showing the neck heel, headstock, neck plate, bridge plate, and tremolo cover locations" width={760} />
-              <p class="cap">Six possible spots: the neck plate, the bridge plate, the front or back of the headstock, the neck heel, and, on 1954 Strats only, stamped into the plastic tremolo cover. Where it sits already narrows the era.</p>
-            </div>
-          </details>
-        </div>
       </div>
     </section>
 
@@ -751,13 +740,6 @@ const breadcrumbSchema = {
   .fshub .verdict b{color:var(--rust);}
   .fshub .result .note{font-size:.92rem;color:var(--muted);margin-top:.45rem;}
   .fshub .cta-inline{display:inline-block;margin-top:.55rem;font-family:var(--fd);font-weight:600;text-transform:uppercase;font-size:.8rem;letter-spacing:.04em;color:var(--rust);text-decoration:none;border-bottom:2px solid var(--gold);}
-  .fshub details.locate{margin-top:.9rem;border:1px solid var(--line);border-radius:8px;background:var(--inset);overflow:hidden;}
-  .fshub details.locate>summary{cursor:pointer;list-style:none;padding:.7rem .9rem;font-family:var(--fd);font-weight:500;font-size:.95rem;color:var(--ink);display:flex;align-items:center;gap:.5rem;}
-  .fshub details.locate>summary::-webkit-details-marker{display:none;}
-  .fshub details.locate>summary::before{content:"?";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#2f2011;font-family:var(--fd);font-weight:700;font-size:.8rem;}
-  .fshub details.locate .locimg{padding:.9rem;border-top:1px solid var(--line);}
-  .fshub details.locate img{display:block;width:100%;height:auto;border-radius:6px;}
-  .fshub details.locate .cap{margin-top:.5rem;font-size:.82rem;color:var(--muted);}
   .fshub .faqs{display:flex;flex-direction:column;gap:.6rem;margin-top:.4rem;}
   .fshub details.faq{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;box-shadow:var(--shadow);}
   .fshub details.faq>summary{cursor:pointer;list-style:none;padding:.85rem 1.05rem;font-family:var(--fd);font-weight:600;font-size:1rem;color:var(--ink-strong);display:flex;justify-content:space-between;align-items:center;gap:.8rem;}
@@ -914,9 +896,5 @@ const breadcrumbSchema = {
     document.addEventListener('click', function (e) { if (sheet && fab && !sheet.contains(e.target) && !fab.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
     if (sheet) sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest('a[href="#locate"]');
-      if (a) { var d = document.getElementById('locate'); if (d && d.tagName === 'DETAILS') d.open = true; }
-    });
   })();
 </script>
