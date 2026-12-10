@@ -110,3 +110,7 @@ body.rosewood-guide-page .rosewood-table:focus-visible { outline:3px solid #a03a
   body.rosewood-guide-page .jvgft__sub { grid-template-columns:235px minmax(0,1fr); }
   body.rosewood-guide-page .jvgft__menu-col { grid-column:1/-1; min-width:0; }
 }
+
+/* Give navigation a real background as well as the cover backdrop. */
+body.rosewood-guide-page .jvg-header-desktop { background:var(--rw-ink); }
+body.rosewood-guide-page .jvg-header-desktop .italic { color:#d2b48c; }

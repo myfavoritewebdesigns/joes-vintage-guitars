@@ -23,7 +23,7 @@ The mobile layout stacks photo pairs and retains the Sections button, all thirte
 - Copy audit: zero hard failures, 815 pre-existing warnings.
 - Responsive checks: 320, 390, 600, 768, 1024, 1280, 1349, 1350, 1440 and 1920 pixels; no horizontal page overflow or missing photographs. Sidebar clears the cover and article; sticky position checked at desktop widths.
 - Screenshots visually inspected at phone, tablet and desktop widths.
-- Accessibility: zero article violations on desktop and mobile; mobile page has zero violations. The pre-existing desktop header Call Me contrast finding remains outside this change.
+- Accessibility: zero page and article violations on desktop and mobile. The navigation has a solid background matching the cover band; the small Call Me label uses the brand tan for readable contrast.
 - Mobile contents open/close and anchor jump pass; table arrow-key scrolling passes.
 - One H1, ten matching FAQ answers, thirteen working heading targets, all image/link paths and all 31 licensed image nodes pass.
 
