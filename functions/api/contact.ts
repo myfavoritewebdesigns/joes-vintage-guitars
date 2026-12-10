@@ -107,11 +107,13 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
       const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.FORM_SIGNING_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
       const bytes = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${timestamp}.${nonce}.${forwarded}`)));
       const signature = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      await fetch('https://dashboard.joesvintageguitarsaz.com/t/form', {
-        method: 'POST', body: forwarded, redirect: 'error', signal: AbortSignal.timeout(10000),
+      const res = await fetch('https://dashboard.joesvintageguitarsaz.com/t/form', {
+        method: 'POST', body: forwarded, redirect: 'manual', signal: AbortSignal.timeout(10000),
         headers: { 'Content-Type': 'application/json', 'X-Form-Timestamp': timestamp, 'X-Form-Nonce': nonce, 'X-Form-Signature': signature },
       });
-    })().catch(() => { console.warn('[api/contact] Dashboard copy failed'); });
+      // Cloudflare's runtime has no redirect: 'error', so treat any non-2xx (a redirect included) as a failure.
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    })().catch((err) => { console.warn(`[api/contact] Dashboard copy failed: ${err instanceof Error ? err.message : String(err)}`); });
     try { context.waitUntil(copy); } catch { /* the copy still runs; never fail the form over it */ }
   } else if (!warnedMissingSigningKey) {
     warnedMissingSigningKey = true;
