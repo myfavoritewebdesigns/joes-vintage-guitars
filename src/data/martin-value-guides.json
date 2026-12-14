@@ -590,29 +590,61 @@
     "slug": "martin-om-28-value-guide",
     "authenticationSlug": "martin-om-28-authentication-guide",
     "hero": {
-      "localPath": "C:/Users/joeda/Documents/Codex/2026-10-23/le/work/auth-photos/om28-full.jpg",
-      "actualModel": "Martin OM-28V",
-      "year": 2005,
-      "caption": "2005 Martin OM-28V, a later recreation shown for body proportions and herringbone trim. The guide covers prewar OM-28 identification, with a historical note on the 1969 order.",
-      "alt": "Full front of a 2005 Martin OM-28V shown as a modern comparison",
-      "width": 3648,
-      "height": 5472,
-      "sourceUrl": "https://drive.google.com/file/d/1o9GUxhtiLmokRoCHJH7due9bvwu2VLDU/view?usp=drivesdk",
-      "provenance": "Joe's Vintage Guitars. user-authorized Google Drive photo archive. Identification: Archive folder/filename and visual inspection.",
-      "isComparison": true,
+      "src": "/images/blog/martin-om-28-authentication-guide/1931-martin-om-28-body.jpg",
+      "alt": "1931 Martin OM-28 body with herringbone trim, a large pickguard and a belly bridge",
+      "caption": "1931 Martin OM-28. The bridge shape and pickguard size are two details to compare with the price table below.",
+      "isComparison": false,
+      "year": 1931,
+      "actualModel": "Martin OM-28",
+      "width": 1600,
+      "height": 1669,
       "fit": "contain",
-      "selectionReason": "Clear archive photograph of the identified instrument.",
-      "src": "/images/blog/martin-om-28-authentication-guide/om-28-hero.jpg",
       "provenanceRecord": {
-        "type": "user-authorized Google Drive photo archive",
+        "type": "Photographs supplied by Joe",
         "owner": "Joe's Vintage Guitars",
-        "driveFileId": "1o9GUxhtiLmokRoCHJH7due9bvwu2VLDU",
-        "originalFilename": "2005-martin-om-28-v-2.jpg",
-        "identityBasis": "Archive folder/filename and visual inspection",
+        "originalFilename": "20261125_145943.jpg",
+        "identityBasis": "OM-28 neck block and serial 47177, dated to 1931 using Martin’s serial number chart.",
         "visuallyInspected": true
       }
     },
-    "photos": []
+    "photos": [
+      {
+        "src": "/images/blog/martin-om-28-authentication-guide/1931-martin-om-28-bridge-profile.jpg",
+        "alt": "Low side view of the saddle, bridge pins and bass wing of a 1931 Martin OM-28 bridge",
+        "caption": "A low angle shows how far the saddle stands above the bridge on this 1931 OM-28. Include this view along with a straight-on photo when requesting an appraisal.",
+        "isComparison": false,
+        "year": 1931,
+        "actualModel": "Martin OM-28",
+        "width": 1600,
+        "height": 757,
+        "fit": "contain",
+        "provenanceRecord": {
+          "type": "Photographs supplied by Joe",
+          "owner": "Joe's Vintage Guitars",
+          "originalFilename": "20261125_150012.jpg",
+          "identityBasis": "OM-28 neck block and serial 47177, dated to 1931 using Martin’s serial number chart.",
+          "visuallyInspected": true
+        }
+      },
+      {
+        "src": "/images/blog/martin-om-28-authentication-guide/1931-martin-om-28-herringbone.jpg",
+        "alt": "Small dents and scratches in the spruce near the herringbone border of the 1931 OM-28",
+        "caption": "A close look at the lower bout of the 1931 OM-28 shows several small marks just inside the herringbone trim.",
+        "isComparison": false,
+        "year": 1931,
+        "actualModel": "Martin OM-28",
+        "width": 1600,
+        "height": 757,
+        "fit": "contain",
+        "provenanceRecord": {
+          "type": "Photographs supplied by Joe",
+          "owner": "Joe's Vintage Guitars",
+          "originalFilename": "20261125_150148.jpg",
+          "identityBasis": "OM-28 neck block and serial 47177, dated to 1931 using Martin’s serial number chart.",
+          "visuallyInspected": true
+        }
+      }
+    ]
   },
   {
     "key": "om-45",
