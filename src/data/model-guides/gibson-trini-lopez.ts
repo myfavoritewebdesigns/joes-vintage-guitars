@@ -111,7 +111,6 @@ export const triniLopezGuides:ModelGuideData[]=[{
  source('Gibson Trini Lopez Standard Catalog Pages','https://www.vintageguitarandbass.com/gibson/Trini_Lopez_Standard.php','Standard specifications.'),
  source('Gibson Trini Lopez Deluxe Catalog Pages','https://www.vintageguitarandbass.com/gibson/Trini_Lopez_Deluxe.php','Deluxe specifications and shipments.'),
  source('Premier Guitar: 1968 Gibson Trini Lopez Deluxe','https://www.premierguitar.com/gear/reviews/vintage-vault-1968-gibson-trini-lopez-deluxe','Deluxe controls and hardware.'),
- source('True Vintage Guitar: 1966 Pelham Blue Trini Lopez','https://truevintageguitar.com/blogs/tvg-blog/1966-gibson-trini-lopez-pelham-blue','Nut, hardware and knob changes, and Pelham Blue aging.'),
  source('Gibson Shipping Totals, 1948 To 1979','/post/gibson-shipping-totals-1948-1979/','Standard and Deluxe ledger figures by year.')]}])],
  faqs:[
  {q:'How Do I Tell A Trini Lopez Standard From A Deluxe?',a:'A full-depth body measuring 17 inches across with pointed horns identifies the Deluxe. The Standard has a thin body and rounded horns.'},

@@ -1,4 +1,5 @@
 ---
+import { STORY_HERO } from "./story-photo-sizes";
 import LicensedImage from './primitives/LicensedImage.astro';
 import joshua from '../assets/images/joshua-with-1952-fender-telecaster.jpeg';
 import guitarAmps from '../assets/blog/joshuas-1952-fender-telecaster/1952-telecaster-with-tweed-amplifiers.jpg';
@@ -29,7 +30,7 @@ const details = [
       <a class="jtele-button" href="#story">Read the Story</a>
     </div>
     <figure class="jtele-hero-photo">
-      <LicensedImage src={joshua} alt="Joshua holding his uncle’s 1952 Fender Telecaster in Washington" width={Math.min(joshua.width, 1600)} loading="eager" fetchpriority="high" />
+      <LicensedImage src={joshua} alt="Joshua holding his uncle’s 1952 Fender Telecaster in Washington" width={Math.min(joshua.width, 1600)} loading="eager" fetchpriority="high" sizes={STORY_HERO} />
     </figure>
   </section>
 
