@@ -2,7 +2,7 @@
 title: "Gibson Les Paul Custom 1968 To 1986: Specs And Dating"
 seoTitle: "Gibson Les Paul Custom 1968 To 1986: Specs And Dating"
 pubDate: "2026-10-19T16:27:37-07:00"
-modified: "2026-11-23"
+modified: "2026-12-01"
 excerpt: "Gibson Les Paul Customs changed considerably between 1968 and 1986. Body construction, neck woods, pickups and hardware can help you identify one, but the changes didn't all happen in the same year. To date one, match the serial number to the guitar's construction and original parts."
 category: "specific-model-highlights"
 categoryName: "Specific Model Highlights"
@@ -194,6 +194,20 @@ toc: [{"href":"#custom-features","label":"What Makes A Gibson Les Paul Custom Di
 
 
 <p>Gibson branding identifies the marking on the tuner; the housing shape and screw position identify the particular design.</p>
+<h3 id="flip-out-tuners">Flip-Out Crank Tuners</h3>
+<p>Some early-1980s Customs have a small winding lever built into each metal tuner button. The lever flips out for quick string winding and folds away afterward. Gibson's 1980 catalogue names these <strong>Crank</strong> tuner buttons in the Custom's specifications. On the 1983 guitar below, the housings on the back are smooth and engraved Gibson, with a single offset mounting screw like the 1976 set above.</p>
+
+
+<figure data-full-image="/images/blog/norlin-les-paul-custom-year-guide/1983-gibson-les-paul-custom-flip-out-tuners.jpg" class="norlin-photo burst-feature-photo">
+
+![Three gold flip-out crank tuners with their winding levers open on a 1983 Gibson Les Paul Custom headstock](<../../assets/blog/norlin-les-paul-custom-year-guide/1983-gibson-les-paul-custom-flip-out-tuners.jpg>)
+
+<figcaption>Gold flip-out crank tuners on a 1983 Les Paul Custom, with the winding levers open.</figcaption>
+
+</figure>
+
+
+<p>The levers are easy to miss when they're folded, so look for the small pivot pin near the edge of each button. The moving parts can break. Check all six levers before buying or selling a guitar that has them. The <a href="/gibson-tuner-dating-guide/#flip-out-tuners">flip-out tuner section</a> explains how far they can help with a date.</p>
 <h3>Grover Rotomatic Tuners</h3>
 <p>Grover Rotomatics have round enclosed gear housings, usually with the Grover name on the back. The set below is fitted to a 1974 Custom. Its round covers and single-screw mounting bases distinguish it from the wafflebacks and Gibson-branded set above.</p>
 
@@ -382,7 +396,7 @@ toc: [{"href":"#custom-features","label":"What Makes A Gibson Les Paul Custom Di
 <p>The 25/50 Anniversary is a separate commemorative model with a group of identifying features. Its five-piece neck combines maple sections with dark dividing strips. It also has a brass nut, a TP-6 fine-tuning tailpiece, an extra small pickup-wiring switch, a 25/50 headstock motif and slashed block fingerboard inlays.</p>
 <p>Look for that combination when comparing a 1978 or 1979 guitar advertised as a 25/50. The TP-6 tailpiece can be fitted to other Les Pauls, so the tailpiece alone doesn't establish the anniversary model.</p>
 <h3>1980 Les Paul Custom Specifications</h3>
-<p>The 1980 catalogue presents gold- and nickel-hardware Customs with a three-piece maple neck, ebony fingerboard and 22 frets. It also names Gibson's Crank tuner buttons and Posi-Lok strap buttons. The tuner buttons are the parts you turn to tune the strings; the strap buttons are the fittings where the strap attaches to the body.</p>
+<p>The 1980 catalogue presents gold- and nickel-hardware Customs with a three-piece maple neck, ebony fingerboard and 22 frets. It also names Gibson's <a href="#flip-out-tuners">Crank tuner buttons</a> and Posi-Lok strap buttons. The tuner buttons are the parts you turn to tune the strings; the strap buttons are the fittings where the strap attaches to the body.</p>
 <p>A previously advertised special version may need its own paperwork or construction evidence, since its disappearance from a catalogue doesn't establish the day Gibson stopped building it.</p>
 
 

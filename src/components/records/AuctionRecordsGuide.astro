@@ -1,4 +1,5 @@
 ---
+import { HERO } from "../model-guide/photo-sizes";
 import GuideActions from '../GuideActions.astro';
 import FAQ from '../FAQ.astro';
 import LicensedImage from '../primitives/LicensedImage.astro';
@@ -73,7 +74,7 @@ const brands=['Fender','Gibson','Les Paul','Martin','Gretsch','Rickenbacker','Ot
   <GuideActions brand="Fender" label="Sell Your Guitar" href="/"/>
   <p class="mg-dek">Verified million-dollar auction guitars, what an ordinary example of the same model is worth, and why the gap is so big.</p>
   <p class="mg-byline">By <a href="/about-me/">Joe Dampt</a> · Last Updated <time datetime={lastVerified}>{date(lastVerified,true)}</time></p>
-  <div class="mg-hero-grid"><Photo photo={hero} width={1800} eager/><aside><b>At A Glance</b>
+  <div class="mg-hero-grid"><Photo photo={hero} width={1800} eager sizes={HERO}/><aside><b>At A Glance</b>
     <p><strong>{money(black.priceUsd)}</strong>Public Auction Record</p><p><strong>{money(acousticRecord.priceUsd)}</strong>Most Expensive Acoustic</p><p><strong>{biggestResale.multiple.toFixed(2)}x</strong>Biggest Verified Resale Multiple Here</p><p><strong>{ranked.length}</strong>Verified Million-Dollar Guitars</p>
   </aside></div>
 </div></header>

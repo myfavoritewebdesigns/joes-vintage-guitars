@@ -1,4 +1,6 @@
 ---
+import { J200_BAND } from "./guide-photo-sizes";
+import { HERO } from "./model-guide/photo-sizes";
 import GuideActions from "./GuideActions.astro";
 import FAQ from "./FAQ.astro";
 import LicensedImage from "./primitives/LicensedImage.astro";
@@ -86,7 +88,7 @@ const checks = [
       <p class="j200-byline">By <a href="/about-me/">Joe Dampt</a> · September 4, 2026</p>
       <div class="j200-actions"><a href="#timeline">See the Timeline</a><a href="/free-appraisal/">Appraise My J-200</a></div>
       <div class="j200-hero-grid">
-        <figure><LicensedImage src={hero1948} alt="1948 Gibson SJ-200 sunburst acoustic guitar photographed in its case" width={1800} loading="eager" fetchpriority="high" /><figcaption>1948 SJ-200 · My Archive</figcaption></figure>
+        <figure><LicensedImage src={hero1948} alt="1948 Gibson SJ-200 sunburst acoustic guitar photographed in its case" width={1800} loading="eager" fetchpriority="high" sizes={HERO} /><figcaption>1948 SJ-200 · My Archive</figcaption></figure>
         <aside><b>J-200 at a Glance</b><p><strong>Body</strong>About 17 Inches Wide</p><p><strong>Scale</strong>Usually 25 1/2 Inches</p><p><strong>Core Woods</strong>Spruce With Rosewood or Maple</p><p><strong>Signature Parts</strong>Flower Guard and Moustache Bridge</p></aside>
       </div>
     </div>
@@ -117,9 +119,9 @@ const checks = [
   </section>
 
   <section class="j200-photo-band" id="history">
-    <figure><LicensedImage src={front1950s} alt="Natural 1950s Gibson J-200 with an open moustache bridge and flower pickguard" width={1500} /><figcaption>1950s Natural J-200</figcaption></figure>
+    <figure><LicensedImage src={front1950s} alt="Natural 1950s Gibson J-200 with an open moustache bridge and flower pickguard" width={1500} sizes={J200_BAND} /><figcaption>1950s Natural J-200</figcaption></figure>
     <blockquote>The outline stayed famous while the structure kept moving.<em>Read the era, then the guitar.</em></blockquote>
-    <figure><LicensedImage src={front1962} alt="Full front of a 1962 Gibson J-200 in sunburst with a closed moustache bridge" width={1500} /><figcaption>1962 Sunburst J-200</figcaption></figure>
+    <figure><LicensedImage src={front1962} alt="Full front of a 1962 Gibson J-200 in sunburst with a closed moustache bridge" width={1500} sizes={J200_BAND} /><figcaption>1962 Sunburst J-200</figcaption></figure>
   </section>
 
   <section class="j200-section j200-wrap">

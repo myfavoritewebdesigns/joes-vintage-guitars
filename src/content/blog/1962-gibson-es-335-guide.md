@@ -81,7 +81,7 @@ To properly authenticate a **1962 Gibson ES-335**, you must verify the serial nu
     
 -   **The Orange Label:** Inside the bass-side f-hole, you will find the classic Gibson “Orange Label”. This label should clearly display the model name (ES-335TD) and a serial number that perfectly matches the stamp on the back of the headstock.
     
--   **Production Ranges:** Serial numbers for 1962 typically fall within the **42441 to 99999** range, though some overlapping occurs with 1963 production. Be careful here: Gibson serial numbers from 1961 to 1969 are notoriously unreliable. Numbers were duplicated and reused across different years, so the serial alone cannot pin down the year. Always corroborate the date with the guitar's physical features rather than trusting the serial number on its own.
+-   **Production Ranges:** On the [1961 to 1970 chart in my Gibson serial number guide](/how-to-read-gibson-serial-numbers/#reused), 1962 numbers run **42441 to 61180**. Numbers from **71041 to 96600** can be 1962, 1963 or 1964. The chart lists 61450 to 71040 and 96601 to 99999 for 1963 or 1964 only, never 1962. Be careful here: Gibson serial numbers from 1961 to 1970 are notoriously unreliable. Numbers were duplicated and reused across different years, so the serial alone cannot pin down the year. Always corroborate the date with the guitar's physical features rather than trusting the serial number on its own.
     
 
 For a full breakdown of production years and factory codes, please refer to our **[Comprehensive Gibson Serial Number Decoder & Dating Guide](/how-to-read-gibson-serial-numbers/)**.

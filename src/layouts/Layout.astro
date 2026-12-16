@@ -279,48 +279,35 @@ if (pageDate) {
   <head>
     <meta charset="UTF-8" />
 
-    <!-- CallRail dynamic number insertion. Company 480262361.
+    <!-- Call and text dashboard number swap. Replaced CallRail on 2026-12-09.
+         Joe approved on 2026-12-01. On 2026-12-02, Josh set the move for the week of Dec 7.
 
-         RESTORED 2026-07-31. CallRail was never hard-coded here — GTM-TKN5P7S
-         loaded it (container tag_id 9). When the Google Tag Gateway was switched
-         off at the Cloudflare ACCOUNT level on 2026-07-26, the container died and
-         took CallRail with it. From 07-26 until this shipped, every call that
-         started on the website was unattributed. Calls still reached Joe the whole
-         time — the un-swapped number is his real line — so nothing was dropped;
-         what was lost was knowing where the call came from.
+         Joe's dashboard at https://dashboard.joesvintageguitarsaz.com serves /swap.js.
+         It replaces Joe's line (602) 900-6635 with (602) 905-3273 in text and
+         tel: and sms: links. Google and Microsoft ad visitors get one of four
+         623 pool numbers so a hand-dialed call matches the ad click.
+         Calls forward to Joe's cell and are recorded. Texts land in the dashboard.
+         The dashboard off switch can disable the swap without a site change.
 
-         The snippet below was recovered from the still-published container
-         (https://www.googletagmanager.com/gtm.js?id=GTM-TKN5P7S), not guessed, and
-         the account was confirmed live first: swap.js returns 200 with a current
-         build, so it has been billing this whole time while doing nothing.
+         LOAD-BEARING: Load early and async, never idle-deferred, so the swap
+         finishes before a fast visitor dials, just as with CallRail.
+         Keep WhatConverts below for Google Business Profiles and the Bing call
+         extension. Its tracking numbers are configured on those platforms.
 
-         ⚠️ LOAD-BEARING: this must load EARLY and must NOT be idle-deferred.
-         The swap has to finish before a fast visitor dials, or they call the
-         un-swapped number and the lead lands untracked. That is precisely why it
-         does NOT belong in the idle-deferred WhatConverts block below, and why it
-         is not a Zaraz tool — Zaraz runs edge-side and cannot rewrite the DOM.
-         The 2026-07-01 remediation plan called this out explicitly: "Do NOT defer
-         CallRail." Async is fine and correct; deferred is not.
-
-         ⚠️ NOT redundant with WhatConverts. WhatConverts' tracking numbers are
-         configured inside the Google Business Profiles and the Bing call extension,
-         so it only ever sees calls from those surfaces. CallRail is the only thing
-         that has ever tracked calls originating on the website. Removing it does
-         not fall back to WhatConverts, it goes dark.
-
-         Host-gated to production so preview branches and localhost never consume
-         numbers from the swap pool. -->
+         Runs on production and its subdomains, excluding the dashboard host.
+         Cloudflare Pages previews (.pages.dev) run it for pre-merge checks.
+         The dashboard rejects tracking beacons and pool requests outside the
+         production origin, so previews record nothing and take no pool number. -->
     <script is:inline>
       (function () {
         var PROD_HOST = "joesvintageguitarsaz.com";
         var host = window.location.hostname;
-        if (host !== PROD_HOST && host.indexOf("." + PROD_HOST) === -1) return;
-
-        var SRC =
-          "https://cdn.callrail.com/companies/480262361/8fb5e204c75f1140c560/12/swap.js";
-        // Guard against a double-load if CallRail is ever also restored upstream.
+        var isProd = host === PROD_HOST ||
+          (host.endsWith("." + PROD_HOST) && host !== "dashboard." + PROD_HOST);
+        var isPreview = /\.pages\.dev$/.test(host);
+        if (!isProd && !isPreview) return;
+        var SRC = "https://dashboard.joesvintageguitarsaz.com/swap.js";
         if (document.querySelector('script[src="' + SRC + '"]')) return;
-
         var s = document.createElement("script");
         s.async = true;
         s.src = SRC;

@@ -5,13 +5,15 @@ import orange from './assets/serial-photos/gibson-a-prefix-serial-number-orange-
 import ink from './assets/serial-photos/1955-gibson-les-paul-custom-ink-stamp-serial-number-scaled.jpg';
 import inkFourDigit from './assets/serial-photos/1958-gibson-les-paul-junior-four-digit-serial.jpg';
 import impressed from './assets/serial-photos/1966-gibson-es-335-serial-number-close-up-scaled.jpg';
-import usa from './assets/serial-photos/gibson-waffleback-kluson-tuners-1972-sg-custom-scaled.jpg';
+import usa from './assets/serial-photos/gibson-six-digit-serial-178000-made-in-usa.jpg';
 import decal from './assets/serial-photos/1975-gibson-les-paul-custom-silkscreen-logo-gold-scaled.jpg';
 import modern from './assets/serial-photos/1986-j200-headstock-serial-81006505.jpg';
 import classic from './assets/serial-photos/les-paul-classic-ink-serial-number.jpg';
 import cs from './assets/serial-photos/les-paul-custom-cs-prefix-ink-stamp-serial.jpg';
 import historic from './assets/serial-photos/gibson-r-9-historic-ink-stamp-serial.jpg';
 import sg from './assets/serial-photos/gibson-sg-reissue-impressed-custom-shop-serial-number.jpg';
+import lePrefix from './assets/serial-photos/gibson-les-paul-le-prefix-serial-le890141.jpg';
+import aPrefixImpressed from './assets/serial-photos/gibson-impressed-a-prefix-serial-a006875-made-in-usa.jpg';
 
 export interface SerialPhoto {
   image: ImageMetadata;
@@ -71,14 +73,22 @@ export const chartPhotos: Record<string, SerialPhoto[]> = {
     } }],
   norlin: [
     { image: usa, title: 'Impressed Serial and USA Stamp',
-      alt: 'Six-digit Gibson serial 745104 with Made in USA stamped beneath it on an SG Custom headstock',
-      caption: '745104 and “Made in USA” are pressed into the wood. Note the six-digit serial and separate country-of-origin stamp.' },
+      alt: 'Six-digit Gibson serial 178000 with Made in U.S.A. pressed in below it on the back of a headstock',
+      caption: '178000 and “Made in U.S.A.” are pressed into the wood. Note the six-digit serial and separate country-of-origin stamp.' },
     { image: decal, title: 'Gold Decal or Silkscreen',
       alt: 'Gold Les Paul Custom marking and 00-prefix serial 00115029 on a red Gibson headstock',
       caption: '00115029 appears in gold with the model name. In this decal system, the 00 prefix points to 1976. Do not apply the later impressed-serial formula.' },
   ],
+  'letter-prefix': [
+    { image: lePrefix, title: 'LE Prefix With USA Stamp',
+      alt: 'Gibson serial LE890141 with Made in U.S.A. pressed into the back of a black Les Paul headstock',
+      caption: 'LE890141 is pressed into the wood with “Made in U.S.A.” below it. Gibson used the LE prefix on its 1970 to 1975 reissue models.' },
+    { image: aPrefixImpressed, title: 'Impressed A Prefix With USA Stamp',
+      alt: 'Impressed Gibson serial A006875 with Made in U.S.A. pressed in below it on the back of a headstock',
+      caption: 'A006875 has the letter A right in front of six digits, with “Made in U.S.A.” pressed in underneath. Check for that stamp before using the chart.' },
+  ],
   modern: [{ image: modern, title: 'Eight-Digit Date Code',
-    alt: 'Gibson J-200 headstock with eight-digit serial 81006505 and Made in USA',
+    alt: 'Gibson J-200 headstock with eight-digit serial 81006505',
     caption: '81006505 is an eight-digit example: digits 1 and 5 give 86, and digits 2 to 4 give day 100. On this J-200, that reads as 1986.' }],
   'special-cs': [
     { image: cs, title: 'Custom Shop CS Prefix',

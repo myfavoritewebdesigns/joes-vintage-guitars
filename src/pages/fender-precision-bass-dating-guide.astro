@@ -1,4 +1,5 @@
 ---
+import { FENDER_680, FENDER_MEASURE } from "../components/fender-photo-sizes";
 /**
  * Fender Precision Bass dating guide. SIXTH OF THE MODEL-AXIS SPOKES.
  *
@@ -330,7 +331,7 @@ const breadcrumbSchema = {
           <a class="hubcta__b" href={HUB_HREF}>Look Up A Serial Number</a>
         </div>
         <figure class="sfig herofig">
-          <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-full-shot-scaled.jpg")} alt="Full body shot of a 1959 Fender Precision Bass with a gold anodized aluminum pickguard and a maple fingerboard" width={1400} loading="eager" />
+          <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-full-shot-scaled.jpg")} alt="Full body shot of a 1959 Fender Precision Bass with a gold anodized aluminum pickguard and a maple fingerboard" width={1400} loading="eager" sizes={FENDER_MEASURE} />
           <figcaption>A 1959 Precision Bass in the gold guard specification. Split-coil pickup, gold anodized aluminum guard, maple neck: a window of under two years.</figcaption>
         </figure>
       </div>
@@ -452,14 +453,14 @@ const breadcrumbSchema = {
         <p>Under three years of production of an instrument that has been built continuously ever since, which is most of why these carry the money they do. A slab Precision is a flat ash plank with no forearm bevel and no belly cut, wearing a single-coil pickup and a Telecaster-shaped headstock.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PB52, "1952-fender-precision-bass-pickup-scaled.jpg")} alt="The original single-coil pickup on a 1952 Fender Precision Bass, showing white string wrapping over the coil windings" width={1400} />
+            <LicensedImage src={bmeta(PB52, "1952-fender-precision-bass-pickup-scaled.jpg")} alt="The original single-coil pickup on a 1952 Fender Precision Bass, showing white string wrapping over the coil windings" width={1400} sizes={FENDER_680} />
             <figcaption>The single-coil pickup on a 1952. The white string wrapped over the coil windings is one of the quickest ways to recognise an original early pickup.</figcaption>
           </figure>
         </div>
         <p>Inside the era, the useful marker is hardware. Late 1951 examples are entirely slotted-head. Phillips-head screws start appearing in some positions around the middle of 1952 and are more uniform by 1953, so a mix of the two on a 1952 is correct rather than evidence of later work. The Patent Pending wording on the decal and the bridge plate starts giving way to an actual patent number on some late 1953 basses.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PB52, "1952-fender-precision-bass-string-tree-scaled.jpg")} alt="Macro photograph of the round string retainer on the headstock of a 1952 Fender Precision Bass, held by a Phillips head screw" width={1600} />
+            <LicensedImage src={bmeta(PB52, "1952-fender-precision-bass-string-tree-scaled.jpg")} alt="Macro photograph of the round string retainer on the headstock of a 1952 Fender Precision Bass, held by a Phillips head screw" width={1600} sizes={FENDER_680} />
             <figcaption>The string retainer on a 1952, held by a <b>Phillips</b> screw. Positions like this one are where the changeover shows, so a bass with both head types is reading correctly rather than wrongly.</figcaption>
           </figure>
         </div>
@@ -468,7 +469,7 @@ const breadcrumbSchema = {
         </div>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PB52, "1953-fender-precision-bass-bridge-and-saddles-scaled.jpg")} alt="Bridge and saddles on a 1953 Fender Precision Bass showing pressed fiber barrel saddles, the serial number stamp, and the Patent Pending marking" width={1400} />
+            <LicensedImage src={bmeta(PB52, "1953-fender-precision-bass-bridge-and-saddles-scaled.jpg")} alt="Bridge and saddles on a 1953 Fender Precision Bass showing pressed fiber barrel saddles, the serial number stamp, and the Patent Pending marking" width={1400} sizes={FENDER_680} />
             <figcaption>The 1953 bridge, with the serial number stamped into the plate and the Patent Pending marking beside it. On the earliest basses the serial lives here, not on a neck plate.</figcaption>
           </figure>
         </div>
@@ -485,7 +486,7 @@ const breadcrumbSchema = {
         <p>In the middle of 1957 Fender rebuilt the bass. The single-coil pickup gave way to a hum-cancelling <b>split-coil</b> pickup, the pickguard became <b>gold anodized aluminum</b>, and the headstock took its new larger shape. Under two years later it was over, which is what makes this window collectable.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-anodized-pickguard-scaled.jpg")} alt="Close up of the gold anodized aluminum pickguard on a 1959 Fender Precision Bass" width={1400} />
+            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-anodized-pickguard-scaled.jpg")} alt="Close up of the gold anodized aluminum pickguard on a 1959 Fender Precision Bass" width={1400} sizes={FENDER_680} />
             <figcaption>The gold anodized aluminum guard. Metal rather than plastic, and the fastest way to place a bass inside the 1957 to mid-1959 window from across a room.</figcaption>
           </figure>
         </div>
@@ -498,7 +499,7 @@ const breadcrumbSchema = {
         <p>Around the middle of 1959 the maple board gave way to a <b>rosewood slab fingerboard</b> and the gold guard gave way to a <b>four ply tortoiseshell celluloid</b> pickguard. Those two changes travel together, and between them they end the gold guard era.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1959-pbass-rosewood-fretboard.jpg")} alt="A late 1959 rosewood slab fingerboard with clay dot inlays on a Fender Precision Bass" width={1400} />
+            <LicensedImage src={bmeta(PBGG, "1959-pbass-rosewood-fretboard.jpg")} alt="A late 1959 rosewood slab fingerboard with clay dot inlays on a Fender Precision Bass" width={1400} sizes={FENDER_680} />
             <figcaption>The late 1959 rosewood slab board with clay dots. Its arrival is the end of the maple-neck gold-guard bass.</figcaption>
           </figure>
         </div>
@@ -518,15 +519,15 @@ const breadcrumbSchema = {
         </div>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-headstock-scaled.jpg")} alt="The front of the headstock on a 1959 Fender Precision Bass showing the thin spaghetti logo" width={1400} />
+            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-headstock-scaled.jpg")} alt="The front of the headstock on a 1959 Fender Precision Bass showing the thin spaghetti logo" width={1400} sizes={FENDER_680} />
             <figcaption>Spaghetti, on a 1959. Thin, fine script, and on this model silver rather than gold.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1964-fender-precision-bass-transition-logo-scaled.jpg")} alt="The headstock of a 1964 Fender Precision Bass showing the heavier silver transition logo with patent numbers printed below the model name" width={1600} />
+            <LicensedImage src={bmeta(PBGG, "1964-fender-precision-bass-transition-logo-scaled.jpg")} alt="The headstock of a 1964 Fender Precision Bass showing the heavier silver transition logo with patent numbers printed below the model name" width={1600} sizes={FENDER_680} />
             <figcaption>Transition, on a 1964, and still silver. Same colour as the spaghetti above it, drawn much heavier, with the patent numbers set under the model name.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1971-fender-precision-bass-cbs-logo-scaled.jpg")} alt="The headstock of a 1971 Fender Precision Bass showing the bold black CBS logo with a registered trademark symbol and patent numbers" width={1600} />
+            <LicensedImage src={bmeta(PBGG, "1971-fender-precision-bass-cbs-logo-scaled.jpg")} alt="The headstock of a 1971 Fender Precision Bass showing the bold black CBS logo with a registered trademark symbol and patent numbers" width={1600} sizes={FENDER_680} />
             <figcaption>CBS black, on a 1971. The only colour change this headstock ever makes, and the registered trademark symbol beside the script arrives with it.</figcaption>
           </figure>
         </div>
@@ -544,11 +545,11 @@ const breadcrumbSchema = {
         <p>Maple to mid-1959, rosewood after, arriving alongside the tortoiseshell guard. <b>Clay dots run to late 1964</b> and pearloid dots follow, the same window as the rest of the Fender line. Clay reads matte and chalky and ages toward tan or cream, while pearloid is brighter and visibly reflective.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1959-pbass-rosewood-fretboard.jpg")} alt="Clay dot inlays on the rosewood fingerboard of a 1959 Fender Precision Bass, matte and aged toward tan" width={1400} />
+            <LicensedImage src={bmeta(PBGG, "1959-pbass-rosewood-fretboard.jpg")} alt="Clay dot inlays on the rosewood fingerboard of a 1959 Fender Precision Bass, matte and aged toward tan" width={1400} sizes={FENDER_680} />
             <figcaption>Clay dots on a 1959 rosewood board. Matte and chalky with no sheen at all, ageing toward tan.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta("fender-jazzmaster-evolution-guide-1958-1971", "fender-jazzmaster-pearloid-dot-inlay-scaled.jpg")} alt="A pearloid dot inlay on a Fender fingerboard, bright white and reflective" width={1600} />
+            <LicensedImage src={bmeta("fender-jazzmaster-evolution-guide-1958-1971", "fender-jazzmaster-pearloid-dot-inlay-scaled.jpg")} alt="A pearloid dot inlay on a Fender fingerboard, bright white and reflective" width={1600} sizes={FENDER_680} />
             <figcaption>Pearloid, from late 1964, here on a Jazzmaster board. Bright, white, and reflective, and the same dot went onto the Precision Bass in the same window.</figcaption>
           </figure>
         </div>
@@ -569,13 +570,13 @@ const breadcrumbSchema = {
         <p><b>Bottom colour dates the pickup.</b> Fender used black flatwork with cast slug alnico magnets from 1950 to <b>March 1964</b>, then grey flatwork from March 1964 into the late 1970s. It is a quick check on any early bass and it is the same line the Jazz Bass sits on.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-bridge-cover-scaled.jpg")} alt="The chrome ashtray bridge cover installed on a 1959 Fender Precision Bass" width={1400} />
+            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-bridge-cover-scaled.jpg")} alt="The chrome ashtray bridge cover installed on a 1959 Fender Precision Bass" width={1400} sizes={FENDER_680} />
             <figcaption>The chrome ashtray bridge cover. Take it off and turn it over: the foam bonded inside is a factory string mute, not debris somebody left behind.</figcaption>
           </figure>
         </div>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-pickup-mounting-playe-scaled.jpg")} alt="The gold anodized aluminum pickup mounting plate lifted from the body of a 1959 Fender Precision Bass, with the split coil pickup underneath it" width={1600} />
+            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-pickup-mounting-playe-scaled.jpg")} alt="The gold anodized aluminum pickup mounting plate lifted from the body of a 1959 Fender Precision Bass, with the split coil pickup underneath it" width={1600} sizes={FENDER_680} />
             <figcaption>The pickup carries its own gold anodized plate, separate from the guard. Lift it and the split coil sits underneath, which is also how you reach the pickup bottoms.</figcaption>
           </figure>
         </div>
@@ -596,7 +597,7 @@ const breadcrumbSchema = {
         </div>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-tuner-scaled.jpg")} alt="The back of a reverse-wind nickel plated tuner on a 1959 Fender Precision Bass" width={1400} />
+            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-tuner-scaled.jpg")} alt="The back of a reverse-wind nickel plated tuner on a 1959 Fender Precision Bass" width={1400} sizes={FENDER_680} />
             <figcaption>A reverse-wind tuner on a 1959. Long stem, nickel plated, and it tightens clockwise.</figcaption>
           </figure>
         </div>
@@ -613,7 +614,7 @@ const breadcrumbSchema = {
         <p>Take the neck off and the heel carries a date. On the early basses it is written in <b>pencil</b> by the shaper, sometimes with initials. From about 1962 Fender moved to an ink stamp running a model code, then the month, then the year, then a letter for the nut width.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PB52, "1952-fender-precision-bass-neck-heel-scaled.jpg")} alt="The penciled date on the neck heel of a 1952 Fender Precision Bass" width={1400} />
+            <LicensedImage src={bmeta(PB52, "1952-fender-precision-bass-neck-heel-scaled.jpg")} alt="The penciled date on the neck heel of a 1952 Fender Precision Bass" width={1400} sizes={FENDER_680} />
             <figcaption>A penciled heel date on a 1952. On the early basses this is handwriting, not a stamp, so do not expect a code here.</figcaption>
           </figure>
         </div>
@@ -632,11 +633,11 @@ const breadcrumbSchema = {
         <p>The other place Fender wrote a real date: a pencil date on the body. It corroborates rather than decides, because bodies sat before being matched to necks, so a body date and a neck date a few months apart is the normal result on an untouched bass.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PB52, "1952-fender-precision-bass-body-date-scaled.jpg")} alt="A penciled body date reading 3-16-53 with the worker's initials above it on an early Fender Precision Bass body" width={1600} />
+            <LicensedImage src={bmeta(PB52, "1952-fender-precision-bass-body-date-scaled.jpg")} alt="A penciled body date reading 3-16-53 with the worker's initials above it on an early Fender Precision Bass body" width={1600} sizes={FENDER_680} />
             <figcaption>Initials and <b>3-16-53</b> in pencil, so this body was prepped in March 1953.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-body-date-scaled.jpg")} alt="A penciled body date on a 1959 Fender Precision Bass body, written in the routing" width={1600} />
+            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-body-date-scaled.jpg")} alt="A penciled body date on a 1959 Fender Precision Bass body, written in the routing" width={1600} sizes={FENDER_680} />
             <figcaption>The same pencil on a 1959, ending in <b>59</b>. Written by hand, so expect it to be faint and sometimes half rubbed away.</figcaption>
           </figure>
         </div>
@@ -659,7 +660,7 @@ const breadcrumbSchema = {
         </table></div>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-serial-number-scaled.jpg")} alt="The stamped serial number on the neck plate of a 1959 Fender Precision Bass" width={1400} />
+            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-serial-number-scaled.jpg")} alt="The stamped serial number on the neck plate of a 1959 Fender Precision Bass" width={1400} sizes={FENDER_680} />
             <figcaption>The neck plate serial on a 1959. One vote among several, and four screws away from being somebody else's.</figcaption>
           </figure>
         </div>
@@ -680,7 +681,7 @@ const breadcrumbSchema = {
         <p>That one runs against the grain. The Precision is usually cast as the plainer of the two basses, the one that got whatever the Jazz Bass got, and on the neck joint it is the Jazz Bass that changed and the Precision that stayed put.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-neck-heel-scaled.jpg")} alt="The neck of a 1959 Fender Precision Bass lifted out of the body, showing the truss rod adjuster screw recessed into the end of the heel" width={1600} />
+            <LicensedImage src={bmeta(PBGG, "1959-fender-precision-bass-neck-heel-scaled.jpg")} alt="The neck of a 1959 Fender Precision Bass lifted out of the body, showing the truss rod adjuster screw recessed into the end of the heel" width={1600} sizes={FENDER_680} />
             <figcaption>The truss rod adjuster, recessed into the end of the heel, here on a 1959. The Precision kept it there through the 1970s, so there is no bullet at the headstock to look for on this model.</figcaption>
           </figure>
         </div>

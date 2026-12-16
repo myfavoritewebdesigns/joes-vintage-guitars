@@ -1,0 +1,12 @@
+---
+import GuildTable from './GuildSerialTable.astro';
+import type {GuildSerialTable} from '../data/guild-serial-data';
+interface Props {id:string;label:string;title:string;table:GuildSerialTable;}
+const {id,label,title,table}=Astro.props;
+---
+<h3 id={id}>{title}</h3>
+<details class="gu-chart-fold" open><summary>{`${label} Chart, ${table.rows.length} Models`}</summary><GuildTable {...table} caption={title} filterable anchor={id} label={label}/></details>
+<script is:inline>
+ // Six long charts would bury the rest of the page on a phone, so they start folded there.
+ if(matchMedia('(max-width:640px)').matches)document.currentScript.previousElementSibling.open=false;
+</script>

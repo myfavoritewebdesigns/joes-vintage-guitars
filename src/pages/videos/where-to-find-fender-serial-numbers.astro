@@ -132,7 +132,7 @@ const nextSteps: [string, string, string][] = [
 // ---- Schema ----
 // First built 2026-11-13. Update DATE_MODIFIED with any content change.
 const DATE_PUBLISHED = "2026-11-13";
-const DATE_MODIFIED = "2026-11-16";
+const DATE_MODIFIED = "2026-12-10";
 // What the video is about, tied to Wikipedia so the subjects are unambiguous.
 const ABOUT = [
   { "@type": "Product", name: "Fender Jaguar", brand: { "@type": "Brand", name: "Fender" }, sameAs: "https://en.wikipedia.org/wiki/Fender_Jaguar" },
@@ -325,6 +325,7 @@ const breadcrumbSchema = {
             <li><a href={href}><span class="cname">{name}</span><span class="cwhat">{what}</span></a></li>
           ))}
         </ul>
+        <p>More video: <a href="/videos/buy-that-guitar-podcast-joe-dampt/">my episode of Vintage Guitar magazine's Buy That Guitar podcast</a>, where host Ram Tuli and I talk about appraisals, fakes, and Fender custom colors.</p>
       </div>
     </section>
 

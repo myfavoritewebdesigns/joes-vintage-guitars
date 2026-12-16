@@ -1,4 +1,5 @@
 ---
+import { FENDER_680, FENDER_500, FENDER_MEASURE } from "../components/fender-photo-sizes";
 /**
  * Fender neck dates spoke, CONDENSED REBUILD.
  *
@@ -219,7 +220,7 @@ const breadcrumbSchema = {
           <span>Joe Dampt</span><span>12 years buying vintage Fenders full-time</span><span>10,000+ appraised</span>
         </div>
         <figure class="sfig herofig">
-          <LicensedImage src={meta("1959-fender-jazzmaster-neck-heel.jpg")} alt="The neck heel of a 1959 Fender Jazzmaster with a pencil date reading 1-59 for January 1959, the neck lifted out of the body" width={1600} loading="eager" />
+          <LicensedImage src={meta("1959-fender-jazzmaster-neck-heel.jpg")} alt="The neck heel of a 1959 Fender Jazzmaster with a pencil date reading 1-59 for January 1959, the neck lifted out of the body" width={1600} loading="eager" sizes={FENDER_MEASURE} />
           <figcaption>The neck heel of a 1959 Fender Jazzmaster, penciled 1-59 for January 1959. The neck is lifted out of the body to reach it.</figcaption>
         </figure>
       </div>
@@ -281,7 +282,7 @@ const breadcrumbSchema = {
         </table></div>
         <p class="secintro">So 5-57 reads as May 1957. That is the whole method for a penciled neck. The only trap is a faint or half-erased pencil mark, which is why a raking-light photo beats a quick glance in the pocket.</p>
         <div class="figrow single">
-          <figure class="sfig"><LicensedImage src={meta("fender-neck-heel-pencil-date-decoder.jpg")} alt="A Fender neck heel with a pencil date marking in month-year format" width={1280} /><figcaption>A penciled neck heel date. Month first, then the year.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-neck-heel-pencil-date-decoder.jpg")} alt="A Fender neck heel with a pencil date marking in month-year format" width={1280} sizes={FENDER_680} /><figcaption>A penciled neck heel date. Month first, then the year.</figcaption></figure>
         </div>
 
         <h3 id="early-day">Early 1950s Necks Often Carry The Day As Well</h3>
@@ -307,7 +308,7 @@ const breadcrumbSchema = {
         </table></div>
         <p class="secintro"><b>Worked example.</b> 13JAN66B reads as January 1966 on a standard B-width neck. Ignore the model code for dating; the month and the year are what you are after, and the letter is just the nut width. Here is the stamp broken down:</p>
         <div class="figrow single">
-          <figure class="sfig"><LicensedImage src={meta("fender-neck-heel-ink-stamp-decoder-scaled-1.jpg")} alt="A Fender neck heel ink stamp decoder showing the model code, month, year, and neck width" width={1280} /><figcaption>The ink stamp broken down: a model code, then the month, the year, and a final letter for neck width.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-neck-heel-ink-stamp-decoder-scaled-1.jpg")} alt="A Fender neck heel ink stamp decoder showing the model code, month, year, and neck width" width={1280} sizes={FENDER_680} /><figcaption>The ink stamp broken down: a model code, then the month, the year, and a final letter for neck width.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>The letter is a spec, not a date.</b> That final letter is the nut width: A narrow, B standard, C wide, D extra wide. It won't date the neck, but it is a quick way to confirm the neck matches the guitar it is bolted to.</p>
@@ -325,7 +326,7 @@ const breadcrumbSchema = {
         <p>Starting in 1969, CBS Fender added a new neck stamp in green ink, a run of six to eight digits. For a few years it ran alongside the old month-year stamp, so a Fender from 1969 to 1971 might carry the plain date, the green code, or neither. A neck has one or the other, not both.</p>
         <p>The green code reads from the outside in: the first two digits are the model, the next few are a batch number, then a digit or two for the month, one digit for the year, and a letter for the neck width. A Stratocaster starts with 22. For example, 22 384 10 9 B is a Strat, batch 384, October, 1969, standard width.</p>
         <div class="figrow single portrait">
-          <figure class="sfig"><LicensedImage src={meta("1969-fender-neck-heel.jpg")} alt="A green ink neck stamp reading 22 447 1198 on a 1969 Fender Stratocaster neck heel" width={1000} /><figcaption>A green stamp on a 1969 Stratocaster neck. It starts with 22, the Stratocaster code.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1969-fender-neck-heel.jpg")} alt="A green ink neck stamp reading 22 447 1198 on a 1969 Fender Stratocaster neck heel" width={1000} sizes={FENDER_500} /><figcaption>A green stamp on a 1969 Stratocaster neck. It starts with 22, the Stratocaster code.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>Green codes are the cryptic ones.</b> They are harder to read than the clear month-year stamps, they wear off easily, and the data behind them is still being pieced together. If a green code is faint or does not add up, lean on the pot codes to pin the year.</p>
@@ -364,7 +365,7 @@ const breadcrumbSchema = {
         <p>Either way, a reissue date does not prove a guitar is pre-CBS.</p>
         <p>The giveaway is in the detail. A reissue date often includes the day, not just the month and year, and the rest of the guitar, the serial number, the pot codes, and the hardware, will point to the 1980s or later. Read the heel date, then confirm the era with everything else.</p>
         <div class="figrow single">
-          <figure class="sfig"><LicensedImage src={meta("1986-fender-avri-strat-pencil-neck-heel.jpg")} alt="The neck heel of a 1986 Fender American Vintage Reissue Stratocaster with a pencil date reading 4-24-86" width={1280} /><figcaption>A 1986 American Vintage Reissue Stratocaster, penciled 4-24-86 for April 24, 1986. Pencil had been the reissue method since the series launched in 1982, and carried on past the move to Corona.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1986-fender-avri-strat-pencil-neck-heel.jpg")} alt="The neck heel of a 1986 Fender American Vintage Reissue Stratocaster with a pencil date reading 4-24-86" width={1280} sizes={FENDER_680} /><figcaption>A 1986 American Vintage Reissue Stratocaster, penciled 4-24-86 for April 24, 1986. Pencil had been the reissue method since the series launched in 1982, and carried on past the move to Corona.</figcaption></figure>
         </div>
       </div>
     </section>

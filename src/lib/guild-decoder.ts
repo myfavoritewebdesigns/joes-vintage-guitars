@@ -7,7 +7,8 @@ export interface GuildResult {title:string;detail:string;href:string;link:string
  /** True when no chart or code resolves the number, so the factory may need checking. */
  unresolved?:boolean;}
 export interface GuildLookup extends GuildResult {questions:SerialQuestion[];}
-const charts='/guild-model-prefix-serial-number-charts/';
+const hub='/guild-serial-number-lookup/';
+const charts=hub+'#model-charts',charts1965=hub+'#models-1965';
 const result=(title:string,detail:string,href=charts,link='Open The Model Serial Charts'):GuildResult=>({title,detail,href,link});
 const unresolved=(...args:Parameters<typeof result>):GuildResult=>({...result(...args),unresolved:true});
 const normModel=(s:string)=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -53,12 +54,12 @@ export function decodeGuild(raw:string,mode:GuildMode='auto',model=''):GuildResu
   if(n>8300&&n<=12035)return result('Approximately 1959','Guild lists 12035 as its approximate last 1959 serial. This estimate uses the surrounding early records and must be checked against the instrument.','/guild-serial-number-lookup/#part1','Read The Early Serial Chart');
   const numeric=[...generalRanges.rows.slice(0,5),...westerly1970.rows].find(r=>n>=Number(r[1])&&n<=parseInt(r[2],10));
   if(numeric)return result(numeric[0],`Matches the published U.S. numeric range ${numeric[1]} to ${numeric[2]}. This is a sequence number, not a date encoded in the digits. Confirm that the guitar belongs to this vintage system.`,'/guild-serial-number-lookup/#'+(Number(numeric[0])<1970?'part1':'part2'),'View The Matching Numeric Chart');
-  if(n>=38637&&n<=46695)return result('1965 To 1969 Needs A Model Check','Guild publishes incomplete numeric records for this transition. It does not supply first-number ranges that justify an exact year for this number. Compare the model-specific chart and physical features.',charts+'#models-1965','Open The 1965 To 1969 Model Chart');
+  if(n>=38637&&n<=46695)return result('1965 To 1969 Needs A Model Check','Guild publishes incomplete numeric records for this transition. It does not supply first-number ranges that justify an exact year for this number. Compare the model-specific chart and physical features.',charts1965,'Open The 1965 To 1969 Model Chart');
   return unresolved('No Supported Numeric Match','The published vintage numeric sequence does not resolve this number. Don’t force a later or imported serial into an early U.S. chart.','/guild-factory-eras/','Identify The Factory Era');
  }
  const matches=chartMatches(serial,model);
- if(matches.length===1)return result(`${matches[0].year} Chart Match`,`${serial} falls in the ${matches[0].model} row of the 1965 to 1969 chart. Confirm that model before accepting the date; prefixes can recur in other Guild periods.`,charts+'#models-1965','Compare The Model Row');
- if(matches.length>1)return result('More Than One Model Match',matches.map(m=>`${m.model}: ${m.year}`).join('; ')+'. Pick the model below if it is printed on the label, or compare photos before narrowing the date.',charts+'#models-1965','Compare The Reused Prefix');
+ if(matches.length===1)return result(`${matches[0].year} Chart Match`,`${serial} falls in the ${matches[0].model} row of the 1965 to 1969 chart. Confirm that model before accepting the date; prefixes can recur in other Guild periods.`,charts1965,'Compare The Model Row');
+ if(matches.length>1)return result('More Than One Model Match',matches.map(m=>`${m.model}: ${m.year}`).join('; ')+'. Pick the model below if it is printed on the label, or compare photos before narrowing the date.',charts1965,'Compare The Reused Prefix');
  if(!/^[A-Z]+\d+$/.test(serial))return unresolved('Unmatched Serial Format','The complete entry does not match a supported format. Check for a trailing letter, a hidden prefix or a transcription error.','/guild-labels-and-serial-number-locations/','Check Your Serial Photograph');
  return unresolved('Use The Model Prefix Charts','This tool cannot assign an exact year from this prefix alone. The 1979 to 1994 records often list only annual endpoints. Search the full model and prefix, preserving gaps and resets. C-prefixed numbers may also need Corona context. If the guitar is a later model or import, use the factory guide.',charts,'Search The Model Prefix Charts');
 }
