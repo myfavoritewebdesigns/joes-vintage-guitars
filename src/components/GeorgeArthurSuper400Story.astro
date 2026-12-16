@@ -23,6 +23,9 @@ const WIDE = "(max-width: 1283px) 92vw, 1180px";
 const SCRAP3 = "(max-width: 600px) 88vw, (max-width: 900px) calc(44vw - 8px), (max-width: 1340px) calc(29.33vw - 11px), 382px";
 const SCRAP2 = "(max-width: 600px) 88vw, (max-width: 1340px) calc(44vw - 8px), 582px";
 const ASIDE = "(max-width: 700px) 62vw, 300px";
+// Two sizes per photo, not the generated eight. This page has 55 photos and the deploy
+// has a file limit, so every extra size counts. 640 covers a standard screen, 1200 a sharp one.
+const TWO = [640, 1200];
 
 type Shot = { name: string; alt: string; caption: string };
 
@@ -138,7 +141,7 @@ const youtube = socials.find((s) => s.id === "youtube")?.href;
       <div class="gas-actions"><a class="gas-button" href="#story">Read The Story</a><a class="gas-button gas-button-alt" href="#recordings">Hear The Recordings</a></div>
     </div>
     <figure class="gas-hero-photo">
-      <LicensedImage emitSchema={false} src={img("george-arthur-color-portrait-gibson-super-400-leather-cover")} alt="George Arthur in a dark jacket and white turtleneck playing his Gibson Super 400 in its tooled leather cover" width={1600} loading="eager" fetchpriority="high" sizes={STORY_HERO} />
+      <LicensedImage emitSchema={false} src={img("george-arthur-color-portrait-gibson-super-400-leather-cover")} alt="George Arthur in a dark jacket and white turtleneck playing his Gibson Super 400 in its tooled leather cover" width={1600} widths={[800, 1600]} loading="eager" fetchpriority="high" sizes={STORY_HERO} />
     </figure>
   </section>
 
@@ -152,7 +155,7 @@ const youtube = socials.find((s) => s.id === "youtube")?.href;
 
     <h2>The Guitar He Called Mr. Gibson</h2>
     <figure class="gas-aside">
-      <LicensedImage src={img("1947-gibson-super-400-label-a-1210")} alt="Oval Gibson label inside the guitar reading Style S-400, Number A-1210, Gibson Inc., Kalamazoo, Mich." width={640} loading="lazy" decoding="async" sizes={ASIDE} />
+      <LicensedImage src={img("1947-gibson-super-400-label-a-1210")} alt="Oval Gibson label inside the guitar reading Style S-400, Number A-1210, Gibson Inc., Kalamazoo, Mich." width={640} widths={[640]} loading="lazy" decoding="async" sizes={ASIDE} />
       <figcaption>The label: Style S-400, number A-1210.</figcaption>
     </figure>
     <p>The label inside reads Style S-400, number A-1210. From the family's photos, it looks like George started out on an Epiphone Deluxe and traded it in for a Gibson Super 300. Dan told me he later traded that guitar for this Super 400, and that the tooled leather cover came with it.</p>
@@ -160,26 +163,26 @@ const youtube = socials.find((s) => s.id === "youtube")?.href;
     <p>A Marion newspaper story written when George retired says his favorite guitar was a 35-year-old Gibson that he'd played when he was with the Pee Wee King band. The family dates his retirement to 1982, and 35 years before 1982 is 1947. He told the reporter he'd laid his two guitars to rest, though he might still play them around the house “for my own amazement.”</p>
 
     <figure class="gas-wide">
-      <LicensedImage src={img("1947-gibson-super-400-in-case-with-leather-cover")} alt="The 1947 Gibson Super 400 in its case, sunburst top framed by the tooled leather cover" width={1800} loading="lazy" decoding="async" sizes={WIDE} />
+      <LicensedImage src={img("1947-gibson-super-400-in-case-with-leather-cover")} alt="The 1947 Gibson Super 400 in its case, sunburst top framed by the tooled leather cover" width={1800} widths={[960, 1800]} loading="lazy" decoding="async" sizes={WIDE} />
       <figcaption>Mr. Gibson in the case, with the leather cover on.</figcaption>
     </figure>
 
     <div class="gas-scrap gas-scrap-2">
-      {guitarPair.map((s) => <figure><LicensedImage src={img(s.name)} alt={s.alt} width={1200} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>{s.caption}</figcaption></figure>)}
+      {guitarPair.map((s) => <figure><LicensedImage src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>{s.caption}</figcaption></figure>)}
     </div>
     <div class="gas-scrap">
-      {guitarTrio.map((s) => <figure><LicensedImage src={img(s.name)} alt={s.alt} width={900} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+      {guitarTrio.map((s) => <figure><LicensedImage src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
     </div>
     <div class="gas-scrap gas-scrap-2">
-      <figure><LicensedImage emitSchema={false} src={img("george-arthur-on-set-with-guitar")} alt="George Arthur in a western hat and shirt holding the Gibson Super 400 in its tooled leather cover, seated beside another man" width={1200} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>George, at right, with the Super 400 in its leather cover.</figcaption></figure>
-      <figure><LicensedImage src={img("1947-gibson-leather-cover-back-in-case")} alt="The back of the tooled leather guitar cover resting in the case" width={1200} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>The back of the cover.</figcaption></figure>
+      <figure><LicensedImage emitSchema={false} src={img("george-arthur-on-set-with-guitar")} alt="George Arthur in a western hat and shirt holding the Gibson Super 400 in its tooled leather cover, seated beside another man" width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>George, at right, with the Super 400 in its leather cover.</figcaption></figure>
+      <figure><LicensedImage src={img("1947-gibson-leather-cover-back-in-case")} alt="The back of the tooled leather guitar cover resting in the case" width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>The back of the cover.</figcaption></figure>
     </div>
 
     <h2>A Coal Miner's Son From Southern Illinois</h2>
     <p>A WLW publicity clipping in the scrapbook says George was born in 1919 in Harco, Illinois, and learned to sing and play by working dances with the neighborhood kids. A later radio station profile calls him a native of nearby Harrisburg and the son of a coal miner.</p>
     <p>The family's history says he started on guitar very young, played dances with neighborhood bands and signed his first radio contract in 1937 at WDZ in Tuscola, Illinois. The WLW clipping tells it a little differently: a first contract in Harrisburg in 1937, then the move to WDZ three years later. Either way, he was on the WDZ payroll by the fall of 1941. His pay stub is still in the scrapbook.</p>
     <div class="gas-scrap">
-      {early.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={900} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+      {early.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
     </div>
 
     <h2>Indianapolis, Chicago And A Rainy Day</h2>
@@ -187,21 +190,21 @@ const youtube = socials.find((s) => s.id === "youtube")?.href;
     <p>The family passed along one story from Chicago. It was pouring rain, and a man walked into the station and asked the manager if he needed a guitar player. The manager said they already had one. The man sat down anyway and played with George for a while. George said it was Chet Atkins.</p>
     <p>There's a signed publicity photo in the scrapbook that goes with that story. It's the last one in this set.</p>
     <div class="gas-scrap gas-scrap-2">
-      {indy.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>{s.caption}</figcaption></figure>)}
+      {indy.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>{s.caption}</figcaption></figure>)}
     </div>
 
     <h2>Judy And Jen, The Harmony Twins</h2>
     <p>George's wife Judy had a radio career of her own. She and her sister Jen sang as Judy and Jen, billed as the Harmony Twins and sometimes the Harmony Sisters. As the family puts it, “They were sisters but not really twins.”</p>
     <p>The clippings fill in the rest. Judy and Jen Herrell were born a year apart in Beaver Dam, Kentucky, started singing together in high school in East St. Louis, Illinois and had a contract with WEW in St. Louis by 1941. WIBC in Indianapolis signed them in 1942.</p>
     <div class="gas-scrap">
-      {sisters.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={900} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+      {sisters.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
     </div>
 
     <h2>The Hoosier Hop</h2>
     <p>In 1944 the sisters went to Fort Wayne, Indiana to join the Hoosier Hop, a barn dance show on WOWO that went out over the network. George was there too, singing and playing guitar with the Blackhawk Valley Boys. A flyer in the scrapbook bills the show as coast to coast on ABC every Monday night over 165 stations.</p>
     <p>That's where George met Judy. The WLW clipping says he married her, left the quartet and joined the sisters' act. The family's history gives the year as 1945. From then on they worked as a trio, with George still doing solo spots.</p>
     <div class="gas-scrap">
-      {hop.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={900} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+      {hop.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
     </div>
 
     <h2>Yankton, Richmond, Cincinnati And Louisville</h2>
@@ -210,7 +213,7 @@ const youtube = socials.find((s) => s.id === "youtube")?.href;
     <p>A Marion profile says George spent three years at WLW, then went to Louisville for a long engagement with Pee Wee King. After that came the WLS National Barn Dance in Chicago, and then Charlie Gore and the Hoedowners on the Indiana Hoe Down at WFBM in Indianapolis. The family's list of people he played with includes Grandpa Jones, Pee Wee King, Bill Haley, Hoagy Carmichael, Sunshine Sue, and Olsen and Johnson.</p>
     <p>By then George and Judy had two boys, David and Dan. The family's history says it plainly: they were on the road with the kids for a little while, “but it was kinda hard.”</p>
     <div class="gas-scrap">
-      {road.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={900} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+      {road.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
     </div>
 
     <h2>Marion, Indiana And The George Arthur Show</h2>
@@ -220,7 +223,7 @@ const youtube = socials.find((s) => s.id === "youtube")?.href;
     <p>He also kept playing out. The scrapbook has ads for dances with The George Arthur Show at the American Legion, and one for a trio called The Country Gentlemen at the VFW in Gas City.</p>
     <p>George retired from General Motors and WBAT in 1982, after 25 years. He and Judy moved to Florida. The family closes their history this way: “Dad and Mom are both missed and loved every day and forever.”</p>
     <div class="gas-scrap">
-      {marion.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={900} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+      {marion.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
     </div>
   </div>
 
