@@ -138,7 +138,7 @@ const youtube = socials.find((s) => s.id === "youtube")?.href;
       <h1>George Arthur And <span>Mr. Gibson</span></h1>
       <p class="gas-dek">For 25 years he woke up Marion, Indiana on WBAT with a 1947 Gibson Super 400 he called Mr. Gibson. His family sent me the photos, the story and the recordings. Here's all of it.</p>
       <div class="gas-meta"><span>Marion, Indiana</span><span>1947 Gibson Super 400</span><span>15 Recordings</span></div>
-      <div class="gas-actions"><a class="gas-button" href="#story">Read The Story</a><a class="gas-button gas-button-alt" href="#recordings">Hear The Recordings</a></div>
+      <div class="gas-actions"><a class="gas-button" href="#story">Read The Story</a>{video && <a class="gas-button gas-button-alt" href="#video">Watch The Video</a>}<a class="gas-button gas-button-alt" href="#recordings">Hear The Recordings</a></div>
     </div>
     <figure class="gas-hero-photo">
       <LicensedImage emitSchema={false} src={img("george-arthur-color-portrait-gibson-super-400-leather-cover")} alt="George Arthur in a dark jacket and white turtleneck playing his Gibson Super 400 in its tooled leather cover" width={1600} widths={[800, 1600]} loading="eager" fetchpriority="high" sizes={STORY_HERO} />
