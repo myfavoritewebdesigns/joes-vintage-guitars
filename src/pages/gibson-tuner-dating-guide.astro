@@ -13,6 +13,7 @@ import doubleRingButtons from '../assets/tuners/gibson-double-ring-kluson-button
 import wafflebackTuners from '../assets/tuners/1972-gibson-sg-custom-waffleback-klusons.jpg';
 import sealfastTuners from '../assets/tuners/gibson-kluson-sealfast-tuners.jpg';
 import groverTuners from '../assets/tuners/1959-gibson-es-355-grover-rotomatics.jpg';
+import groverAcousticTuners from '../assets/tuners/mid-1970s-gibson-acoustic-grover-usa-tuners.jpg';
 import flipOutTuners from '../assets/blog/norlin-les-paul-custom-year-guide/1983-gibson-les-paul-custom-flip-out-tuners.jpg';
 
 const title = 'Gibson Tuner Dating Guide: Kluson, Grover And More';
@@ -117,7 +118,7 @@ const schema = {
     {
       '@type': 'Article', '@id': `${canonical}#article`, headline: title, description, mainEntityOfPage: canonical,
       author: { '@type': 'Person', '@id': 'https://www.joesvintageguitarsaz.com/about-me/#person', name: 'Joe Dampt', url: 'https://www.joesvintageguitarsaz.com/about-me/' },
-      publisher: { '@type': 'Organization', name: 'Joe’s Vintage Guitars', url: 'https://www.joesvintageguitarsaz.com/' },
+      publisher: { '@id': 'https://www.joesvintageguitarsaz.com/' },
       image: shareImageUrl,
       datePublished: '2026-09-09',
       dateModified: '2026-12-01',
@@ -294,6 +295,17 @@ const schema = {
           <h2>Gibson Tuners After The Mid-1970s</h2>
           <p>There isn’t one factory-wide tuner timeline for late-1970s and early-1980s Gibsons. Gibson used model-dependent combinations of Gibson-branded enclosed tuners supplied by Schaller, Grover Rotomatics and remaining Kluson-style units. Some Gibson-branded Schallers have a flower or leaf motif, while other enclosed versions use a plainer casing.</p>
           <p>Read the maker mark, country stamp, mounting screw position, bushing and footprint before assigning a date. Reverse Firebirds are another separate family: the 1963 to 1965 reverse models used rear-projecting planetary banjo-style tuners, while the later non-reverse guitars used conventional tuners. See the <a href="https://www.joesvintageguitarsaz.com/post/gibson-firebird-history-authentication-value/">Gibson Firebird guide</a> for that model-specific construction.</p>
+          <article class="tuner-era tuner-era--portrait" id="grover-acoustic-tuners">
+            <TunerPhoto src={groverAcousticTuners} id="grover-acoustic-tuners-photo" title="Mid-1970s: Grover Tuners On Gibson Acoustics" alt="Six individual Grover tuners with ribbed rectangular covers stamped GROVER USA on the back of a mid-1970s Gibson acoustic headstock, with a Veneman Music Company dealer sticker below" caption="Grover tuners on a mid-1970s Gibson acoustic. Each ribbed rectangular cover is stamped GROVER over USA. The sticker below them is from the dealer that sold the guitar." sizes={ERA_NARROW} />
+            <div class="tuner-era__copy">
+              <p class="tuner-era__period">Mid-1970s Acoustic Examples</p>
+              <h3>Grover Tuners On Mid-1970s Acoustics</h3>
+              <p>Gibson used these Grover tuners on some acoustic models in the mid-1970s. They are six separate tuners with a ribbed rectangular cover, so from a distance they can pass for Klusons or Gibson Deluxe tuners. The stamp settles it: each cover reads GROVER over USA.</p>
+              <h4>Grover Acoustic Identification Clues</h4>
+              <ul><li>GROVER over USA on the cover</li><li>Ribbed rectangular cover</li><li>Six separate tuners, not strips</li></ul>
+              <p class="tuner-era__note"><strong>Dating limit:</strong> These tuners support a mid-1970s date on an acoustic, but only some models got them. Check the serial number and the rest of the guitar too.</p>
+            </div>
+          </article>
           <article class="tuner-era tuner-era--portrait" id="flip-out-tuners">
             <TunerPhoto src={flipOutTuners} id="flip-out-tuners-photo" title="Early 1980s: Flip-Out Crank Tuners" alt="Three gold flip-out crank tuners with their winding levers open on the headstock of a 1983 Gibson Les Paul Custom" caption="Flip-out crank tuners on a 1983 Les Paul Custom with the winding levers open. Each lever turns on a small pin near the edge of the metal button." sizes={ERA_NARROW} />
             <div class="tuner-era__copy">

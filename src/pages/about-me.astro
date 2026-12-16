@@ -25,7 +25,13 @@ const profileSchema = {
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "Arizona State University",
-      degree: "Bachelor's in Business Entrepreneurship",
+    },
+    // schema.org has no `degree` property; the degree is a credential the university awarded.
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      credentialCategory: "degree",
+      name: "Bachelor's in Business Entrepreneurship",
+      recognizedBy: { "@type": "CollegeOrUniversity", name: "Arizona State University" },
     },
     knowsAbout: [
       "Vintage Guitars",
