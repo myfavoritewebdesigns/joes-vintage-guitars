@@ -79,18 +79,25 @@ const resolvedOgImageType =
 // Source: live site JSON-LD #2 (jsonld-2.json in /reference)
 const orgSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  // One business, one node. The former separate LocalBusiness and MusicStore
-  // nodes are folded in here via additionalType so the same entity is not
-  // duplicated across three @ids. aggregateRating was removed on purpose: a
-  // self-placed rating on a LocalBusiness earns no star rich result (those come
-  // from the Google Business Profile) and a self-serving / cross-source number
-  // risks a "spammy structured markup" manual action. openingHoursSpecification
-  // (a 24/7 claim) was removed: this is a one-person, by-appointment business.
-  additionalType: ["LocalBusiness", "MusicStore"],
+  // One business, one node (2026-06-12), now typed MusicStore (2026-11-30).
+  // MusicStore is a LocalBusiness subtype, so it carries the local business
+  // meaning on its own. ProfessionalService was dropped because schema.org
+  // deprecated it as a business type, and additionalType was dropped because
+  // Google's local business guide says it does not read it (types go in @type).
+  // openingHoursSpecification stays out: this is a by-appointment business.
+  "@type": "MusicStore",
   "@id": `${SITE_URL}/`,
   url: `${SITE_URL}/`,
-  sameAs: socialSameAs,
+  // The Google Business Profile (short link and Maps CID) plus every social
+  // profile the footer links to.
+  sameAs: [...socialSameAs, "https://g.page/joesvintageguitars", `https://www.google.com/maps?cid=${contact.mapCid}`],
+  slogan: "We Buy Guitars!",
+  // What Joe buys, so "sell your guitar" pages read as a buyer, not a sale.
+  seeks: [
+    { "@type": "Demand", itemOffered: { "@type": "Product", name: "Vintage guitars" } },
+    { "@type": "Demand", itemOffered: { "@type": "Product", name: "Vintage amplifiers and effects" } },
+    { "@type": "Demand", itemOffered: { "@type": "Product", name: "Guitar collections" } },
+  ],
   // ImageObject with real dimensions satisfies Google's Article publisher-logo
   // guidance for every post from one edit. The file is the live site's logo,
   // downloaded to the exact path this URL always pointed at.
@@ -113,7 +120,9 @@ const orgSchema = {
     creator: { "@id": `${SITE_URL}/about-me/#person` },
   },
   image: `${SITE_URL}/images/joes-vintage-guitars-logo.jpg`,
-  name: SITE_NAME,
+  // The name on the Google Business Profile. The tagline is the slogan above.
+  name: LEGAL_NAME,
+  alternateName: SITE_NAME,
   legalName: LEGAL_NAME,
   description:
     "Joe's Vintage Guitars specializes in purchasing and collecting vintage guitars and other stringed instruments. With years of expertise, Joe Dampt offers top cash for renowned brands like Fender and Gibson.",
