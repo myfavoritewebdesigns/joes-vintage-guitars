@@ -217,6 +217,8 @@ Stored in `~/.claude/projects/C--Users-noahj/memory/feedback_jvg_design_preferen
 
 ## Decision log
 
+- **2026-12-16, Every content photo licensed from the shared layout (preview, merge needs Josh's yes):** A live crawl on December 16 found 1,408 of 4,096 content photos (on 155 of 476 pages) with no licensed `ImageObject`, mostly `/post/` guides, the home page and the Gibson serial lookup. Cause: licensing was opt-in per template (`<LicensedImage>`, `ValueGuidePhotos`, `LicensedMarkdownPhotos`, `buildImageGraph`), and most posts render `<Content />` bare. Fix: `Layout.astro` renders the main slot once, finds every content photo inside `<main>` by the shared rule in `src/lib/contentPhotoRule.mjs`, and emits a permissive node for any photo that has none, so new pages are covered without anyone remembering. The body HTML is output unchanged. Separately, 84 posts had license fields on `BlogPosting.image`, whose `url` is the full-size original the page never shows; the license now lives only on the rendered hero's own node and the article image keeps its file. `pnpm run audit:image-license` now checks every built page (both directions: photo without node, node without photo) and runs in `verify` and the `check-copy` GitHub check. A third-party photo opts out with `data-license="none"`. Sitewide template change with no visible change, so it ships in a week of its own (`_shared/rules/live-site-release.md`).
+
 - **2026-12-15, George Arthur Super 400 story (published 2026-12-16):** Joe asked for a page that describes his George Arthur video, tells George's story with lots of photos and hosts all of the audio that did not fit in the video. Built as a Museum & Original Owners post at `/post/george-arthur-1947-gibson-super-400/` with the custom component `GeorgeArthurSuper400Story.astro`. The 15 recordings are the family's original MP3s (about 109 MB, 83 minutes), served as static files from `public/audio/george-arthur/` with native `<audio preload="none">` players and an `/audio/*` cache rule in `public/_headers`. This is the first audio hosted on the site. The 47 scrapbook photos and clippings are the family's, so they render through the image pipeline with `emitSchema={false}` and `heroImageLicensed: false`; only Joe's eight stills (frames from his own footage) carry the image license. Scrapbook shots are cropped to the print where a neighbouring page intruded, never resized. Facts come from the family's written history, the scrapbook clippings and the guitar itself, and the copy says which. The full video embeds through the post's `video` frontmatter once it has a YouTube ID; until then the page says the video is coming and links to the channel. Joe approved the preview and said to publish on 2026-12-16, before the video was on YouTube; add the `video` frontmatter when it is up. The page sends two image sizes per photo through the new optional `widths` prop on `LicensedImage`: with the default eight sizes the build came to 20,292 files and the Cloudflare preview failed, and with two it is 19,962. The site is now within about 40 files of the 20,000-file limit.
 
 - **2026-12-03, Gibson serial lookup redesign (published, PR #337):** Joe approved putting the redesigned `/how-to-read-gibson-serial-numbers/` live on December 3, ahead of the planned post-December-core-update merge. The URL did not move. Type-first lookup with photo questions, 12 real-serial format cards, the 1966 vs 1969 ES-335 worked example, the parts cross-check hub, a 17-row quick reference closed in a `<details>` under the format cards, 22 open FAQ answers and 62 photos. Joe’s rulings in this PR: A06875 on a label = 1951; a CS-prefix Custom Shop serial has five or six digits after CS, and regular production has no 7-digit serials; no Epiphone paragraphs and no trailing-A format on this page; the lede is Joe’s own words, so don’t re-polish it. Merging main brought in PR #356’s A006875 fix: decoder.js keeps this branch’s decodeLetterStamp and pressedANoUsa (same results), and special-formats.js keeps the wood-usa A + six digits pass-through. Dates on this page and the Gibson hardware guide set to December 3.
@@ -941,6 +943,13 @@ The permissive terms live at `/photo-license/`, linked from the footer legal row
   was previously COPYRIGHT-ONLY with no `license`/`acquireLicensePage`; see Decision
   log.)
 
+**The layout covers every page (2026-12-16).** `Layout.astro` reads the rendered `<main>` and
+emits a licensed `ImageObject` for every content photo that does not already have one, using the
+rule in `src/lib/contentPhotoRule.mjs` (raster on our domain, real alt text, not aria-hidden or
+role=presentation, not the brand mark). A new page needs nothing extra. To keep a photo Joe did
+not shoot out of it, put `data-license="none"` on the `<img>` or a wrapper. The helpers below
+still work and are not duplicated.
+
 **Use the helpers, not hand-authored nodes:**
 - `<LicensedImage>` (`src/components/primitives/LicensedImage.astro`) — wraps an
   optimized image AND emits its matching `ImageObject` inline. **Use this for any
@@ -952,9 +961,10 @@ The permissive terms live at `/photo-license/`, linked from the footer legal row
   raw `<img>` content photos** served from `public/` via `assetSrc()`: pass
   `{ renderedSrc: assetSrc(...), alt }`. For optimized images it can take
   `{ image, width, alt }`, but prefer `<LicensedImage>` for those.
-- The blog (`src/pages/post/[slug].astro`) spreads the permissive fields straight
-  into the existing `BlogPosting.image` ImageObject (creator reuses the shared
-  `/about-me/#person` `@id`).
+- The blog's `BlogPosting.image` (`src/pages/post/[slug].astro`) is the full-size
+  original for article results and carries NO license fields: the page never
+  renders that file, so a license there pointed at nothing (84 posts, fixed
+  2026-12-16). The rendered hero gets its own licensed node from the layout.
 
 **contentUrl MUST equal the rendered `src` (silent-fail otherwise).** Google
 ignores an `ImageObject` whose `contentUrl` doesn't match a real `<img>` on the
@@ -971,9 +981,10 @@ decorative — it is NOT licensed; sell-fender's `Guitar.png` has real alt text 
 IS licensed.)
 
 **Gate before a page is "done":** Google Rich Results Test "Image metadata" shows
-**0 errors**. Locally, `node scripts/verify-image-license.mjs [slug ...]` checks
-that every licensed `ImageObject.contentUrl` matches a rendered `<img src>` on the
-built page (run `npm run build` first); it must report 0 mismatches.
+**0 errors**. `pnpm run audit:image-license` (after a build; part of `pnpm run
+verify` and the `check-copy` GitHub check) reads every built page and fails on a
+content photo with no licensed node or a licensed node whose `contentUrl` (or
+`url`) matches no rendered `<img src>`. Pass slugs to check only some pages.
 
 ## Things to be careful of
 
