@@ -1,22 +1,51 @@
 // The one rule for "is this <img> a content photo that must carry a license".
 //
-// Shared by the layout (src/layouts/Layout.astro), which emits a permissive
-// ImageObject for every content photo inside <main> that does not already have
-// one, and by scripts/verify-image-license.mjs, which fails the build check when
-// any built page has a content photo without a node or a node without a photo.
-// Keeping both on this file is what stops the two from drifting apart.
+// Shared by src/middleware.ts, which adds a permissive ImageObject for every
+// content photo inside <main> that does not already have one, and by
+// scripts/verify-image-license.mjs, which fails the build check when any built
+// page has a content photo without a node, a node without a photo, or a license
+// on a photo marked as not Joe's. Keeping both on this file stops them drifting.
 //
-// Joe shot every content photo on the site (see CLAUDE.md, Image licensing).
-// What is NOT licensed, per that section:
+// What is NOT licensed (see CLAUDE.md, Image licensing):
 //   - the brand mark (Joe's logo), which carries the restrictive brand terms in
 //     Layout.astro's orgSchema instead;
 //   - decorative images: empty alt, aria-hidden (self or ancestor), role=presentation;
 //   - SVG icons, data URIs, images on another domain;
-//   - anything a page marks with data-license="none" on the <img> or an ancestor
-//     (use this for a third-party or manufacturer photo Joe did not shoot).
+//   - the hero of any post marked `heroImageLicensed: false`, wherever it shows;
+//   - anything marked data-license="none" on the <img> or an ancestor
+//     (`<LicensedImage licensed={false}>` writes it): family, owner, third-party
+//     or manufacturer photos Joe did not take.
+
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 /** Basename stems (the part before Astro's hash) of brand-mark image files. */
 export const BRAND_MARK_STEMS = ["logo-joe-2"];
+
+/**
+ * Stems of hero photos on posts marked `heroImageLicensed: false` (owner and family
+ * photos Joe did not take). Read from the post frontmatter, so the hero stays
+ * unlicensed everywhere it shows: the post, archive and category cards, related posts.
+ */
+function readUnlicensedHeroStems() {
+  const dir = join(process.cwd(), "src", "content", "blog");
+  const stems = new Set();
+  let files = [];
+  try {
+    files = readdirSync(dir).filter((f) => /\.mdx?$/.test(f));
+  } catch {
+    return stems;
+  }
+  for (const f of files) {
+    const text = readFileSync(join(dir, f), "utf8");
+    const front = text.startsWith("---") ? text.slice(3, text.indexOf("\n---", 3)) : "";
+    if (!/^heroImageLicensed:\s*false\s*$/m.test(front)) continue;
+    const hero = front.match(/^heroImage:\s*["']?([^"'\r\n]+)["']?\s*$/m);
+    if (hero) stems.add(fileStem(hero[1]));
+  }
+  return stems;
+}
+export const UNLICENSED_HERO_STEMS = readUnlicensedHeroStems();
 
 const SITE_HOSTS = ["www.joesvintageguitarsaz.com", "joesvintageguitarsaz.com"];
 
@@ -52,8 +81,13 @@ export function isLicensableContentPhoto($, el) {
   if ((img.attr("role") ?? "") === "presentation") return false;
   if (img.closest('[aria-hidden="true"]').length) return false;
   if (img.closest('[data-license="none"]').length) return false;
-  if (BRAND_MARK_STEMS.includes(fileStem(src))) return false;
-  return true;
+  return !isOptedOutFile(src);
+}
+
+/** True for the brand mark and for photos a post marks as not Joe's to license. */
+export function isOptedOutFile(src) {
+  const stem = fileStem(src ?? "");
+  return BRAND_MARK_STEMS.includes(stem) || UNLICENSED_HERO_STEMS.has(stem);
 }
 
 /** Root-relative form of a src or contentUrl, so the two compare exactly. */

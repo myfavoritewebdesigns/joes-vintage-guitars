@@ -6,6 +6,8 @@
 //      contentUrl equals its rendered src.
 //   2. ORPHAN: a licensed ImageObject whose contentUrl equals no rendered
 //      <img src> on the same page (Google ignores it).
+//   3. DENIED: a permissive license on a photo marked as not Joe's to license
+//      (data-license="none", or the hero of a heroImageLicensed: false post).
 // "Content photo" is the shared rule in src/lib/contentPhotoRule.mjs, the same
 // one the layout uses to emit the nodes.
 //
@@ -18,6 +20,7 @@ import { join, relative, sep } from "node:path";
 import { load } from "cheerio";
 import {
   isLicensableContentPhoto,
+  isOptedOutFile,
   licensedImageObjects,
   toPath,
 } from "../src/lib/contentPhotoRule.mjs";
@@ -49,6 +52,7 @@ let photos = 0;
 let nodes = 0;
 let missing = 0;
 let orphans = 0;
+let denied = 0;
 let ldErrors = 0;
 const failing = [];
 
@@ -90,12 +94,23 @@ for (const file of files) {
       lines.push(`MISSING ${src}`);
     }
   });
+  // Photos the page marks as not Joe's to license (data-license="none", or the
+  // hero of a heroImageLicensed: false post) must carry no permissive license.
+  const optedOut = new Set();
+  $("img").each((_, el) => {
+    const src = $(el).attr("src");
+    if (src && ($(el).closest('[data-license="none"]').length || isOptedOutFile(src))) optedOut.add(toPath(src));
+  });
   const nodePaths = new Set();
   for (const n of licensed) {
     const p = toPath(n.contentUrl);
     if (nodePaths.has(p)) continue;
     nodePaths.add(p);
     nodes++;
+    if (optedOut.has(p) || isOptedOutFile(p)) {
+      denied++;
+      lines.push(`DENIED  ${n.contentUrl} (marked as not Joe's to license)`);
+    }
     if (!rendered.has(p) && !rendered.has(n.contentUrl)) {
       orphans++;
       lines.push(`ORPHAN  ${n.contentUrl}`);
@@ -114,7 +129,7 @@ const covered = photos - missing;
 console.log("\n=== Photo license check ===");
 console.log(`pages: ${pages}`);
 console.log(`content photos: ${photos}, licensed: ${covered} (${photos ? ((covered / photos) * 100).toFixed(1) : "100.0"}%), missing: ${missing}`);
-console.log(`licensed nodes (unique per page): ${nodes}, orphan: ${orphans}`);
+console.log(`licensed nodes (unique per page): ${nodes}, orphan: ${orphans}, on photos marked not Joe's: ${denied}`);
 if (ldErrors) console.log(`JSON-LD blocks that did not parse: ${ldErrors}`);
 console.log(`pages failing: ${failing.length}`);
-process.exit(missing === 0 && orphans === 0 && ldErrors === 0 && failing.length === 0 ? 0 : 1);
+process.exit(missing === 0 && orphans === 0 && denied === 0 && ldErrors === 0 && failing.length === 0 ? 0 : 1);

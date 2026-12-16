@@ -1,6 +1,7 @@
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
 import { SITE_URL, imageLicense } from "../config/site";
+import { isOptedOutFile } from "./contentPhotoRule.mjs";
 
 /**
  * Build permissive-license schema.org ImageObject nodes for genuine content
@@ -134,6 +135,8 @@ export async function buildImageGraph(
   for (const input of images) {
     const resolved = await resolveOne(input);
     if (!resolved) continue;
+    // Owner and family photos (a post's heroImageLicensed: false hero) are not Joe's to license.
+    if (isOptedOutFile(resolved.contentUrl)) continue;
     out.push({
       "@type": "ImageObject",
       contentUrl: resolved.contentUrl,

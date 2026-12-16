@@ -1,15 +1,12 @@
 ---
 import "../styles/global.css";
 import "../styles/guide-presentation.css";
-import { load } from "cheerio";
 import guidePresentationPaths from '../data/gap2-presentation-paths.json';
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import FloatingCTAs from "../components/FloatingCTAs.astro";
 import { SITE_URL, SITE_NAME, LEGAL_NAME, contact, socialSameAs, imageLicense } from "../config/site";
 import { pageDates } from "../data/page-dates";
-import { buildImageGraph } from "../lib/imageLicense";
-import { isLicensableContentPhoto, licensedImageObjects, toPath } from "../lib/contentPhotoRule.mjs";
 
 interface Props {
   /** Optional brand-specific buying link for a reference library's footer. */
@@ -238,45 +235,6 @@ const globalSchemaCount = allSchemas.length;
 if (structuredData) {
   if (Array.isArray(structuredData)) allSchemas.push(...structuredData);
   else allSchemas.push(structuredData);
-}
-
-// Give every content photo in <main> a licensed ImageObject.
-// scripts/verify-image-license.mjs uses the same photo rule.
-// Use data-license="none" on a photo or an ancestor to opt it out.
-// The body is rendered ONCE here and that same string is printed in <main>.
-// Do not switch <main> back to <slot />: rendering the slot twice drops every
-// component <script> from the page (Astro emits each script once per page, and
-// the first render uses it up). Tested 2026-12-16; see the Decision log.
-const mainHtml = await Astro.slots.render("default");
-const $ = load(mainHtml, null, false);
-const licensedPaths = new Set(licensedImageObjects(allSchemas).map((image) => toPath(image.contentUrl)));
-
-$('script[type="application/ld+json"]').each((_, script) => {
-  try {
-    const schema: unknown = JSON.parse($(script).text());
-    for (const image of licensedImageObjects([schema])) {
-      licensedPaths.add(toPath(image.contentUrl));
-    }
-  } catch {
-    // Skip malformed JSON-LD when collecting existing licenses.
-  }
-});
-
-const queued: { renderedSrc: string; alt?: string }[] = [];
-$("img").each((_, el) => {
-  if (!isLicensableContentPhoto($, el)) return;
-  const img = $(el);
-  const src = img.attr("src");
-  if (!src) return;
-  const path = toPath(src);
-  if (licensedPaths.has(path)) return;
-  licensedPaths.add(path);
-  queued.push({ renderedSrc: src, alt: img.attr("alt") });
-});
-
-const extraImages = await buildImageGraph(queued);
-if (extraImages.length > 0) {
-  allSchemas.push({ "@context": "https://schema.org", "@graph": extraImages });
 }
 
 // Page dates and author (2026-11-16). Pages listed in src/data/page-dates.ts had no
@@ -562,7 +520,7 @@ if (pageDate) {
     <Header />
 
     <main id="main-content">
-      <Fragment set:html={mainHtml} />
+      <slot />
     </main>
 
     <Footer sellLink={footerSellLink} />

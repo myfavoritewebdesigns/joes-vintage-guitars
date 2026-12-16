@@ -217,7 +217,7 @@ Stored in `~/.claude/projects/C--Users-noahj/memory/feedback_jvg_design_preferen
 
 ## Decision log
 
-- **2026-12-16, Every content photo licensed from the shared layout (preview, merge needs Josh's yes):** A live crawl on December 16 found 1,408 of 4,096 content photos (on 155 of 476 pages) with no licensed `ImageObject`, mostly `/post/` guides, the home page and the Gibson serial lookup. Cause: licensing was opt-in per template (`<LicensedImage>`, `ValueGuidePhotos`, `LicensedMarkdownPhotos`, `buildImageGraph`), and most posts render `<Content />` bare. Fix: `Layout.astro` renders the main slot once, finds every content photo inside `<main>` by the shared rule in `src/lib/contentPhotoRule.mjs`, and emits a permissive node for any photo that has none, so new pages are covered without anyone remembering. The body HTML is output unchanged. Separately, 84 posts had license fields on `BlogPosting.image`, whose `url` is the full-size original the page never shows; the license now lives only on the rendered hero's own node and the article image keeps its file. `pnpm run audit:image-license` now checks every built page (both directions: photo without node, node without photo) and runs in `verify` and the `check-copy` GitHub check. A third-party photo opts out with `data-license="none"`. Sitewide template change with no visible change, so it ships in a week of its own (`_shared/rules/live-site-release.md`).
+- **2026-12-16, Every content photo licensed sitewide by middleware (preview PR 378, merge needs Josh's yes):** A live crawl on December 16 found 1,408 of 4,096 content photos (on 155 of 476 pages) with no licensed `ImageObject`, mostly `/post/` guides, the home page and the Gibson serial lookup. Cause: licensing was opt-in per template (`<LicensedImage>`, `ValueGuidePhotos`, `LicensedMarkdownPhotos`, `buildImageGraph`), and most posts render `<Content />` bare. Fix: `src/middleware.ts` runs once per page at build, reads the finished HTML, finds every content photo inside `<main>` by the shared rule in `src/lib/contentPhotoRule.mjs`, and adds one JSON-LD block to `<head>` for any photo with no license; the body is never changed. Tried first and rejected: rendering the main slot in `Layout.astro` and printing it with `set:html` (a raw-html departure under STANDARD_METHODS), and printing `<slot />` after `Astro.slots.render()`, which rendered the body twice and dropped every component `<script>` from the page (the Fender serial tool, the Gibson shipment lookup, the Martin photo viewer). Separately, 84 posts had license fields on `BlogPosting.image`, whose `url` is the full-size original the page never shows; the license now lives only on the rendered hero. Opt-outs kept: `heroImageLicensed: false` keeps that post's hero unlicensed everywhere it shows (cards included), and `<LicensedImage licensed={false}>` / `data-license="none"` marks family, owner and third-party photos (the George Arthur family photos use it). `LicensedImage` and `buildImageGraph` now also refuse a `heroImageLicensed: false` photo wherever it is reused; this removed six live licenses that wrongly gave Joe's terms to owner photos (Sylvia's daughter and Dennis Hiatt on `/sell-my-gibson-guitar/`, Steve Minnich twice on `/sell-my-martin-guitar/`, Linda Gayle on the Martin 0-18 guide, the 000-21 owner's daughter on the Tempe page). `pnpm run audit:image-license` checks every built page three ways (photo without node, node without photo, license on a photo marked not Joe's) and runs in `verify` and the `check-copy` GitHub check. Sitewide change with no visible change, so it ships in a week of its own (`_shared/rules/live-site-release.md`).
 
 - **2026-12-15, George Arthur Super 400 story (published 2026-12-16):** Joe asked for a page that describes his George Arthur video, tells George's story with lots of photos and hosts all of the audio that did not fit in the video. Built as a Museum & Original Owners post at `/post/george-arthur-1947-gibson-super-400/` with the custom component `GeorgeArthurSuper400Story.astro`. The 15 recordings are the family's original MP3s (about 109 MB, 83 minutes), served as static files from `public/audio/george-arthur/` with native `<audio preload="none">` players and an `/audio/*` cache rule in `public/_headers`. This is the first audio hosted on the site. The 47 scrapbook photos and clippings are the family's, so they render through the image pipeline with `emitSchema={false}` and `heroImageLicensed: false`; only Joe's eight stills (frames from his own footage) carry the image license. Scrapbook shots are cropped to the print where a neighbouring page intruded, never resized. Facts come from the family's written history, the scrapbook clippings and the guitar itself, and the copy says which. The full video embeds through the post's `video` frontmatter once it has a YouTube ID; until then the page says the video is coming and links to the channel. Joe approved the preview and said to publish on 2026-12-16, before the video was on YouTube; add the `video` frontmatter when it is up. The page sends two image sizes per photo through the new optional `widths` prop on `LicensedImage`: with the default eight sizes the build came to 20,292 files and the Cloudflare preview failed, and with two it is 19,962. The site is now within about 40 files of the 20,000-file limit.
 
@@ -919,9 +919,11 @@ When we hit launch prep, run through this list before pointing the production do
 
 ## Image licensing — every new content photo gets a license
 
-Joe Dampt personally shot 100% of the content photos on this site. Each one ships
-as a schema.org `ImageObject` so it qualifies for Google's "Licensable images"
-feature (the GSC "Image metadata" report).
+Joe Dampt shot the content photos on this site, and each one ships as a
+schema.org `ImageObject` so it qualifies for Google's "Licensable images"
+feature (the GSC "Image metadata" report). The exceptions are photos Joe did not
+take (an owner's or family's own photos, third-party or manufacturer images):
+those MUST be marked with one of the opt-outs below, or they get Joe's license.
 
 **Single source of truth: the `imageLicense` constant in `src/config/site.ts`**
 (`photoLicenseUrl`, `brandAssetsUrl`, `creditText`, `creatorName`,
@@ -943,12 +945,14 @@ The permissive terms live at `/photo-license/`, linked from the footer legal row
   was previously COPYRIGHT-ONLY with no `license`/`acquireLicensePage`; see Decision
   log.)
 
-**The layout covers every page (2026-12-16).** `Layout.astro` reads the rendered `<main>` and
-emits a licensed `ImageObject` for every content photo that does not already have one, using the
-rule in `src/lib/contentPhotoRule.mjs` (raster on our domain, real alt text, not aria-hidden or
-role=presentation, not the brand mark). A new page needs nothing extra. To keep a photo Joe did
-not shoot out of it, put `data-license="none"` on the `<img>` or a wrapper. The helpers below
-still work and are not duplicated.
+**Middleware covers every page (2026-12-16).** `src/middleware.ts` reads each built page and
+adds a licensed `ImageObject` for every content photo in `<main>` that does not already have one,
+using the rule in `src/lib/contentPhotoRule.mjs` (raster on our domain, real alt text, not
+aria-hidden or role=presentation, not the brand mark). A new page needs nothing extra. To keep a
+photo Joe did not take out of it: `heroImageLicensed: false` in a post's frontmatter (the hero,
+everywhere it shows), `<LicensedImage licensed={false}>`, or `data-license="none"` on the `<img>`
+or a wrapper. The helpers below still work and are not duplicated. Do not move this back into
+`Layout.astro`: see the Decision log for the two ways that failed.
 
 **Use the helpers, not hand-authored nodes:**
 - `<LicensedImage>` (`src/components/primitives/LicensedImage.astro`) — wraps an
@@ -983,8 +987,8 @@ IS licensed.)
 **Gate before a page is "done":** Google Rich Results Test "Image metadata" shows
 **0 errors**. `pnpm run audit:image-license` (after a build; part of `pnpm run
 verify` and the `check-copy` GitHub check) reads every built page and fails on a
-content photo with no licensed node or a licensed node whose `contentUrl` (or
-`url`) matches no rendered `<img src>`. Pass slugs to check only some pages.
+content photo with no licensed node, a licensed node whose `contentUrl` (or
+`url`) matches no rendered `<img src>`, or a license on a photo marked not Joe's. Pass slugs to check only some pages.
 
 ## Things to be careful of
 
