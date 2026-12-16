@@ -42,6 +42,10 @@ interface Props {
   caption?: string;
   /** Render/intrinsic width; also pins the getImage transform. */
   width?: number;
+  /** Optional explicit srcset widths, in place of the generated set. For photo-heavy
+   *  pages, where each extra width is one more file against the deploy file limit.
+   *  Include the `width` value so the primary src reuses one of them. */
+  widths?: number[];
   height?: number;
   loading?: "eager" | "lazy";
   decoding?: "async" | "sync" | "auto";
@@ -54,7 +58,7 @@ interface Props {
   style?: string;
 }
 
-const { schemaOnly = false, emitSchema = true, src, alt, caption, width, height, loading, decoding, fetchpriority, sizes, class: className, style } = Astro.props;
+const { schemaOnly = false, emitSchema = true, src, alt, caption, width, widths, height, loading, decoding, fetchpriority, sizes, class: className, style } = Astro.props;
 
 // One getImage() call drives BOTH the <img> below and the contentUrl. They share
 // `built.src`, so they cannot diverge.
@@ -62,10 +66,13 @@ const { schemaOnly = false, emitSchema = true, src, alt, caption, width, height,
 // file's own width from the srcset and stop at the breakpoint below it (750 for an 800 pixel
 // file), so the browser gets a smaller copy than the file allows.
 const cappedWidth = width ? Math.min(width, src.width) : undefined;
+// Same cap for an explicit width list, with duplicates dropped.
+const cappedWidths = widths ? [...new Set(widths.map((w) => Math.min(w, src.width)))] : undefined;
 const built = await getImage({
   src,
   layout: "constrained",
   ...(cappedWidth ? { width: cappedWidth } : {}),
+  ...(cappedWidths?.length ? { widths: cappedWidths } : {}),
 });
 
 const contentUrl = `${SITE_URL}${built.src.startsWith("/") ? "" : "/"}${built.src}`;
