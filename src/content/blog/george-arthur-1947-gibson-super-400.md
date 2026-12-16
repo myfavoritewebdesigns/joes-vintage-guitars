@@ -1,7 +1,7 @@
 ---
 title: "George Arthur And Mr. Gibson: The Story Of A 1947 Gibson Super 400"
-pubDate: "2026-12-15T12:00:00-07:00"
-modified: "2026-12-15T12:00:00-07:00"
+pubDate: "2026-12-16T08:00:00-07:00"
+modified: "2026-12-16T08:00:00-07:00"
 excerpt: "George Arthur spent about 40 years on Midwest radio with a 1947 Gibson Super 400 he called Mr. Gibson. His family sent me the photos, the story and 15 of his radio recordings."
 category: "museum-original-owners"
 categoryName: "Museum & Original Owners"
