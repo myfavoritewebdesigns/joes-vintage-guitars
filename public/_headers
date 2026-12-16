@@ -33,6 +33,11 @@
 /fonts/*
   Cache-Control: public, max-age=2592000
 
+# Story recordings (the George Arthur radio recordings). Not content-hashed, so
+# no "immutable": a replaced file must be able to revalidate.
+/audio/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 # Decoder tool scripts: not content-hashed, so keep staleness to an hour.
 /scripts/*
   Cache-Control: public, max-age=3600
