@@ -1,4 +1,5 @@
 ---
+import { SMALL_BODY_BAND } from "./guide-photo-sizes";
 import FAQ from "./FAQ.astro";
 import smallBodyValues from "../data/model-guides/martin-values.json";
 import LicensedImage from "./primitives/LicensedImage.astro";
@@ -80,7 +81,7 @@ const checks = [
   <nav class="mg-toc mg-wrap" aria-label="On this page"><strong>On This Page</strong><div><a href="#models">Martin Models</a><a href="#geometry">0 vs. 00 vs. 000</a><a href="#timeline">Vintage Martin Timeline</a><a href="#woods">Woods and Trim</a><a href="#archive-examples">Archive Guitars</a><a href="#authenticate">Authentication</a><a href="#tuners">Tuners</a><a href="#value">Values</a><a href="#faq">FAQ</a></div></nav>
 
   <section class="mg-section mg-wrap" id="models">
-    <header class="mg-section-head"><span>01</span><div><p>Decode the Stamp</p><h2>The Martin Model Families</h2></div></header>
+    <header class="mg-section-head"><span>1</span><div><p>Decode the Stamp</p><h2>The Martin Model Families</h2></div></header>
     <p class="mg-lead">The number before the hyphen identifies body size. The number after it identifies style, traditionally controlling woods and ornament. The style number began as a price, but became Martin's durable specification language. Not every size and style was offered every year.</p>
     <div class="mg-models">{models.map(([style, names, detail]) => <div class="mg-model"><h3>{style}</h3><code>{names}</code><p>{detail}</p></div>)}</div>
     <p>For the Style 18 family, compare the <a href="/post/martin-0-18-authentication-guide/">0-18 and koa variants</a>, <a href="/post/martin-00-18-authentication-guide/">00-18 and Hawaiian or dealer-branded examples</a>, and <a href="/post/martin-000-18-authentication-guide/">000-18 body and scale transitions</a>.</p>
@@ -88,13 +89,13 @@ const checks = [
   </section>
 
   <section class="mg-photo-band">
-    <figure><LicensedImage src={martin21} alt="1956 Martin 000-21 from the Joe's Vintage Guitars archive" width={800} /><figcaption>1956 000-21 · Rosewood, Modest Trim</figcaption></figure>
+    <figure><LicensedImage src={martin21} alt="1956 Martin 000-21 from the Joe's Vintage Guitars archive" width={800} sizes={SMALL_BODY_BAND} /><figcaption>1956 000-21 · Rosewood, Modest Trim</figcaption></figure>
     <blockquote>Size predicts feel and air volume. Style predicts wood and ornament. <em>Year predicts structure.</em></blockquote>
-    <figure><LicensedImage src={martin18} alt="1960 Martin 000-18 from the Joe's Vintage Guitars archive" width={800} /><figcaption>1960 000-18 · Spruce and Mahogany</figcaption></figure>
+    <figure><LicensedImage src={martin18} alt="1960 Martin 000-18 from the Joe's Vintage Guitars archive" width={800} sizes={SMALL_BODY_BAND} /><figcaption>1960 000-18 · Spruce and Mahogany</figcaption></figure>
   </section>
 
   <section class="mg-section mg-wrap mg-split" id="geometry">
-    <div><header class="mg-section-head"><span>02</span><div><p>Geometry Matters</p><h2>Martin 0 vs. 00 vs. 000: Size and Sound</h2></div></header>
+    <div><header class="mg-section-head"><span>2</span><div><p>Geometry Matters</p><h2>Martin 0 vs. 00 vs. 000: Size and Sound</h2></div></header>
       <div class="mg-sizes"><div><b>0 · Concert</b><strong>About 13 1/2 in.</strong><p>Fast, focused attack and surprising depth for its width.</p></div><div><b>00 · Grand Concert</b><strong>About 14 1/8 in.</strong><p>The balanced middle ground, especially loved in 12-fret form.</p></div><div><b>000 · Auditorium</b><strong>About 15 in.</strong><p>More top area, bass reach, and headroom. The 14-fret outline is shared with the OM.</p></div></div>
       <h3 class="mg-table-title" id="martin-dimensions-title">Typical Martin 0, 00, and 000 Dimensions</h3>
       <div class="mg-table-wrap"><table class="mg-dimensions" aria-labelledby="martin-dimensions-title"><thead><tr><th>Model Size</th><th>Lower Bout</th><th>Typical Body Length</th><th>Common Scale Length</th><th>Neck Joint</th></tr></thead><tbody><tr><td>Martin 0</td><td>About 13 1/2 in.</td><td>About 19 1/8 in.</td><td>About 24.9 in.</td><td>12 or 14 frets, depending on era</td></tr><tr><td>Martin 00</td><td>About 14 1/8 in.</td><td>About 19 5/8 in.</td><td>About 24.9 in.</td><td>12 or 14 frets, depending on era</td></tr><tr><td>Martin 000</td><td>About 15 in.</td><td>About 20 3/8 in.</td><td>About 24.9 in.; early OM generally 25.4 in.</td><td>12 or 14 frets, depending on model and era</td></tr></tbody></table></div>
@@ -103,18 +104,18 @@ const checks = [
   </section>
 
   <section class="mg-section mg-dark" id="timeline"><div class="mg-wrap">
-    <header class="mg-section-head"><span>03</span><div><p>Construction Chronology</p><h2>Vintage Martin 0, 00 &amp; 000 History by Era</h2></div></header>
+    <header class="mg-section-head"><span>3</span><div><p>Construction Chronology</p><h2>Vintage Martin 0, 00 &amp; 000 History by Era</h2></div></header>
     <div class="mg-timeline">{eras.map(([date, title, detail]) => <div class="mg-era"><time>{date}</time><div><h3>{title}</h3><p>{detail}</p></div></div>)}</div>
     <p class="mg-era-note">The X-brace position did not change on every size at once. The 0 and 00 shift around 1935 to 1936; the important 000 change comes around mid-1938. Production transitions can overlap, so the individual guitar wins every argument.</p>
   </div></section>
 
   <section class="mg-section mg-wrap" id="woods">
-    <header class="mg-section-head"><span>04</span><div><p>Voice, Scarcity, Identity</p><h2>Woods, Trim &amp; Hardware</h2></div></header>
+    <header class="mg-section-head"><span>4</span><div><p>Voice, Scarcity, Identity</p><h2>Woods, Trim &amp; Hardware</h2></div></header>
     <div class="mg-columns"><div><h3>Top Woods</h3><p><b>Red spruce</b>, commonly called Adirondack in the vintage market, is associated with the most desirable pre-1946 steel-string Martins. <b>Sitka spruce</b> becomes normal during 1946. A distinctive group of 1953 tops is often described as Engelmann or government-surplus spruce. Color alone is not identification.</p><h3>Back and Sides</h3><p><b>Mahogany</b> defines Styles 15, 17, and 18. <b>Brazilian rosewood</b> defines classic Styles 21, 28, 42, and 45 through 1969 standard production. <b>East Indian rosewood</b> follows. <b>Koa</b> appears in K models and special runs. Early production can also include maple, Gonçalo Alves, and veneers.</p></div><div><h3>Trim as Evidence</h3><p>Count purfling lines and inspect rosette, binding, backstrip, end graft, fingerboard inlay, headstock treatment, and pearl boundaries as one system. Pre-1947 Style 28 herringbone is important, but herringbone alone proves nothing.</p><h3>Bridges and Bridge Plates</h3><p>Early guitars can carry pyramid bridges. Belly bridges become normal in the 1930s. Long through-saddles precede the mid-1960s short drop-in saddle. Small original rosewood bridge plates differ dramatically from oversized repairs; Martin changes to maple in 1968 and later plates grow larger.</p></div></div>
   </section>
 
   <section class="mg-gallery" aria-labelledby="archive-examples"><div class="mg-wrap">
-    <header class="mg-section-head"><span>05</span><div><p>From Joe's Archive</p><h2 id="archive-examples">Five Small Martins, Five Different Stories</h2></div></header>
+    <header class="mg-section-head"><span>5</span><div><p>From Joe's Archive</p><h2 id="archive-examples">Five Small Martins, Five Different Stories</h2></div></header>
     <p class="mg-lead">These examples show why size, style, year, wood, and originality have to be read together. They also connect the model chart to real guitars Joe has handled.</p>
     <div class="mg-gallery-grid">
       <figure><LicensedImage src={martin018k} alt="1931 Martin 0-18K koa acoustic guitar purchased by Joe's Vintage Guitars" width={700} /><figcaption>1931 Martin 0-18K · Koa</figcaption></figure>
@@ -128,18 +129,18 @@ const checks = [
   </div></section>
 
   <section class="mg-section mg-wrap" id="authenticate">
-    <header class="mg-section-head"><span>06</span><div><p>Inspect in Sequence</p><h2>How to Authenticate a Vintage Martin: 10-Point Checklist</h2></div></header>
+    <header class="mg-section-head"><span>6</span><div><p>Inspect in Sequence</p><h2>How to Authenticate a Vintage Martin: 10-Point Checklist</h2></div></header>
     <div class="mg-checks">{checks.map(([title, detail], index) => <div><i>{index + 1}</i><h3>{title}</h3><p>{detail}</p></div>)}</div>
     <aside class="mg-warning"><b>Never string by model name alone.</b> A 1920s Martin may be gut-braced, built for Hawaiian steel, or converted later. Have the top, bracing, bridge plate, bridge, and neck angle evaluated before choosing tension. If the saddle is already low and the action is high, compare the symptoms in the <a href="/post/how-to-tell-if-your-acoustic-guitar-needs-a-neck-reset/">acoustic-guitar neck reset guide</a>.</aside>
   </section>
 
   <section class="mg-section mg-dark" id="tuners"><div class="mg-wrap">
-    <header class="mg-section-head"><span>07</span><div><p>Small Parts, Large Clues</p><h2>Tuners and Dating Details</h2></div></header>
+    <header class="mg-section-head"><span>7</span><div><p>Small Parts, Large Clues</p><h2>Tuners and Dating Details</h2></div></header>
     <div class="mg-columns"><div><h3>Read the Footprint</h3><p>Look for extra screw holes, altered post holes, finish shadows, mismatched bushings, and plate outlines. Early instruments may have engraved plates with ivory or pearl buttons. Later guitars can carry Waverly or Grover open gears, wartime Kluson variants, and postwar enclosed machines.</p></div><div><h3>Match the Whole Assembly</h3><p>Button material, plate shape, gear orientation, screw spacing, plating, and stamped markings all matter. Clean tuners are not automatically original, and tarnished tuners are not automatically old. A correct-looking replacement remains a replacement.</p></div></div>
   </div></section>
 
   <section class="mg-section mg-wrap" id="value">
-    <header class="mg-section-head"><span>08</span><div><p>Market Logic, Not Wishful Pricing</p><h2>Vintage Martin 0, 00 &amp; 000 Values</h2></div></header>
+    <header class="mg-section-head"><span>8</span><div><p>Market Logic, Not Wishful Pricing</p><h2>Vintage Martin 0, 00 &amp; 000 Values</h2></div></header>
     <p>Compare the complete era and configuration notes in the <a href="/post/martin-0-18-value-guide/">Martin 0-18 value guide</a>, <a href="/post/martin-00-18-value-guide/">Martin 00-18 price guide</a>, and <a href="/post/martin-000-18-value-guide/">Martin 000-18 value guide</a>. The figures below repeat those charts exactly.</p>
     <p>Additional rows come from the <a href="/post/martin-000-28-value-guide/">000-28, 0-28 and 00-28 value guide</a>, <a href="/post/martin-15-17-series-value-guide/">Style 15, 16NY and 17 price guide</a>, and <a href="/post/martin-style-21-small-body-value-guide/">small-body Style 21 value guide</a>.</p>
     <div class="mg-table-wrap" tabindex="0" role="region" aria-label="Vintage Small-Body Martin Values">

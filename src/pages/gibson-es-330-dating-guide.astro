@@ -1,4 +1,5 @@
 ---
+import { GIBSON_HERO } from "../components/gibson-photo-sizes";
 import GuideActions from "../components/GuideActions.astro";
 import GibsonGuideLayout from '../layouts/GibsonGuideLayout.astro';
 import { getImage } from 'astro:assets';
@@ -90,7 +91,7 @@ const schema = {
           <div class="es-hero__actions"><a class="es-button" href="/how-to-read-gibson-serial-numbers/">Use the Gibson Serial Number Decoder and Charts</a><a href="#dating-chart">Jump Straight to the ES-330 Dating Chart</a></div>
           <p class="es-byline">By <a href="https://www.joesvintageguitarsaz.com/about-me/">Joe Dampt</a> · Updated September 10, 2026</p>
         </div>
-        <figure class="es-hero__photo"><img {...hero.attributes} src={hero.src} srcset={hero.srcSet.attribute} sizes="(min-width: 1024px) 53vw, 100vw" alt="Sunburst Gibson ES-330 with dot inlays, black dogear P-90s and a trapeze tailpiece" fetchpriority="high" loading="eager" decoding="async" /></figure>
+        <figure class="es-hero__photo"><img {...{ ...hero.attributes, sizes: GIBSON_HERO }} src={hero.src} srcset={hero.srcSet.attribute} alt="Sunburst Gibson ES-330 with dot inlays, black dogear P-90s and a trapeze tailpiece" fetchpriority="high" loading="eager" decoding="async" /></figure>
       </section>
       <section class="es-answer"><div class="es-container es-answer__grid"><div><p class="es-eyebrow">Fully Hollow, Not a 335</p><h2>Start With ES-330 Features</h2><p>The ES-330 has a fully hollow body without the ES-335’s solid center block. Vintage originals use dogear P-90s, not humbuckers. Use the ES-330 timeline before applying a date from another Gibson model.</p></div><ol><li><strong>Identify the version.</strong> Count the pickups and check the inlays.</li><li><strong>Compare the construction.</strong> Look at the neck joint, hardware and controls.</li><li><strong>Confirm the year.</strong> Cross-check the serial, any FON and original pot codes.</li></ol></div></section>
       <div class="es-container es-body">

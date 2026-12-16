@@ -84,7 +84,7 @@ No. Gibson shipped both PAF Goldtops and Sunbursts in 1958. The change to Cherry
 
 The **1958 ledger total is 434 Les Pauls** in this model branch, and it doesn't separate Goldtops from Sunbursts. These are shipments, not surviving guitars, and the figure excludes Juniors, Customs and other Les Paul models. My [Gibson shipping totals page](/post/gibson-shipping-totals-1948-1979/#lp-std-52-61) shows the model-by-model counts.
 
-[John Shults' examination of the published shipment records](https://truevintageguitar.com/blogs/tvg-blog/1958-gibson-les-paul-standard-burst) identifies the combined total, and the [Burst Serial registry](https://www.burstserial.com/serials) also notes that it includes Goldtops.
+John Shults' examination of the published shipment records identifies the combined total, and the [Burst Serial registry](https://www.burstserial.com/serials) also notes that it includes Goldtops.
 
 ## 1958 Specifications
 

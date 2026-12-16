@@ -41,7 +41,7 @@ The result is that **a genuine 1959 Telecaster can look dramatically different d
 
 **1\. Maple or slab rosewood neck?** Maple necks run January to approximately March/April 1959; slab rosewood from approximately April onward. Early maple-neck 1959s are exceptionally rare and valuable.
 
-**2\. Top loader or string-through bridge?** Top-loading bridges were standard from mid-1958 through mid-1959. String-through returned in mid-to-late 1959. Many 1959 examples have a bridge with *both sets of holes*, the transition hardware. This is discussed in detail in Section 06.
+**2\. Top loader or string-through bridge?** Top-loading bridges were standard from mid-1958 through mid-1959. String-through returned in mid-to-late 1959. Many 1959 examples have a bridge with *both sets of holes*, the transition hardware. This is discussed in detail in Section 6.
 
 **3\. Is the body ash or alder?** Standard blond Telecasters used ash bodies throughout the 1950s. 1959 models with custom colors or sunburst (including the Telecaster Custom) used alder.
 
@@ -124,14 +124,14 @@ The original Telecaster configuration from 1950 through approximately March/Apri
 
 -   **Period:** January to approximately March/April 1959
 -   **Rarity:** Extremely rare, small fraction of total 1959 production
--   **Identification:** No glue line between neck and fretboard; single piece of wood all the way through; no skunk stripe on back (that came with the rosewood board)
+-   **Identification:** No glue line between neck and fretboard; single piece of wood all the way through; walnut skunk stripe down the back and a walnut plug behind the nut, because the truss rod went in from behind
 -   **Value premium:** Very significant, maple-neck 1959s are among the most desirable early Telecasters
 
 The new configuration first used on the Jazzmaster in 1958 and introduced to the Telecaster in the spring of 1959. A thick, flat-bottomed slab of rosewood (approximately 4.8mm) is glued directly onto the maple neck, with its flat underside matching the flat-milled top of the neck. This is the "slab." It has a completely flat glue surface, unlike the thinner curved "veneer" board that replaced it in mid-1962.
 
 -   **Period:** Approximately April 1959 to mid 1962
 -   **Rarity:** More common than maple-neck '59s but still pre-CBS desirability
--   **Identification:** Visible glue line at headstock (rosewood meets maple); skunk stripe on back of neck; thick rosewood with flat underside when viewed at headstock end
+-   **Identification:** Visible glue line at headstock (rosewood meets maple); no skunk stripe on the back of the neck, because the truss rod went in from the front under the board; thick rosewood with flat underside when viewed at headstock end
 -   **Value premium:** Slab boards command a premium over later veneer boards
 
 <figure>

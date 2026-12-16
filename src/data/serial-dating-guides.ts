@@ -40,7 +40,6 @@ import guideImage38 from "../assets/images/gretsch-dating/single6120.jpg";
 import guideImage39 from "../assets/images/gretsch-dating/orange-head.jpg";
 import guideImage40 from "../assets/images/gretsch-dating/rally-front.jpg";
 import guideImage41 from "../assets/images/gretsch-dating/black-front.jpg";
-import guideImage42 from "../assets/images/guild-hub/artist-serial.jpg";
 import guideImage43 from "../assets/images/guild-hub/f50-label.jpg";
 import guideImage44 from "../assets/images/guild-hub/f50-label.jpg";
 import guideImage45 from "../assets/images/guild-hub/f50-front.jpg";
@@ -354,13 +353,6 @@ export const serialDatingGuides: StandaloneGuide[] = [
     excerpt: "Tell a Gretsch from a later reissue using serial formats, labels and construction. Compare real guitar photos and separate parts from replacements.",
     image: guideImage41,
     imageAlt: "Modern Black Falcon with vintage-style gold appointments",
-  },
-  {
-    href: "/guild-model-prefix-serial-number-charts/",
-    title: "Guild Model Prefix Serial Number Charts",
-    excerpt: "Search Guild model-prefix serial charts from 1965 to 1997. Compare published ranges, annual last numbers, reused prefixes, missing records and overlaps.",
-    image: guideImage42,
-    imageAlt: "JA100123 serial stamped above the tuners of a Guild Artist Award",
   },
   {
     href: "/guild-labels-and-serial-number-locations/",

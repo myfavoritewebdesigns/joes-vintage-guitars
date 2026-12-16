@@ -1,9 +1,11 @@
 ---
+import { ES_TWO } from "./gibson-photo-sizes";
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { imageOrigin, imageLicense } from '../config/image-license';
 
 interface Props {
+  sizes?: string;
   src: ImageMetadata;
   id: string;
   title: string;
@@ -12,7 +14,7 @@ interface Props {
   showCaption?: boolean;
   fit?: 'cover' | 'contain';
 }
-const { src, id, title, alt, caption = '', showCaption = true, fit = 'contain' } = Astro.props;
+const { sizes = ES_TWO, src, id, title, alt, caption = '', showCaption = true, fit = 'contain' } = Astro.props;
 const width = Math.min(src.width, 1080);
 const widths = [...new Set([480, 720, 1080, 1440].map(size => Math.min(size, src.width)))];
 const photo = await getImage({ src, width, widths, format: 'webp', quality: 86 });
@@ -29,7 +31,7 @@ const schema = {
 ---
 <figure class="sg-photo" data-sg-photo={id}>
   <a class="serial-photo-link" href={full.src} data-serial-photo data-photo-title={title} data-photo-caption={caption} aria-label={`Enlarge photo: ${title}`} aria-describedby={showCaption ? `${id}-caption` : undefined}>
-    <img {...photo.attributes} src={photo.src} srcset={photo.srcSet.attribute} sizes="(max-width: 699px) calc(100vw - 40px), (max-width: 1199px) 46vw, 550px" alt={alt} loading="lazy" decoding="async" style={`object-fit: ${fit}`} />
+    <img {...{ ...photo.attributes, sizes }} src={photo.src} srcset={photo.srcSet.attribute} alt={alt} loading="lazy" decoding="async" style={`object-fit: ${fit}`} />
     <span class="serial-photo-zoom" aria-hidden="true">Enlarge photo</span>
   </a>
   {showCaption && <figcaption id={`${id}-caption`}><strong>{title}</strong><p>{caption}</p></figcaption>}

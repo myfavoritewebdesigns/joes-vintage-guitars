@@ -24,15 +24,15 @@ The sunburst guitar shown throughout this guide came with its 1959 Hall's Music 
 
 ### 1959 Gibson ES-335 Authentication Log
 
--   [01\. The Body:](#body-evolution) "Mickey Mouse" Ears & Structural Evolution
--   [02\. The Neck:](#neck-architecture) "Holy Grail" Profiles & 4° Pitch
--   [03\. The Tuners:](#tuner-specs) Single-Line Klusons & Mummification
--   [04\. Hardware:](#hardware-details) No-Wire ABR-1 & Plastic Heel Buttons
--   [05\. Electronics:](#paf-electronics) Long-Magnet PAFs & Zebra Bobbins
--   [06\. Markings:](#markings-decoding) Decoding the Orange Label & "S" Code
--   [07\. Finishing Touches:](#plastics-knobs) Bonnets, Long Guards & Catalin Tips
--   [08\. The Case:](#case-identification) Stone vs. Lifton "California Girl" Designs
--   [09\. Notable Players:](#notable-players) Architects of the 335 Sound
+-   [1\. The Body:](#body-evolution) "Mickey Mouse" Ears & Structural Evolution
+-   [2\. The Neck:](#neck-architecture) "Holy Grail" Profiles & 4° Pitch
+-   [3\. The Tuners:](#tuner-specs) Single-Line Klusons & Mummification
+-   [4\. Hardware:](#hardware-details) No-Wire ABR-1 & Plastic Heel Buttons
+-   [5\. Electronics:](#paf-electronics) Long-Magnet PAFs & Zebra Bobbins
+-   [6\. Markings:](#markings-decoding) Decoding the Orange Label & "S" Code
+-   [7\. Finishing Touches:](#plastics-knobs) Bonnets, Long Guards & Catalin Tips
+-   [8\. The Case:](#case-identification) Stone vs. Lifton "California Girl" Designs
+-   [9\. Notable Players:](#notable-players) Architects of the 335 Sound
 
 <h2 id="body-evolution">The Body: Iconic “Mickey Mouse” Ears & Structural Evolution</h2>
 

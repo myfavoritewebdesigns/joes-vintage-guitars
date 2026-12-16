@@ -709,49 +709,103 @@
       ]
     ],
     "hero": {
-      "src": "/images/blog/martin-om-28-authentication-guide/om-28-hero.jpg",
-      "alt": "Full front of a 2005 Martin OM-28V shown as a modern comparison",
-      "caption": "2005 Martin OM-28V, a later recreation shown for body proportions and herringbone trim. The guide covers the original OM-28 run and the 1969 revival.",
-      "isComparison": true,
-      "year": 2005,
-      "actualModel": "Martin OM-28V"
+      "src": "/images/blog/martin-om-28-authentication-guide/1931-martin-om-28-top.jpg",
+      "alt": "Spruce top of a 1931 Martin OM-28 with a dark pickguard and ebony belly bridge",
+      "caption": "1931 Martin OM-28. The long pickguard curves around the soundhole and reaches almost to the bridge.",
+      "isComparison": false,
+      "year": 1931,
+      "actualModel": "Martin OM-28"
     },
     "sections": [
       {
         "heading": "OM-28 Changes By Year",
         "html": "<div class=\"table-wrap\"><table role=\"table\"><thead role=\"rowgroup\"><tr role=\"row\"><th scope=\"col\" role=\"columnheader\">Year Or Period</th><th scope=\"col\" role=\"columnheader\">What Changed</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" data-label=\"Year Or Period\">1929</th><td role=\"cell\" data-label=\"What Changed\">The first OM-28 developed from the 000-28 with a 14-fret neck joint and long scale.</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" data-label=\"Year Or Period\">1930</th><td role=\"cell\" data-label=\"What Changed\">The belly bridge replaced the early pyramid bridge.</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" data-label=\"Year Or Period\">1931</th><td role=\"cell\" data-label=\"What Changed\">Larger pickguards replaced the small teardrop form, and open-back guitar tuners replaced banjo-style machines in separate transitions.</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" data-label=\"Year Or Period\">Early 1932</th><td role=\"cell\" data-label=\"What Changed\">The diamonds-and-squares fingerboard pattern extended to the twelfth and fifteenth frets.</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" data-label=\"Year Or Period\">1934</th><td role=\"cell\" data-label=\"What Changed\">The model name changed to 000-28 while the earliest renamed guitars retained the long scale.</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" data-label=\"Year Or Period\">Later In 1934</th><td role=\"cell\" data-label=\"What Changed\">The 000-28 scale shortened to approximately 24.9 inches. T-frets and steel T-bar neck reinforcement replaced the earlier neck system during the successor era.</td></tr><tr role=\"row\"><th scope=\"row\" role=\"rowheader\" data-label=\"Year Or Period\">1969</th><td role=\"cell\" data-label=\"What Changed\">Eric Schoenberg’s six-guitar order revived the OM-28 through the Folklore Center and Matty Umanov.</td></tr></tbody></table></div>",
         "id": "guide-1-om-28-changes-by-year",
-        "photos": []
+        "photos": [
+          {
+            "src": "/images/blog/martin-om-28-authentication-guide/1931-martin-om-28-front.jpg",
+            "alt": "Full front view of the 1931 Martin OM-28 from the lower bout to the headstock",
+            "caption": "On this 1931 OM-28, the neck meets the body at the 14th fret.",
+            "isComparison": false,
+            "year": 1931,
+            "actualModel": "Martin OM-28"
+          }
+        ]
       },
       {
         "heading": "1929: The First Fourteen-Fret Orchestra Model",
         "html": "<p>The OM-28 grew out of the 000-28 body family. Its shortened upper body and 14-fret neck joint increased access above the twelfth fret while retaining the approximately 25.4-inch scale. Brazilian rosewood back and sides, a spruce top, ebony fittings and herringbone top trim supplied the Style 28 specification.</p><p>The earliest custom guitar associated with Perry Bechtel had a requested 1 13/16-inch nut. That custom measurement should not replace the familiar 1 3/4-inch production OM specification. The beginning of the model includes development work as well as the settled production design.</p>",
         "id": "guide-2-1929-the-first-fourteen-fret-orchestra-model",
-        "photos": []
+        "photos": [
+          {
+            "src": "/images/blog/martin-om-28-authentication-guide/1931-martin-om-28-back-and-sides.jpg",
+            "alt": "Angled view of the rosewood back and side of the 1931 OM-28 with light binding and a patterned center strip",
+            "caption": "The light binding follows the waist of the 1931 OM-28. A narrow strip runs down the center of the rosewood back.",
+            "isComparison": false,
+            "year": 1931,
+            "actualModel": "Martin OM-28"
+          }
+        ]
       },
       {
         "heading": "1930: From Pyramid To Belly Bridge",
-        "html": "<p>The first OM-28s had pyramid bridges. In 1930, the broader belly bridge replaced that form. The new bridge extended farther behind the pins while retaining ebony as the material.</p><p>Some unsold earlier guitars received belly bridges at the factory before shipment. The change therefore describes a production transition, not an exception-free rule tying one bridge outline to every guitar stamped during a particular month. The 2005 OM-28V photograph on this page illustrates the later belly outline, not an original 1930 instrument.</p>",
+        "html": "<p>The first OM-28s had pyramid bridges. In 1930, the broader belly bridge replaced that form. The new bridge extended farther behind the pins while retaining ebony as the material.</p><p>Some unsold earlier guitars received belly bridges at the factory before shipment. The change therefore describes a production transition, not an exception-free rule tying one bridge outline to every guitar stamped during a particular month.</p>",
         "id": "guide-3-1930-from-pyramid-to-belly-bridge",
-        "photos": []
+        "photos": [
+          {
+            "src": "/images/blog/martin-om-28-authentication-guide/1931-martin-om-28-belly-bridge.jpg",
+            "alt": "Straight-on view of the 1931 OM-28 bridge with six white pins and a long saddle",
+            "caption": "The extra wood below the pins gives the belly bridge its name. Follow the lower edge out to the two narrow wings.",
+            "isComparison": false,
+            "year": 1931,
+            "actualModel": "Martin OM-28"
+          }
+        ]
       },
       {
         "heading": "1931: The Pickguard And Tuners Change Separately",
         "html": "<p>The early small teardrop guard became a larger pickguard in 1931. Banjo-style tuners also gave way to conventional open-back guitar machines during the year.</p><p>The transitions overlapped. Larger-guard guitars can still have original banjo tuners, so the two features should not be described as a single simultaneous redesign. Both changes were established before the original OM-28 run ended.</p>",
         "id": "guide-4-1931-the-pickguard-and-tuners-change-separately",
-        "photos": []
+        "photos": [
+          {
+            "src": "/images/blog/martin-om-28-authentication-guide/1931-martin-om-28-tuners.jpg",
+            "alt": "Back of the 1931 OM-28 headstock showing six exposed gears and the Martin stamp",
+            "caption": "The open-back tuners on this 1931 OM-28 have three buttons on each side of the headstock. The Martin stamp is visible between the top two tuners.",
+            "isComparison": false,
+            "year": 1931,
+            "actualModel": "Martin OM-28"
+          }
+        ]
       },
       {
         "heading": "1932 And 1933: Fingerboard Decoration Extends Up The Neck",
         "html": "<p>The early diamonds-and-squares pattern occupied the fifth, seventh and ninth frets. In early 1932, Style 28 added decoration at the twelfth and fifteenth frets.</p><p>The basic rosewood body, herringbone border, long scale and bar-fret neck continued through 1933. The original OM-28 used ebony neck reinforcement; the steel T-bar system arrived after the original OM production period.</p>",
         "id": "guide-5-1932-and-1933-fingerboard-decoration-extends-up-the-neck",
-        "photos": []
+        "photos": [
+          {
+            "src": "/images/blog/martin-om-28-authentication-guide/1931-martin-om-28-fingerboard.jpg",
+            "alt": "Five pearl markers grouped in pairs at the fifth and ninth frets and a single marker at the seventh",
+            "caption": "This 1931 fingerboard shows the short pattern. The last pair of inlays sits at the ninth fret, leaving the twelfth fret plain.",
+            "isComparison": false,
+            "year": 1931,
+            "actualModel": "Martin OM-28"
+          }
+        ]
       },
       {
         "heading": "1934: The 000-28 Name And Shorter Scale",
         "html": "<p>Martin renamed the model 000-28 in 1934. The first guitars carrying that name retained the long scale, and the reduction to roughly 24.9 inches followed later in the year.</p><p>The same successor period brought T-shaped frets and steel T-bar reinforcement. An early long-scale 000-28 can share dimensions with an OM-28 while carrying the later factory designation. The <a href=\"https://www.joesvintageguitarsaz.com/post/martin-0-00-000-history-authentication-value-guide/\">0, 00 and 000 guide</a> covers the continuing 000 history.</p>",
         "id": "guide-6-1934-the-000-28-name-and-shorter-scale",
-        "photos": []
+        "photos": [
+          {
+            "src": "/images/blog/martin-om-28-authentication-guide/1931-martin-om-28-neck-block.jpg",
+            "alt": "OM-28 stamped above serial number 47177 on the neck block",
+            "caption": "Look through the soundhole to find the model and serial number. Martin stamped this guitar OM-28, and serial number 47177 dates it to 1931.",
+            "isComparison": false,
+            "year": 1931,
+            "actualModel": "Martin OM-28"
+          }
+        ]
       },
       {
         "heading": "1969: The OM-28 Revival",

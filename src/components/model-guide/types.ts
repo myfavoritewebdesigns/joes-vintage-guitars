@@ -37,6 +37,7 @@ export interface ModelGuideData {
   faqSubtitle?: string;
   closingTitle?: string;
   assessmentNote?: string;
+  /** No effect since 2026-11-30: every guide prints plain 1, 2, 3 numbers. */
   plainNumbers?: boolean;
   title: string;
   seoTitle: string;
