@@ -22,30 +22,66 @@ import { join } from "node:path";
 /** Basename stems (the part before Astro's hash) of brand-mark image files. */
 export const BRAND_MARK_STEMS = ["logo-joe-2"];
 
+/** Category of the owner and family story posts. */
+export const OWNER_STORY_CATEGORY = "museum-original-owners";
+
+/** One frontmatter value: unquoted, trailing `# comment` dropped. */
+function frontValue(front, key) {
+  const m = front.match(new RegExp(`^${key}:[ \t]*(.*)$`, "m"));
+  if (!m) return undefined;
+  let v = m[1].replace(/\s+#.*$/, "").trim();
+  if (/^(["']).*\1$/.test(v)) v = v.slice(1, -1);
+  return v;
+}
+
 /**
- * Stems of hero photos on posts marked `heroImageLicensed: false` (owner and family
- * photos Joe did not take). Read from the post frontmatter, so the hero stays
- * unlicensed everywhere it shows: the post, archive and category cards, related posts.
+ * Read the blog frontmatter once (the same files the content collection loads):
+ * - UNLICENSED_HERO_STEMS: heroes of posts marked `heroImageLicensed: false` (owner and
+ *   family photos Joe did not take), kept unlicensed everywhere they show: the post,
+ *   archive and category cards, related posts, other pages that reuse them.
+ * - OWNER_STORY_PAGES: owner and family story posts (category museum-original-owners).
+ *   Their bodies mix Joe's photos with the family's own (old snapshots, receipts,
+ *   clippings), and Markdown images cannot carry an opt-out, so the middleware adds
+ *   no license to their body photos. Only the hero is licensed there, and only when
+ *   the post allows it. Photos that already carried a license keep it.
  */
-function readUnlicensedHeroStems() {
+function readBlogFrontmatter() {
   const dir = join(process.cwd(), "src", "content", "blog");
-  const stems = new Set();
+  const unlicensedHeroStems = new Set();
+  const ownerStoryPages = new Map(); // "/post/<slug>/" -> hero stem licensed there, or null
   let files = [];
   try {
-    files = readdirSync(dir).filter((f) => /\.mdx?$/.test(f));
+    files = readdirSync(dir, { recursive: true }).map(String).filter((f) => /\.mdx?$/.test(f));
   } catch {
-    return stems;
+    return { unlicensedHeroStems, ownerStoryPages };
   }
   for (const f of files) {
     const text = readFileSync(join(dir, f), "utf8");
     const front = text.startsWith("---") ? text.slice(3, text.indexOf("\n---", 3)) : "";
-    if (!/^heroImageLicensed:\s*false\s*$/m.test(front)) continue;
-    const hero = front.match(/^heroImage:\s*["']?([^"'\r\n]+)["']?\s*$/m);
-    if (hero) stems.add(fileStem(hero[1]));
+    const hero = frontValue(front, "heroImage");
+    const heroLicensed = frontValue(front, "heroImageLicensed") !== "false";
+    const heroStem = hero ? fileStem(hero) : null;
+    if (heroStem && !heroLicensed) unlicensedHeroStems.add(heroStem);
+    if (frontValue(front, "category") === OWNER_STORY_CATEGORY) {
+      const slug = f.split(/[\\/]/).pop().replace(/\.mdx?$/, "");
+      ownerStoryPages.set(`/post/${slug}/`, heroLicensed ? heroStem : null);
+    }
   }
-  return stems;
+  return { unlicensedHeroStems, ownerStoryPages };
 }
-export const UNLICENSED_HERO_STEMS = readUnlicensedHeroStems();
+const BLOG = readBlogFrontmatter();
+export const UNLICENSED_HERO_STEMS = BLOG.unlicensedHeroStems;
+export const OWNER_STORY_PAGES = BLOG.ownerStoryPages;
+
+/**
+ * True for a photo on an owner story page that waits for Joe to say whether he
+ * took it: everything on that page except its licensable hero.
+ */
+export function isHeldOwnerStoryPhoto(pagePath, src) {
+  const path = pagePath.endsWith("/") ? pagePath : `${pagePath}/`;
+  if (!OWNER_STORY_PAGES.has(path)) return false;
+  return fileStem(src ?? "") !== OWNER_STORY_PAGES.get(path);
+}
 
 const SITE_HOSTS = ["www.joesvintageguitarsaz.com", "joesvintageguitarsaz.com"];
 

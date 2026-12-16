@@ -1,12 +1,13 @@
 // Every eligible content photo in <main> gets a licensed ImageObject.
 // The photo rule is shared with scripts/verify-image-license.mjs.
 // Opt out with <LicensedImage licensed={false}>, data-license="none" on the
-// image or an ancestor, or heroImageLicensed: false on a post.
+// image or an ancestor, or heroImageLicensed: false on a post. Owner story
+// posts (category museum-original-owners) get a license on the hero only.
 // The static site runs this at build time. It only adds one JSON-LD block to
 // the head and leaves the body untouched.
 import { defineMiddleware } from "astro:middleware";
 import { load } from "cheerio";
-import { isLicensableContentPhoto, licensedImageObjects, toPath } from "./lib/contentPhotoRule.mjs";
+import { isHeldOwnerStoryPhoto, isLicensableContentPhoto, licensedImageObjects, toPath } from "./lib/contentPhotoRule.mjs";
 import { buildImageGraph } from "./lib/imageLicense";
 
 export const onRequest = defineMiddleware(async (context, next) => {
@@ -45,6 +46,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
     const path = toPath(src);
     if (licensedPaths.has(path)) return;
+    // Owner story bodies mix Joe's photos with the family's; add nothing there
+    // until Joe says which are his (see isHeldOwnerStoryPhoto).
+    if (isHeldOwnerStoryPhoto(context.url.pathname, src)) return;
     licensedPaths.add(path);
     queued.push({ renderedSrc: src, alt: img.attr("alt") });
   });
