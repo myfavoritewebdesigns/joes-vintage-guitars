@@ -99,7 +99,16 @@ After CMI (Chicago Musical Instruments) sold Gibson to the Ecuadorian brewery co
 
 <h2 id="es125-electronics">Electronics: The P-90 Pickup</h2>
 
+> "Plug a clean ES-125 into a small tweed amp and you can hear what a working musician in 1955 was actually hearing on stage. Not a recreation. The same guitar, the same pickup."
+
 The **P-90** is what makes the ES-125 the ES-125. It showed up in Gibson's lineup around 1946 and stayed the company's main single-coil through 1957, when the humbucker took over. The same pickup powered Gibson's other working-musician electrics of the period, the [Les Paul Junior](/post/gibson-les-paul-junior-guide/) and the [Les Paul Special](/post/1955-1958-tv-yellow-les-paul-special-guide/), which tells you where Gibson placed it: this was the pickup for guitars that were going to get played. Tonally it sits between the bright glassy clarity of a Fender single-coil and the thick warmth of a PAF humbucker. Strong midrange punch, a slightly dirty top end that breaks up nicely when an amp is leaned on. On a hollow body the natural acoustic resonance gives the P-90 some extra bloom and sustain you won't get from a solid-body P-90 guitar.
+
+-   **Pickup Type:** P-90 single coil ("soapbar" on body / "dog-ear" cover)
+-   **Magnet:** Alnico V (standard production)
+-   **DC Resistance:** Approx. 7.5 to 8.5kΩ (varies by era)
+-   **Winding:** Single coil, hum-sensitive
+-   **Tone Character:** Warm mids, bright attack, natural compression
+-   **Cover Style (ES-125):** Dog-ear (fits arched top mounting)
 
 ### Early P-90s (1946 to 1949)
 
@@ -133,11 +142,11 @@ Few guitars give you as many useful dating clues as the ES-125. Gibson's hardwar
 
 ### Headstock Logos
 
-Gold silkscreened **script "Gibson" logo** with no tail on the lowercase 'n.' The crown inlay above the nut is missing on most examples from this stretch.
+-   **1946 to 1947:** Gold silkscreened **script "Gibson" logo** with no tail on the lowercase 'n.' The crown inlay above the nut is missing on most examples from this stretch.
 
-Transition to the **[gold silkscreened block logo](/gibson-headstock-logo-chronology/#logo-materials)**, "Gibson" in a slightly condensed sans-serif face. This is the logo you'll see on most production ES-125s.
+-   **1948 to late 1968:** Transition to the **[gold silkscreened block logo](/gibson-headstock-logo-chronology/#logo-materials)**, "Gibson" in a slightly condensed sans-serif face. This is the logo you'll see on most production ES-125s.
 
-Logo style went through small refinements through the 60s as Gibson standardized across the product line. Later examples can show slightly different proportions on the lettering.
+-   **Late 1968 onward:** Logo style went through small refinements through the 60s as Gibson standardized across the product line. Later examples can show slightly different proportions on the lettering.
 
 ### Inlays
 
@@ -147,13 +156,13 @@ A brief transitional run in **1946** shipped some ES-125s with **pearloid trapez
 
 Knob style is one of the most reliable visual dating clues on any vintage Gibson:
 
-**Gold "Speed" knobs**, tall and cylindrical, sometimes called "barrel" knobs. Unmarked or with simple line indicators.
+-   **Early 1950s:** Gold "Speed" knobs, tall and cylindrical, sometimes called "barrel" knobs. Unmarked or with simple line indicators.
 
-**Gold "Bonnet" or "Top Hat" knobs**, the dome-shaped profile that became synonymous with the vintage Gibson look. These get pulled regularly for use as replacements on other vintage instruments.
+-   **Mid to late 1950s:** Gold "Bonnet" or "Top Hat" knobs, the dome-shaped profile that became synonymous with the vintage Gibson look. These get pulled regularly for use as replacements on other vintage instruments.
 
-**Gold "Reflector" knobs**, with a metal insert in the center of the dome that catches light. Sometimes called reflector caps.
+-   **Early 1960s:** Gold "Reflector" knobs, with a metal insert in the center of the dome that catches light. Sometimes called reflector caps.
 
-**Black "Witch Hat" knobs**, a taller pointed profile in black plastic. When you see these on an ES-125 you're looking at one of the final-run guitars, which is also when build quality was at its weakest.
+-   **Late 1960s:** Black "Witch Hat" knobs, a taller pointed profile in black plastic. When you see these on an ES-125 you're looking at one of the final-run guitars, which is also when build quality was at its weakest.
 
 ### Tailpiece
 
@@ -207,6 +216,9 @@ The ES-125 sits in a tonal slot that's hard to replicate with anything else. The
 
 The two body depths produce real tonal differences even though the electronics and hardware are identical:
 
+-   **Full-Depth (3.25 to 3.5"):** More acoustic resonance, warmer low end, more prone to feedback at high volume. Best for jazz, blues, and low-to-medium-gain settings.
+-   **Thinline (1.75"):** Tighter bass response, better feedback resistance, more comfortable for long sessions because of lighter weight and less body depth. Better fit for louder stages and higher-gain settings.
+
 ### Neck Profiles by Era
 
 ES-125 neck profiles follow Gibson's broader evolution across the period. The necks players want most are the substantial **late-1950s round-C profiles**, generous in the hand without being unplayable. Through the 60s the profiles got progressively thinner, ending at the slim "60s C" that a lot of players find less satisfying for chord-heavy styles. Post-1965 examples generally reflect this thinning, and the three-piece neck construction of the very final years is widely viewed as a downgrade from the one-piece mahogany of the earlier guitars.
@@ -251,6 +263,8 @@ The ES-125 never picked up a signature player the way the ES-175 attached itself
 The ES-125 was never glamorous. It didn't have the ornate inlays of a [Super 400](/post/gibson-super-400-ces-history-authentication-value/) or the historical weight of an L-5, and it never became a pop-culture object the way the ES-335 did. What it had was a thirty-year run of being the guitar working players actually bought and actually used.
 
 That counts for something now. The vintage market is full of boutique reissues and accurate-spec recreations, but an original ES-125 (especially a 50s full-depth example with its original P-90 and a neck that fills your hand) gives you something the reissues can't manufacture: actual age. The P-90 hasn't been rewound. The caps haven't been replaced. The nitro has been on the body for sixty-plus years and looks like it. None of that is sentiment. It's just time.
+
+> "These guitars have been on bandstands since Truman was in office, and the good ones still work fine."
 
 If you want a hollow with real vintage age in the wood, a price that doesn't require ES-335 money, and a tone that's been proven in just about every American style since the 1940s, the ES-125 is still one of the better deals on the table. Plug a clean one into a Deluxe Reverb that's been pushed past three on the volume knob. It won't take long to figure out why these stayed in the catalog for thirty years.
 
