@@ -50,7 +50,9 @@ const sell = 'https://www.joesvintageguitarsaz.com/sell-my-martin-guitar/';
         {g.models.length>3 && <details class="auth-models"><summary>Models Covered In This Article</summary><ul>{g.models.map(m=><li>{m}</li>)}</ul></details>}
         {g.sections.map(s=><>
           <section id={s.id}><h2>{s.heading}</h2><Fragment set:html={s.html} /></section>
-          {s.photos.map(p=><figure class="auth-detail-photo"><LicensedImage src={photoAsset(p.src)} alt={p.alt} caption={p.caption} width={1200} loading="lazy" sizes="(max-width: 760px) calc(100vw - 44px), 780px" /><figcaption>{p.caption}</figcaption></figure>)}
+          {"photoGrid" in s && s.photoGrid
+            ? <div class="auth-photo-grid">{s.photos.map(p=><figure class="auth-detail-photo"><LicensedImage src={photoAsset(p.src)} alt={p.alt} caption={p.caption} width={1200} loading="lazy" sizes="(max-width: 760px) calc(100vw - 44px), 381px" /><figcaption>{p.caption}</figcaption></figure>)}</div>
+            : s.photos.map(p=><figure class="auth-detail-photo"><LicensedImage src={photoAsset(p.src)} alt={p.alt} caption={p.caption} width={1200} loading="lazy" sizes="(max-width: 760px) calc(100vw - 44px), 780px" /><figcaption>{p.caption}</figcaption></figure>)}
         </>)}
         <section class="resources"><h2>Martin Identification Resources</h2><ul>{g.resources.map(r=><li><a href={r.url}>{r.title}</a><p>{r.note || ''}</p></li>)}</ul></section>
         <section class="owner-feedback"><h2>Martin Owners On Working With Joe</h2><div class="feedback-cards">
