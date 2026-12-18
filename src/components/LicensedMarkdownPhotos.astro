@@ -43,9 +43,14 @@ for (const img of $("figure.norlin-photo img").toArray()) {
 // Match the 820px article column, its 24px side padding and figure borders.
 // Paired photos have a 20px gap and stack at the template's 600px breakpoint.
 $("figure.burst-feature-photo img").each((_, img) => {
+  const rosewoodPhoto = $(img).closest(".rosewood-chapter").length > 0;
   const norlinPair = $(img).closest(".norlin-photo-pair").length > 0;
   const burstPair = $(img).closest(".burst-photo-pair").length > 0;
-  $(img).attr("sizes", norlinPair
+  $(img).attr("sizes", rosewoodPhoto
+    ? burstPair
+      ? "(max-width: 600px) calc(100vw - 40px), (max-width: 1168px) calc(50vw - 36px), (max-width: 1349px) 548px, (max-width: 1480px) calc(50vw - 180px), 548px"
+      : "(max-width: 600px) calc(100vw - 40px), (max-width: 1168px) calc(100vw - 48px), (max-width: 1349px) 1120px, (max-width: 1480px) calc(100vw - 336px), 1120px"
+    : norlinPair
     ? "(max-width: 600px) calc(100vw - 50px), (max-width: 820px) calc(50vw - 35px), 375px"
     : burstPair
     ? "(max-width: 600px) calc(100vw - 50px), (max-width: 820px) calc(50vw - 36px), 374px"
