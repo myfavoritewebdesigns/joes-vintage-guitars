@@ -157,7 +157,11 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
   const form = new FormData();
   form.set("from", from);
   form.set("to", env.MAILGUN_TO);
-  form.set("subject", `LEAD: ${makeModel || name || "New website lead"}`);
+  // The seller's name goes on the end so two leads for the same model (two
+  // "Stratocaster" leads an hour apart) get different subjects. Gmail stacks
+  // same-subject emails from the same sender into one conversation.
+  const subjectLabel = [makeModel, name].filter(Boolean).join(" - ") || "New website lead";
+  form.set("subject", `LEAD: ${subjectLabel}`);
   form.set("text", text);
   if (email) form.set("h:Reply-To", email);
 
