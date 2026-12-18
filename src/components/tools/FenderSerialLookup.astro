@@ -1,0 +1,609 @@
+---
+/**
+ * Fender serial lookup, type-first: the visitor types the number, then answers only the questions that
+ * number needs, with a cut-out photo of Joe's 1967 Stratocaster showing where each serial location is.
+ *
+ * All dating comes from src/data/fender-serials.ts (decodeSerial / answerStep), the same resolver the
+ * earlier form (FenderSerialTool.astro) uses, so every number gets the same answer. This component only
+ * decides how each question and result is shown. Result strings from the resolver are parity-locked
+ * (scripts/verify-fsn-parity.mjs); this file reformats them for display and never rewrites them at the source.
+ *
+ * Styles: src/styles/gibson-serial-lookup.css (shared .gsl rules) + src/styles/fender-serial-lookup.css (.fsl).
+ */
+import "../../styles/gibson-serial-lookup.css";
+import "../../styles/fender-serial-lookup.css";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { resolveImage } from "../../lib/images";
+import { contact, hrefs } from "../../config/site";
+import stratMap from "../../assets/serial-lookup/fender-stratocaster-1967-back-serial-location-map.png";
+import teleMap from "../../assets/serial-lookup/fender-broadcaster-reissue-front-serial-location-map.png";
+
+interface Props {
+  /** Where the no-JS form submit and the noscript note send people. */
+  tablesHref?: string;
+}
+const { tablesHref = "#charts" } = Astro.props;
+
+const sn = (file: string) => resolveImage("images/fender-sn/" + file)!;
+const post = (file: string) => resolveImage("images/blog/1967-fender-stratocaster-authentication-guide/" + file)!;
+
+// Photos the script shows in questions, map pop-ups and results. They are drawn only after a lookup
+// starts, so they ship as plain pipeline URLs in #fsl-photos and carry no ImageObject of their own.
+const photoSources: Record<string, [ImageMetadata, string]> = {
+  neckPlate: [sn("fender-neck-plate-serial-number.jpg"), "Serial number stamped on a Fender neck plate"],
+  bridgePlate: [sn("fender-bridge-plate-serial-number-scaled.jpg"), "Serial number stamped into a Fender Telecaster bridge plate"],
+  headstock: [sn("fender-front-of-headstock-serial-number.jpg"), "Serial number on the front of a Fender headstock"],
+  neckHeel: [sn("fender-back-of-neck-serial-number-scaled.jpg"), "Crafted in Japan serial number on the back of a Fender neck, just above the neck plate"],
+  tremCover: [sn("fender-tremolo-cover-serial-number-scaled.jpg"), "Serial number stamped into the plastic tremolo cover on the back of a 1954 Fender Stratocaster"],
+  japan: [sn("crafted-japan.jpg"), "Crafted in Japan printed above the serial number on the back of a Fender neck"],
+  guitar: [sn("guitar.jpg"), "Fender Telecaster"],
+  bass: [sn("bass.jpg"), "Fender bass"],
+  worked: [post("1967-fender-stratocaster-neck-plate-serial.jpg"), "F neck plate stamped 204663 on a 1967 Fender Stratocaster"],
+};
+// Cross-check cards: each guide's own photo.
+const xcSources: Record<string, ImageMetadata> = {
+  pots: sn("fender-1965-potentiometer.jpg"),
+  neck: sn("fender-neck-heel-pencil-date-decoder.jpg"),
+  body: sn("1955-fender-stratocaster-body-date.jpg"),
+  pickups: sn("fender-pickup-pencil-dates.jpg"),
+  logo: sn("fender-spaghetti-logo-1950-1964-on-vintage-stratocaster-headstock.jpg"),
+  tuners: sn("kluson-deluxe-single-line-tuner-1956-1964-on-vintage-fender-telecaster.jpg"),
+};
+const config = {
+  photos: Object.fromEntries(await Promise.all(Object.entries(photoSources).map(async ([key, [image, alt]]) => {
+    const built = await getImage({ src: image, width: Math.min(720, image.width), format: "webp", quality: 82 });
+    return [key, [built.src, alt]];
+  }))),
+  xc: Object.fromEntries(await Promise.all(Object.entries(xcSources).map(async ([key, image]) => {
+    const built = await getImage({ src: image, width: 560, height: 373, fit: "cover", format: "webp", quality: 78 });
+    return [key, built.src];
+  }))),
+  phone: contact.phone,
+  tel: hrefs.tel,
+};
+// Hotspot positions in the script are percentages of this cut-out.
+const guitarMap = await getImage({ src: stratMap, width: 352, widths: [176, 264, 352, 528], format: "webp", quality: 84 });
+const frontMap = await getImage({ src: teleMap, width: 352, widths: [176, 264, 352, 528], format: "webp", quality: 84 });
+---
+
+<div class="gsl fsl" data-fsl>
+  <div class="tool" id="fender-serial-tool">
+    <div class="tool__in">
+      <form class="entry" id="fsl-form" action={tablesHref} method="get" novalidate autocomplete="off">
+        <label for="fsl-input">Type Your Fender Serial Number</label>
+        <div class="entry__row">
+          <input id="fsl-input" name="serial" placeholder="e.g. S812345" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" />
+          <button class="go" type="submit">Look It Up <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="error" id="fsl-error" role="alert"></p>
+        <div class="entry__under">
+          <span class="sniff" id="fsl-sniff" hidden aria-live="polite"></span>
+          <div class="entry__links"><a href="#fender-serial-tool" id="fsl-find-link">Where’s my number?</a></div>
+        </div>
+      </form>
+      <noscript>
+        <p class="noscript">The lookup needs JavaScript. Every range it knows is in <a href={tablesHref}>the serial number charts</a> on this page.</p>
+      </noscript>
+      <div id="fsl-stage" class="gsl-stage" hidden aria-live="polite"></div>
+    </div>
+    <p class="fine">Serial ranges are estimates. Cross-check valuable instruments before buying or selling.</p>
+  </div>
+
+  <div class="jump-links">
+    <a href="#cross-check" class="jump-charts"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10" /><path d="m3.5 6 1.5 1.5L8 4.5M3.5 12l1.5 1.5L8 10.5M3.5 18l1.5 1.5L8 16.5" /></svg><span>Cross-checks</span><span class="jump-charts__arrow" aria-hidden="true">↓</span></a>
+    <a href="#worked-example" class="jump-charts"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><span>Worked example</span><span class="jump-charts__arrow" aria-hidden="true">↓</span></a>
+    <a href="#charts" class="jump-charts"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9.5h18M3 15h18M9 4v16" /></svg><span>Serial charts</span><span class="jump-charts__arrow" aria-hidden="true">↓</span></a>
+  </div>
+
+  <template id="fsl-guitar-template">
+    <img class="map__photo map__photo--back" src={guitarMap.src} srcset={guitarMap.srcSet.attribute} sizes="10rem" width={guitarMap.attributes.width} height={guitarMap.attributes.height} alt="Back of a sunburst 1967 Fender Stratocaster from Joe’s shop" decoding="async" draggable="false" />
+    <img class="map__photo map__photo--front" src={frontMap.src} srcset={frontMap.srcSet.attribute} sizes="10rem" width={frontMap.attributes.width} height={frontMap.attributes.height} alt="Front of a butterscotch Fender Broadcaster reissue from Joe’s shop" decoding="async" draggable="false" />
+    <span class="map__side map__side--back" aria-hidden="true">Back</span>
+    <span class="map__side map__side--front" aria-hidden="true">Front</span>
+  </template>
+  <script is:inline id="fsl-photos" type="application/json" set:html={JSON.stringify(config)} />
+</div>
+
+<script>
+  import { decodeSerial, answerStep, STEPS, type Outcome, type StepId } from "../../data/fender-serials";
+
+  type Answer = { step: StepId; choice: string };
+  type Config = { photos: Record<string, [string, string]>; xc: Record<string, string>; phone: string; tel: string };
+
+  const root = document.querySelector<HTMLElement>("[data-fsl]");
+  if (root) {
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string, from: ParentNode = root) => from.querySelector<T>(sel);
+    const esc = (s: unknown) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
+
+    let CFG: Config = { photos: {}, xc: {}, phone: "", tel: "" };
+    try { CFG = JSON.parse(document.getElementById("fsl-photos")!.textContent || ""); } catch { /* photos stay blank; lookups still work */ }
+    const photo = (key: string) => CFG.photos[key] || ["", ""];
+    const img = (key: string, cls = "") => `<img class="${cls}" src="${photo(key)[0]}" alt="${esc(photo(key)[1])}" loading="lazy" decoding="async">`;
+
+    const form = $<HTMLFormElement>("#fsl-form")!;
+    const input = $<HTMLInputElement>("#fsl-input")!;
+    const chip = $("#fsl-sniff")!;
+    const errorEl = $("#fsl-error")!;
+    const stage = $("#fsl-stage")!;
+    const guitar = $<HTMLTemplateElement>("#fsl-guitar-template")!.innerHTML;
+
+    // ---------- Where a Fender serial can be ----------
+    // Keyed by the resolver's own card values. spot = [x%, y%] on the map, which holds two cut-outs side by side:
+    // the back of the 1967 Stratocaster (left 44.5%) and the front of a Broadcaster reissue (right 47.3%).
+    type Place = { key: string; tag: string; photo: string; spot: [number, number]; side: "above" | "below"; copy: string };
+    const PLATE: Place = { key: "plate", tag: "Neck plate", photo: "neckPlate", spot: [22.1, 64.2], side: "below",
+      copy: "The metal plate on the back of the body, where the neck bolts on. Most Fenders from 1954 to 1976 have the number here." };
+    const PLACES: Record<string, Place> = {
+      neck: PLATE,
+      neckplate: PLATE,
+      bridge: { key: "bridge", tag: "Bridge plate", photo: "bridgePlate", spot: [75.9, 81.9], side: "below",
+        copy: "Stamped into the metal bridge plate on the front. Only the earliest Telecasters, Esquires and Precision Basses, 1950 to 1954." },
+      headstock: { key: "headstock", tag: "Headstock", photo: "headstock", spot: [77.6, 9.6], side: "below",
+        copy: "Printed on the front or back of the headstock. Fender moved the serial here in 1976." },
+      neckheel: { key: "neckheel", tag: "Back of the neck", photo: "neckHeel", spot: [22.1, 56.4], side: "above",
+        copy: "Printed on the back of the neck just above the neck plate, under the words Made in Japan or Crafted in Japan." },
+    };
+    // Only on the "Where to look" map: the resolver never asks about it, since 1954 Stratocaster numbers read the same either way.
+    PLACES.tremcover = { key: "tremcover", tag: "Tremolo cover", photo: "tremCover", spot: [21.6, 84], side: "below",
+      copy: "Stamped into the plastic tremolo cover on the back of the body. 1954 Stratocasters only." };
+    const EXPLORE: [string, string][] = [["headstock", "Headstock"], ["neckheel", "Back of the Neck"], ["neck", "Neck Plate"], ["tremcover", "Tremolo Cover"], ["bridge", "Bridge Plate"]];
+
+    // ---------- State ----------
+    let raw = "";
+    let path: Answer[] = [];
+    let explore = false;
+
+    const norm = (v: string) => v.trim().replace(/[\s-]+/g, "").toUpperCase();
+    const outcome = (): Outcome => (path.length ? answerStep(raw, path[path.length - 1].step, path[path.length - 1].choice) : decodeSerial(raw));
+    // Resolver strings use en dashes for ranges; the page's copy rules use "to".
+    const tidy = (s: string) => s.replace(/\s*–\s*/g, " to ");
+    const quote = (s: string) => s.replace(/^"(.*)"$/, "“$1”");
+    const stepTitle = (step: StepId) => STEPS[step].label.replace(/^Step \d+:\s*/, "");
+    const cardLabel = (step: StepId, choice: string) => quote(STEPS[step].cards.find((c) => c.value === choice)?.label ?? choice);
+    const kind = (step: StepId) => {
+      const values = STEPS[step].cards.map((c) => c.value);
+      if (values.every((v) => v in PLACES)) return "where";
+      if (values.includes("mij")) return "japan";
+      return "cards";
+    };
+    const HELP: Record<string, string> = {
+      where: "Hover over or tap the numbered spots on the guitar. Where the number sits tells us which Fender system to read it with.",
+      japan: "Japanese Fenders print the country of origin right above the serial number. Several letters were used in both eras, so the wording decides it.",
+      cards: "Bridge plate numbers ran in separate sequences for guitars and basses.",
+    };
+
+    /** Fire a dataLayer event (same names as the earlier form). */
+    const track = (event: string, data: Record<string, unknown> = {}) => {
+      try {
+        const w = window as unknown as { dataLayer?: unknown[] };
+        (w.dataLayer = w.dataLayer || []).push({ event, ...data });
+      } catch { /* analytics must never break the tool */ }
+    };
+    const serialPrefix = (s: string) => s.match(/^[A-Za-z]+/)?.[0].toUpperCase() ?? "numeric";
+
+    // ---------- Live format hint (from the page's own charts) ----------
+    const sniff = (value: string): [string, string] | null => {
+      const r = norm(value);
+      if (!r) return null;
+      if (!/^[A-Z0-9]+$/.test(r)) return ["warn", "Use only the letters and numbers in the serial."];
+      if (/^US\d/.test(r)) return ["modern", "US prefix: American-made, 2010 or later"];
+      if (/^(MN|MZ|MX)/.test(r)) return ["modern", "M prefix: Made in Mexico"];
+      if (/^(CN|CZ)/.test(r)) return ["special", "Custom Shop prefix"];
+      if (/^JD/.test(r)) return ["modern", "JD prefix: Japan, 2010s"];
+      if (/^(JV|SQ)/.test(r)) return ["special", "One of the earliest Made in Japan export models"];
+      if (/^(CA|CB|CE)/.test(r)) return ["special", "A rare early 1980s prefix"];
+      if (/^L\d/.test(r)) return ["vintage", "L prefix: five digits is an L-series neck plate, six is Made in Japan"];
+      if (/^[EZ]\d/.test(r)) return ["modern", "Headstock serial: the letter is the decade and the next digit is the year"];
+      if (/^[SNVR]\d/.test(r)) return ["letter", `${r[0]} prefix: American or Japanese. We’ll ask where it is.`];
+      if (/^[A-Z]\d/.test(r)) return ["letter", "Looks like a Japanese serial. We may ask what’s printed above it."];
+      if (/^\d+$/.test(r)) {
+        if (/^76\d{2,}$/.test(r)) return ["vintage", "Starts with 76: a 1976 headstock serial or an early 1960s neck plate"];
+        if (r.length <= 4) return ["vintage", "Low number: bridge plate or early neck plate. We’ll ask where it is."];
+        if (r.length === 5) return ["vintage", "5 digits: neck plate, 1955 to 1963"];
+        if (r.length === 6) return ["vintage", "6 digits: F plate, 1965 to 1976"];
+      }
+      return ["letter", `${r.length} characters. Press Look It Up.`];
+    };
+
+    // ---------- Guitar map ----------
+    const places = (values: [string, string][]) => values.map(([value, label], i) => ({ value, label, n: i + 1, ...PLACES[value] }));
+    const renderMap = (values: [string, string][]) => {
+      const list = places(values);
+      return `
+        <div class="map-grid">
+          <div class="map" data-map>
+            ${guitar}
+            ${list.map((w) => `
+              <button type="button" class="spot spot--${w.side}" style="left:${w.spot[0]}%;top:${w.spot[1]}%" data-spot="${w.value}" aria-label="${w.n}: ${esc(w.label)}">
+                <span class="spot__dot"><b>${w.n}</b></span><span class="spot__tag">${esc(w.tag)}</span>
+              </button>`).join("")}
+            <div class="pop" data-pop hidden></div>
+          </div>
+          <div class="map-options">
+            ${list.map((w) => `
+              <button type="button" class="opt" data-pick="${w.value}" data-hover="${w.value}">
+                ${img(w.photo, "opt__img")}
+                <span class="opt__text"><strong><span class="opt__n">${w.n}</span>${esc(w.label)}</strong><small>${esc(w.copy)}</small></span>
+              </button>`).join("")}
+          </div>
+        </div>`;
+    };
+    const wireMap = (values: [string, string][], onPick?: (value: string) => void) => {
+      const list = places(values);
+      const grid = $(".map-grid", stage)!;
+      const map = $("[data-map]", grid)!;
+      const pop = $("[data-pop]", grid)!;
+      let open: string | null = null;
+      let touch = false;
+      let openAtDown: string | null = null;
+      let quiet = false;
+      const mark = (value: string | null) => {
+        grid.querySelectorAll<HTMLElement>("[data-spot]").forEach((s) => s.classList.toggle("is-hot", s.dataset.spot === value));
+        grid.querySelectorAll<HTMLElement>("[data-hover]").forEach((s) => s.classList.toggle("is-hot", s.dataset.hover === value));
+      };
+      const show = (value: string) => {
+        const w = list.find((x) => x.value === value)!;
+        open = value;
+        mark(value);
+        pop.innerHTML = `${img(w.photo)}<div><strong>${w.n}. ${esc(w.label)}</strong><p>${esc(w.copy)}</p>${onPick ? `<button type="button" class="pop__go" data-pick="${w.value}">Mine is here →</button>` : ""}</div>`;
+        pop.hidden = false;
+      };
+      const hide = () => { open = null; pop.hidden = true; mark(null); };
+      grid.addEventListener("pointerdown", (e) => { touch = e.pointerType === "touch"; openAtDown = open; }, true);
+      grid.querySelectorAll<HTMLElement>("[data-spot]").forEach((s) => {
+        const value = s.dataset.spot!;
+        s.addEventListener("mouseenter", () => show(value));
+        s.addEventListener("focus", () => { if (!quiet) show(value); });
+        s.addEventListener("click", () => {
+          // Touch: the first tap only shows the photo; a second tap or "Mine is here" picks it.
+          if (!onPick || (touch && openAtDown !== value)) { show(value); return; }
+          onPick(value);
+        });
+      });
+      grid.querySelectorAll<HTMLElement>("[data-hover]").forEach((o) => {
+        const value = o.dataset.hover!;
+        o.addEventListener("mouseenter", () => show(value));
+        o.addEventListener("focus", () => show(value));
+        o.addEventListener("mouseleave", hide);
+        o.addEventListener("blur", hide);
+      });
+      map.addEventListener("mouseleave", (e) => { if (!pop.contains(e.relatedTarget as Node)) hide(); });
+      map.addEventListener("focusout", (e) => { if (!map.contains(e.relatedTarget as Node)) hide(); });
+      map.addEventListener("click", (e) => { if (!(e.target as HTMLElement).closest("[data-spot], [data-pop]")) hide(); });
+      grid.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || !open) return;
+        const spot = grid.querySelector<HTMLElement>(`[data-spot="${open}"]`);
+        const fromPopup = pop.contains(document.activeElement);
+        hide();
+        if (fromPopup && spot) { quiet = true; spot.focus(); quiet = false; }
+      });
+      grid.addEventListener("click", (e) => {
+        const pick = (e.target as HTMLElement).closest<HTMLElement>("[data-pick]");
+        if (!pick) return;
+        if (onPick) onPick(pick.dataset.pick!); else show(pick.dataset.pick!);
+      });
+    };
+
+    // ---------- Rendering ----------
+    const setStage = (html: string, focus = true) => {
+      stage.innerHTML = html;
+      stage.hidden = false;
+      stage.classList.remove("enter"); void stage.offsetWidth; stage.classList.add("enter");
+      if (!focus) return;
+      $("[data-focus]", stage)?.focus({ preventScroll: true });
+      const top = stage.getBoundingClientRect().top;
+      if (top > innerHeight * 0.55 || top < 0) window.scrollTo({ top: top + scrollY - 12, behavior: "smooth" });
+    };
+    const clearStage = () => { stage.innerHTML = ""; stage.hidden = true; };
+
+    // The number plus each answer so far; select one to change it.
+    const chips = (upTo = path.length) => `
+      <div class="chips" aria-label="Your answers. Select one to change it.">
+        <button type="button" class="chip chip--num" data-edit="number"><span>${esc(raw)}</span><b>✎</b></button>
+        ${path.slice(0, upTo).map((a, i) => `<button type="button" class="chip" data-edit="${i}">${esc(cardLabel(a.step, a.choice))}</button>`).join("")}
+      </div>`;
+    const wireChips = () => stage.querySelectorAll<HTMLElement>("[data-edit]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.edit === "number") { input.focus(); input.select(); window.scrollTo({ top: form.getBoundingClientRect().top + scrollY - 24, behavior: "smooth" }); return; }
+      path = path.slice(0, Number(b.dataset.edit));
+      render();
+    }));
+    const back = () => {
+      if (!path.length) { raw = ""; clearStage(); input.focus(); input.select(); return; }
+      path = path.slice(0, -1);
+      render();
+    };
+    const answer = (step: StepId, choice: string) => { path = [...path, { step, choice }]; render(true, true); };
+
+    const renderStep = (step: StepId, note: string | undefined, focus: boolean) => {
+      const cards = STEPS[step].cards;
+      const type = kind(step);
+      const values = cards.map((c) => [c.value, quote(c.label)] as [string, string]);
+      let body = "";
+      if (type === "where") {
+        body = renderMap(values) + `<div class="step__foot"><a class="link-btn" href="#cross-check" data-video>▶ Watch Joe show where to look</a></div>`;
+      } else if (type === "japan") {
+        body = `
+          <div class="jp">
+            <figure>${img("japan")}<figcaption>The wording sits right above the serial, on the back of the neck near the body.</figcaption></figure>
+            <div class="fam">
+              ${values.map(([value, label]) => `<button type="button" class="fam__btn" data-answer="${value}"><strong>${esc(label)}</strong><small>${value === "mij" ? "The earlier wording, used through the mid-1990s." : "The later wording, used from the late 1990s."}</small></button>`).join("")}
+            </div>
+          </div>`;
+      } else {
+        body = `<div class="cards">${cards.map((c) => `
+          <button type="button" class="card-opt" data-answer="${c.value}">
+            ${CFG.photos[c.value] ? img(c.value, "card-opt__img") : ""}
+            <strong>${esc(quote(c.label))}</strong>
+          </button>`).join("")}</div>`;
+      }
+      setStage(`
+        <div class="step">
+          <div class="step__top"><button type="button" class="link-btn" data-back>← Back</button><span class="step__count">Question ${path.length + 1}</span></div>
+          ${chips()}
+          <h2 class="step__title" tabindex="-1" data-focus>${esc(stepTitle(step))}</h2>
+          <p class="step__help">${esc(note ? tidy(note).replace(/\s*Where is the serial located\?$/, "") + " " : "")}${esc(type === "cards" && note ? "" : HELP[type])}</p>
+          ${body}
+        </div>`, focus);
+      if (type === "where") wireMap(values, (v) => answer(step, v));
+      stage.querySelectorAll<HTMLElement>("[data-answer]").forEach((b) => b.addEventListener("click", () => answer(step, b.dataset.answer!)));
+      $("[data-back]", stage)!.addEventListener("click", back);
+      $("[data-video]", stage)?.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.querySelector(".videopanel")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      wireChips();
+    };
+
+    // ---------- Result ----------
+    // Splits a resolver string such as "1966 or 1967 (F-plate serial, CBS Era. Known serial overlap ...)" into a
+    // headline, a line under it and any note that follows. Wording is kept; only the layout changes.
+    const sentence = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? "" : ".") : "");
+    const read = (year: string) => {
+      const y = tidy(year);
+      const m = /^(\d{4}s?(?: (?:to|or) \d{4}s?)?)\s*(.*)$/.exec(y);
+      if (m) {
+        // The bracketed part can hold brackets of its own, e.g. "1966 (F-plate serial (CBS Era))".
+        let sub = "";
+        let rest = m[2];
+        if (rest.startsWith("(")) {
+          let depth = 0;
+          let end = -1;
+          for (let i = 0; i < rest.length; i++) {
+            if (rest[i] === "(") depth++;
+            else if (rest[i] === ")" && --depth === 0) { end = i; break; }
+          }
+          if (end > 0) { sub = rest.slice(1, end); rest = rest.slice(end + 1); }
+        }
+        return { title: m[1], sub: sentence(sub), extra: rest.replace(/^[.\s]+/, ""), dated: true, multi: / (to|or) /.test(m[1]) || /s$/.test(m[1]) };
+      }
+      if (/^Unknown\./.test(y)) return { title: "No Reliable Date", sub: sentence(y.replace(/^Unknown\.\s*/, "")), extra: "", dated: false, multi: false };
+      if (/^Vintage Reissue/.test(y)) return { title: "Vintage Reissue", sub: sentence(y.replace(/^Vintage Reissue\s*\(([^)]*)\),\s*/, "$1, ")), extra: "", dated: false, multi: true };
+      if (/^Could not determine year\./.test(y)) return { title: "Recount the Digits", sub: sentence(y.replace(/^Could not determine year\.\s*/, "")), extra: "", dated: false, multi: false };
+      if (/^Made in Mexico/.test(y)) return { title: "Made in Mexico", sub: sentence(y.replace(/^Made in Mexico\s*\(([^)]*)\)\.\s*/, "$1. ")), extra: "", dated: false, multi: true };
+      return { title: "See the Note Below", sub: sentence(y), extra: "", dated: false, multi: false };
+    };
+    const chartFor = (year: string) => {
+      if (/Bridge plate/.test(year)) return "#bridge-plate";
+      if (/L-series/.test(year)) return "#l-series";
+      if (/F-plate/.test(year)) return "#f-plate";
+      if (/Neck plate serial/.test(year)) return "#neck-plate-serials";
+      if (/Vintage Reissue/.test(year)) return "#v-prefix";
+      if (/Custom Shop/.test(year)) return "#custom-shop";
+      if (/Japan|Mexico/.test(year)) return "#import-serials";
+      if (/^[A-Z]/.test(raw) || /^76/.test(raw)) return "#headstock-serials";
+      return "#charts";
+    };
+    const seg = (text: string, cls: string, label: string) => (text ? `<span class="seg ${cls}"><span class="seg__d">${esc(text)}</span><span class="seg__l">${label}</span></span>` : "");
+    const breakdown = (year: string, title: string) => {
+      const one = /^\d{4}$/.test(title);
+      let m: RegExpExecArray | null;
+      if ((m = /^US(\d{2})(\d*)$/.exec(raw)) && one) return seg("US", "b", "Made in USA") + seg(m[1], "y", `Year<br><b>${title}</b>`) + seg(m[2], "r", "Sequence");
+      if ((m = /^(MX|JD)(\d{2})(\d*)$/.exec(raw)) && one) return seg(m[1], "b", m[1] === "MX" ? "Mexico" : "Japan") + seg(m[2], "y", `Year<br><b>${title}</b>`) + seg(m[3], "r", "Sequence");
+      if ((m = /^([MC])([NZ])(\d)(\d*)$/.exec(raw)) && one) return seg(m[1], "b", m[1] === "M" ? "Mexico" : "Custom Shop") + seg(m[2], "d", m[2] === "N" ? "1990s" : "2000s") + seg(m[3], "y", `Year<br><b>${title}</b>`) + seg(m[4], "r", "Sequence");
+      if ((m = /^([SENZ])(\d)(\d*)$/.exec(raw)) && one && !/Japan/.test(year)) return seg(m[1], "d", `${title.slice(0, 3)}0s`) + seg(m[2], "y", `Year<br><b>${title}</b>`) + seg(m[3], "r", "Sequence");
+      if ((m = /^L(\d{5})$/.exec(raw)) && one) return seg("L", "b", "L-series") + seg(m[1], "r", `Sequence, not a date<br><b>${title} range</b>`);
+      if ((m = /^76(\d+)$/.exec(raw)) && title === "1976") return seg("76", "y", "Year<br><b>1976</b>") + seg(m[1], "r", "Sequence");
+      return "";
+    };
+
+    const XC: Record<string, [string, string, string]> = {
+      neck: ["Neck Heel Dates", "/fender-neck-dates/", "Read the date on the end of the neck."],
+      pots: ["Pot Codes", "/fender-pot-codes/", "Date the volume and tone pots."],
+      body: ["Body Dates", "/fender-body-dates/", "Find the date Fender left on the body."],
+      pickups: ["Pickup Dates", "/fender-pickup-dates/", "Read the date on the base of a pickup."],
+      logo: ["Headstock Logos", "/fender-physical-features/#logo", "Match the logo to its era."],
+      tuners: ["Tuners", "/fender-physical-features/#tuners", "Compare the tuner stampings."],
+    };
+    const MODELS: [string, string][] = [["Stratocaster", "/fender-stratocaster-dating-guide/"], ["Telecaster", "/fender-telecaster-dating-guide/"], ["Jazzmaster", "/fender-jazzmaster-dating-guide/"], ["Jaguar", "/fender-jaguar-dating-guide/"], ["Mustang", "/fender-mustang-dating-guide/"], ["Precision Bass", "/fender-precision-bass-dating-guide/"], ["Jazz Bass", "/fender-jazz-bass-dating-guide/"]];
+    const crossCheck = (lede: string) => `
+      <section class="xc" id="fsl-xcheck" aria-labelledby="fsl-xc-h">
+        <p class="eyebrow">Next step</p>
+        <h3 id="fsl-xc-h">Now confirm it with the guitar itself</h3>
+        <p class="xc__lede">${lede}</p>
+        <div class="xc__grid">${Object.entries(XC).map(([k, [name, href, copy]], i) => `<a class="xc__card" href="${href}" target="_blank" rel="noopener">
+          <span class="xc__media"><img src="${CFG.xc[k] || ""}" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="xc__n">${i + 1}</span></span>
+          <span class="xc__body"><strong>${esc(name)}</strong><small>${esc(copy)}</small></span><span class="xc__go" aria-hidden="true">→</span></a>`).join("")}</div>
+        <div class="xc__ex">
+          ${img("worked")}
+          <p class="xc__ex-text"><span class="eyebrow">Worked example from Joe’s bench</span><strong>204663: is it really a 1967?</strong></p>
+          <a class="xc__ex-btn" href="#worked-example">See how the parts confirm the year <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="xc__models"><b>Model dating guides:</b> ${MODELS.map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</p>
+        <p class="xc__help">Still unsure? <a href="/free-appraisal/fender/" target="_blank" rel="noopener">Send Joe photos for a free Fender appraisal →</a></p>
+      </section>`;
+
+    const renderResult = (o: Extract<Outcome, { kind: "result" }>, focus: boolean) => {
+      const d = read(o.year);
+      const tone = o.warn || !d.dated ? "warn" : d.multi ? "mid" : "good";
+      const badge = o.warn || !d.dated ? "Check the guitar" : d.multi ? "Date range" : "Chart match";
+      const bd = breakdown(o.year, d.title);
+      const worth = d.dated ? `${d.title} ` : "";
+      setStage(`
+        <div class="result">
+          <div class="step__top"><button type="button" class="link-btn" data-back>← Back</button><span class="step__count">Your result</span></div>
+          ${chips()}
+          <div class="res">
+            <div class="res__head"><span class="eyebrow">Lookup result</span><span class="badge badge--${tone}">${badge}</span></div>
+            <h2 class="res__title" tabindex="-1" data-focus>${esc(d.title)}</h2>
+            ${bd ? `<div class="bd" aria-label="How the number reads">${bd}</div>` : ""}
+            ${d.sub ? `<p class="res__sub">${esc(d.sub)}</p>` : ""}
+            ${d.extra ? `<p class="res__note">${esc(d.extra)}</p>` : ""}
+            ${o.warn ? `<p class="res__warn"><strong>R-prefix serial numbers are not a reliable dating method for Fender Custom Shop guitars.</strong> The R number is stamped when the neck blank is cut, not when the guitar is completed, so it can be years off from the actual build date. The only reliable sources are the Certificate of Authenticity (COA) or contacting the Fender Custom Shop directly. <a href="#custom-shop">Read more about R-prefix serials</a></p>` : ""}
+            <p class="res__note"><strong>A real serial isn’t proof of a real guitar.</strong> Fakes and parts-swapped guitars can carry legitimate-looking numbers. Confirm the year against the neck heel date, pot codes and pickups before you buy or sell, or read <a href="/how-to-spot-a-fake-fender/" target="_blank" rel="noopener">how to spot a fake Fender</a>.</p>
+            <div class="res__actions">
+              <a class="btn btn--gold" href="#fsl-xcheck" data-jump>Cross-check it <span aria-hidden="true">↓</span></a>
+              <a class="btn btn--ghost" href="${chartFor(o.year)}">See the matching chart</a>
+              <button type="button" class="link-btn" data-again>Look up another number</button>
+            </div>
+            <form class="mail" data-mail novalidate>
+              <p class="mail__title">Email me this dating report</p>
+              <p class="mail__lede">We’ll send your serial, its approximate year, the cross-dating checklist and what drives the value, plus a quick way to get it appraised. No spam.</p>
+              <div class="mail__row">
+                <label class="sr" for="fsl-email">Your email address</label>
+                <input id="fsl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <button type="submit">Email it to me</button>
+              </div>
+              <label class="mail__consent"><input type="checkbox" name="consent"><span>Email me my dating report and it’s OK for Joe’s Vintage Guitars to follow up. You can opt out anytime.</span></label>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+              <p class="mail__status" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </div>
+        <aside class="appr" aria-labelledby="fsl-appr-h">
+          <div class="appr__text">
+            <h3 class="appr__title" id="fsl-appr-h">What’s your ${esc(worth)}Fender worth?</h3>
+            <p class="appr__copy">A serial number is only the starting point. Send Joe photos and he’ll check the model, parts and repairs, then give you a free value range.</p>
+          </div>
+          <div class="appr__actions">
+            <a class="btn btn--gold" href="/free-appraisal/fender/" target="_blank" rel="noopener">Get a Free Appraisal <span aria-hidden="true">→</span></a>
+            <a class="appr__sell" href="/sell-my-fender-guitar/" target="_blank" rel="noopener">Thinking of selling? Read the Sell My Fender guide</a>
+          </div>
+        </aside>
+        ${crossCheck(`Fender pulled serial plates out of bins in no particular order${d.multi ? ", and this number fits more than one year" : ""}. The dates Fender left on the parts narrow it down. Start with these:`)}`, focus);
+      $("[data-back]", stage)!.addEventListener("click", back);
+      $("[data-again]", stage)!.addEventListener("click", () => { raw = ""; path = []; input.value = ""; chip.hidden = true; clearStage(); input.focus(); window.scrollTo({ top: form.getBoundingClientRect().top + scrollY - 24, behavior: "smooth" }); });
+      $("[data-jump]", stage)!.addEventListener("click", (e) => { e.preventDefault(); $("#fsl-xcheck", stage)!.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      wireChips();
+      wireMail(o.year);
+    };
+
+    const renderFallback = (focus: boolean) => {
+      setStage(`
+        <div class="result">
+          <div class="step__top"><button type="button" class="link-btn" data-back>← Back</button><span class="step__count">Your result</span></div>
+          ${chips()}
+          <div class="res">
+            <div class="res__head"><span class="eyebrow">Lookup result</span><span class="badge badge--warn">Not in the charts</span></div>
+            <h2 class="res__title" tabindex="-1" data-focus>No Match</h2>
+            <p class="res__copy">We couldn’t read that number from the charts. Check each character and try again. Some older or rare Fenders need a hands-on look: call or text Joe at <a href="${esc(CFG.tel)}">${esc(CFG.phone)}</a>, or <a href="/free-appraisal/fender/" target="_blank" rel="noopener">send photos for a free appraisal</a>.</p>
+            <div class="res__actions">
+              <a class="btn btn--gold" href="#fsl-xcheck" data-jump>Date it by its parts <span aria-hidden="true">↓</span></a>
+              <a class="btn btn--ghost" href="#charts">See the serial charts</a>
+              <button type="button" class="link-btn" data-again>Look up another number</button>
+            </div>
+          </div>
+        </div>
+        ${crossCheck("A Fender can still be dated without its serial number. The dates Fender left on the parts do the work. Start with these:")}`, focus);
+      $("[data-back]", stage)!.addEventListener("click", back);
+      $("[data-again]", stage)!.addEventListener("click", () => { raw = ""; path = []; input.value = ""; chip.hidden = true; clearStage(); input.focus(); });
+      $("[data-jump]", stage)!.addEventListener("click", (e) => { e.preventDefault(); $("#fsl-xcheck", stage)!.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      wireChips();
+    };
+
+    // Email-me-this-report: same endpoint and payload as the earlier form.
+    const wireMail = (year: string) => {
+      const mail = $<HTMLFormElement>("[data-mail]", stage)!;
+      const email = $<HTMLInputElement>('input[name="email"]', mail)!;
+      const consent = $<HTMLInputElement>('input[name="consent"]', mail)!;
+      const honeypot = $<HTMLInputElement>('input[name="_gotcha"]', mail)!;
+      const status = $(".mail__status", mail)!;
+      const submit = $<HTMLButtonElement>('button[type="submit"]', mail)!;
+      const say = (msg: string, ok: boolean) => { status.textContent = msg; status.classList.toggle("is-ok", ok); status.classList.toggle("is-error", !ok); status.hidden = false; };
+      mail.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (honeypot.value.trim() !== "") { say("Thanks! Check your inbox shortly.", true); return; }
+        const address = email.value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(address)) { say("Please enter a valid email address.", false); email.focus(); return; }
+        if (!consent.checked) { say("Please check the box so we can email your report.", false); consent.focus(); return; }
+        submit.disabled = true;
+        say("Sending your report…", true);
+        try {
+          const res = await fetch("/api/serial-report", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ email: address, serial: raw, year, consent: true, _gotcha: honeypot.value }),
+          });
+          const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+          if (res.ok && data.ok) {
+            say("Sent! Check your inbox for your Fender dating report.", true);
+            track("fender_serial_report_request", { serial_prefix: serialPrefix(raw), decoded_year: year });
+          } else { submit.disabled = false; say(data.error || "Something went wrong. Please try again.", false); }
+        } catch { submit.disabled = false; say("Network error. Please try again.", false); }
+      });
+    };
+
+    const render = (focus = true, fresh = false) => {
+      explore = false;
+      const o = outcome();
+      if (o.kind === "ask") { renderStep(o.step, o.note, focus); return; }
+      if (o.kind === "result") {
+        renderResult(o, focus);
+        if (fresh) track("fender_serial_decode", { outcome: "result", serial_prefix: serialPrefix(raw), decoded_year: o.year });
+        return;
+      }
+      renderFallback(focus);
+      if (fresh) track("fender_serial_decode", { outcome: "fallback", serial_prefix: serialPrefix(raw) });
+    };
+
+    const renderExplore = () => {
+      explore = true;
+      setStage(`
+        <div class="step">
+          <div class="step__top"><button type="button" class="link-btn" data-close>× Close</button><span class="step__count">Finding your number</span></div>
+          <h2 class="step__title" tabindex="-1" data-focus>Where to look on a Fender</h2>
+          <p class="step__help">Hover over or tap the numbered spots. Found it? Type it in the box above.</p>
+          ${renderMap(EXPLORE)}
+        </div>`);
+      wireMap(EXPLORE);
+      $("[data-close]", stage)!.addEventListener("click", () => { explore = false; if (raw) { render(); return; } clearStage(); input.focus(); });
+    };
+
+    // ---------- Start ----------
+    const start = (value: string) => {
+      const r = norm(value);
+      errorEl.textContent = "";
+      if (!r) { errorEl.textContent = "Type the complete serial number first."; input.focus(); return; }
+      if (!/^[A-Z0-9]+$/.test(r) || r.length > 20) { errorEl.textContent = "Use the letters and numbers in the serial. Spaces and hyphens are accepted."; return; }
+      raw = r;
+      path = [];
+      render(true, true);
+    };
+    form.addEventListener("submit", (e) => { e.preventDefault(); start(input.value); });
+    input.addEventListener("input", () => {
+      const s = sniff(input.value);
+      chip.hidden = !s;
+      if (s) { chip.className = `sniff sniff--${s[0]}`; chip.textContent = s[1]; }
+      errorEl.textContent = "";
+    });
+    $("#fsl-find-link")!.addEventListener("click", (e) => { e.preventDefault(); if (explore) return; renderExplore(); });
+
+    // On narrow screens the site's chat, phone and email buttons can sit on top of the serial box. They fade
+    // out only while they would cover that row (same behaviour as the Gibson lookup).
+    const quick = document.querySelector('aside[aria-label="Quick contact"]');
+    const entryRow = $(".entry__row");
+    if (quick && entryRow) {
+      const check = () => {
+        const a = quick.getBoundingClientRect();
+        const b = entryRow.getBoundingClientRect();
+        quick.classList.toggle("qc-tucked", a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
+      };
+      addEventListener("scroll", check, { passive: true });
+      addEventListener("resize", check);
+      check();
+    }
+
+    // For testing in the console.
+    (globalThis as unknown as Record<string, unknown>).__fenderLookup = { start, answer: (choice: string) => { const o = outcome(); if (o.kind === "ask") answer(o.step, choice); }, outcome, path: () => path };
+  }
+</script>
