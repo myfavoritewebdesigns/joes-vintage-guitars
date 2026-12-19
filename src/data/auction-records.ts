@@ -66,8 +66,8 @@ export const bassHighs = bassRecords.map(r=>{const p=r.priorSales?.reduce<PriorS
 export const acousticRecord = ranked.find(r=>r.type==='acoustic')!;
 export const lesPaulRecord = byId.oxblood;
 export const ordinaryModels = [
- {label:'Les Paul Standard, 1958 To 1960 Sunburst With Humbuckers',low:315350,high:501650,plus:true,href:'/vintage-gibson-les-paul-market-value-guide/'},
- {label:'Les Paul Standard, 1957 To 1958 Goldtop With Humbuckers',low:122000,high:225000,href:'/vintage-gibson-les-paul-market-value-guide/'},
+ {label:'Les Paul Standard, 1958 To 1960 Sunburst With Humbuckers',low:280000,high:455000,plus:true,href:'/vintage-gibson-les-paul-market-value-guide/'},
+ {label:'Les Paul Standard, 1957 To 1958 Goldtop With Humbuckers',low:118000,high:218000,href:'/vintage-gibson-les-paul-market-value-guide/'},
  {label:'Les Paul Custom, 1957 To 1961',low:73550,high:147000,href:'/vintage-gibson-les-paul-custom-value-guide/'},
  {label:'Stratocaster, Early Spring 1954',low:88000,high:184800,href:'/vintage-fender-stratocaster-value-guide/1954/'},
  {label:'Broadcaster, 1950',low:129000,high:215000,href:'/vintage-fender-telecaster-value-guide/1950-broadcaster/'},
