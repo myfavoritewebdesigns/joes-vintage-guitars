@@ -17,13 +17,13 @@ For comparisons with other Fender models, my [vintage Fender value guide](/vinta
 | 1961 | $9,350 to $12,500 | Slab board; original finish and pickups drive placement. |
 | 1962, Early Slab Board | $9,150 to $11,750 | Shared slab-era reference; slab premium over veneer. |
 | 1962, Veneer Board | $9,050 to $11,600 | Slab to veneer transition during spring. |
-| 1963 | $9,350 to $12,000 | Veneer board and unbound neck. |
-| 1964 | $9,350 to $12,000 | Logo and dot-material transitions; still pre-CBS. |
-| 1965 | $6,100 to $7,850 | CBS purchase in January; binding arrives late in year. |
-| 1966 | $5,550 to $7,250 | Bound dots give way to blocks around midyear. |
-| 1967 | $5,800 to $7,550 | Bound blocks; later logo and headstock changes. |
-| 1968 | $5,600 to $7,300 | CBS bound-block version; original sunburst. |
-| 1969 | $5,550 to $7,250 | Late 1960s bound-block configuration. |
+| 1963 | $8,900 to $11,400 | Veneer board and unbound neck. |
+| 1964 | $8,900 to $11,400 | Logo and dot-material transitions; still pre-CBS. |
+| 1965 | $5,600 to $7,200 | CBS purchase in January; binding arrives late in year. |
+| 1966 | $5,100 to $6,700 | Bound dots give way to blocks around midyear. |
+| 1967 | $5,300 to $6,900 | Bound blocks; later logo and headstock changes. |
+| 1968 | $5,200 to $6,700 | CBS bound-block version; original sunburst. |
+| 1969 | $5,100 to $6,700 | Late 1960s bound-block configuration. |
 | 1970 | $3,500 to $4,850 | 1970s sunburst reference; custom colors excluded. |
 | 1971 | $3,500 to $4,850 | Original pickups and dual circuit retained. |
 | 1972 | $3,550 to $4,900 | Sunburst and rosewood-board reference. |
@@ -73,9 +73,9 @@ An original finish with honest playing wear is a different purchase from a fresh
 
 Pre-CBS refers to manufacture before CBS bought Fender in January 1965. The ownership date doesn't create a single overnight specification change. Jazzmasters built during 1965 move through changes to knobs, plates and tuners, with fingerboard binding appearing late in the year.
 
-Bound dot-marker necks precede the block-inlay version that arrives around mid-1966. A clean bound-dot guitar can interest a different buyer from a worn earlier-style 1965. The $6,100 to $7,850 row covers played sunburst guitars; it isn't an upper limit for every transitional example.
+Bound dot-marker necks precede the block-inlay version that arrives around mid-1966. A clean bound-dot guitar can interest a different buyer from a worn earlier-style 1965. The $5,600 to $7,200 row covers played sunburst guitars; it isn't an upper limit for every transitional example.
 
-The later 1960s range reaches $9,000 for cleaner guitars and desirable configurations. That doesn't make every 1967 worth more than every 1965. Condition and configuration can outweigh the calendar year.
+The later 1960s range reaches $8,300 for cleaner guitars and desirable configurations. That doesn't make every 1967 worth more than every 1965. Condition and configuration can outweigh the calendar year.
 
 <figure>
 
