@@ -4,6 +4,16 @@ Releases to https://www.joesvintageguitarsaz.com, newest first, so a ranking mov
 against what changed that day. Design decisions and their reasons live in the Decision log in
 `CLAUDE.md`.
 
+## 2026-12-21
+
+- **Removed three bare Product items from the sitewide business schema.** The 2026-12-16 schema
+  cleanup (PR #342) added a `seeks` list to the MusicStore node in `Layout.astro` with three
+  `Product` items carrying only a name ("Vintage guitars", "Vintage amplifiers and effects",
+  "Guitar collections"). Google read them as product snippets and flagged each one on every
+  recrawled page ("Either offers, review, or aggregateRating should be specified"). The list is
+  gone; nothing else in the business entry changed. Schema only, no visible change, no page dates
+  moved. Ships alone as a fix to a broken change.
+
 ## Unreleased (preview, awaiting Joe's approval)
 
 - **Old WordPress original image addresses work again.** 354 original upload files copied byte for
