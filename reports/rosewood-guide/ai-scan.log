@@ -1,0 +1,17 @@
+=== src/content/blog/brazilian-vs-indian-rosewood-vintage-guitar.md  [policy: longform] ===
+  DOCUMENT-LEVEL CHECKS (whole-draft, no line number):
+    [ok  ] contrast-pivot density     contrast density ok 0.17/200w
+    [ok  ] sentence-length variation  sentence variance ok SD 29.0
+    [off ] specificity floor          not run under policy 'longform'
+    [ok  ] section-template rhythm    heading template ok
+    [WARN] data tables                DATA TABLE x2: blocks are the house default; a table needs a real reason or a request - -
+    [ok  ] staccato beats             staccato beat ok (none)
+    [ok  ] contractions               contractions ok 12.14/1000 words
+    [ok  ] bold-label case            bold labels ok (11 checked)
+    [ok  ] reaction emoji             reaction emoji ok (none)
+    [ok  ] praise stacking            praise stacking ok
+    [off ] social channel checks      not run under policy 'longform'
+    [n/a ] cross-draft similarity     needs 2+ inputs and --batch
+  metrics: words=4819 contrast=0.17/200w (4 hits) sentence_sd=28.97 exempted=0
+  (of the totals below, document-level: BAN 0, WARN 1)
+SUMMARY src/content/blog/brazilian-vs-indian-rosewood-vintage-guitar.md: PASS - BAN 0, WARN 1

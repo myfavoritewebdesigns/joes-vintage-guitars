@@ -1,0 +1,18 @@
+{
+  "client": "Joe's Vintage Guitars",
+  "vertical": "vintage-guitars",
+  "jurisdiction": "GLOBAL; general US export guidance",
+  "mode": "New",
+  "page_type": "Blog",
+  "date_drafted": "2026-12-10",
+  "drafter": "Codex / owner: Joe",
+  "public_facing_safe_confirmed": false,
+  "reviewer_name": "",
+  "reviewer_role": "",
+  "status": "pending",
+  "countersigned_record": "",
+  "review_date": "",
+  "source_sha256": "4dff761a9758824346ed39c53e8d251eeca9ab2f8fde4692adcb25bb3121ad24",
+  "source_ledger": "sources.md",
+  "notes": "Draft PR only. No human or professional approval asserted."
+}
