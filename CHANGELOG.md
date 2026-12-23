@@ -4,6 +4,13 @@ Releases to https://www.joesvintageguitarsaz.com, newest first, so a ranking mov
 against what changed that day. Design decisions and their reasons live in the Decision log in
 `CLAUDE.md`.
 
+## 2026-12-23
+
+- **Removed the last bare Product item, on `/videos/where-to-find-fender-serial-numbers/`.** The
+  video's `about` list called the Fender Jaguar a `Product` with no offer, review or rating, which
+  Google flags as a product snippet error. It is now a `Thing` with the same name and Wikipedia
+  link. Schema only, no visible change, no page date moved.
+
 ## 2026-12-21
 
 - **Removed three bare Product items from the sitewide business schema.** The 2026-12-16 schema
