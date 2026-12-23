@@ -6,6 +6,10 @@ against what changed that day. Design decisions and their reasons live in the De
 
 ## 2026-12-23
 
+- **Fixed the TikTok link sitewide.** The header, phone menu, footer and the business entry's
+  `sameAs` pointed to `@joesvintageguitar`, an account that doesn't exist. They now point to
+  Joe's real account, `@joesvintageguitars`. One address in `src/config/site.ts`, two lines. A
+  broken-link fix, so it ships alone and at once. No page dates moved.
 - **Removed the last bare Product item, on `/videos/where-to-find-fender-serial-numbers/`.** The
   video's `about` list called the Fender Jaguar a `Product` with no offer, review or rating, which
   Google flags as a product snippet error. It is now a `Thing` with the same name and Wikipedia
