@@ -6,6 +6,11 @@ against what changed that day. Design decisions and their reasons live in the De
 
 ## 2026-12-23
 
+- **Five old guide addresses redirect again.** `/vintage-gibson-l-00-value-guide/` and the old
+  L-0 and L-00 authentication guide addresses returned 404. Cloudflare Pages ignored the last five
+  rules in `public/_redirects`: it allows 100 wildcard rules and counts every rule after the first
+  wildcard. The wildcard rules moved to the bottom, so 27 count now instead of 105. No rule was
+  added, removed or retargeted, and no page changed.
 - **Fixed the TikTok link sitewide.** The header, phone menu, footer and the business entry's
   `sameAs` pointed to `@joesvintageguitar`, an account that doesn't exist. They now point to
   Joe's real account, `@joesvintageguitars`. One address in `src/config/site.ts`, two lines. A
