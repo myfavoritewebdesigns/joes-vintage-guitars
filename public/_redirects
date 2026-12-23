@@ -5,7 +5,6 @@
 /rickenbacker-authentication-and-value-guides /blog/ 301
 /rickenbacker-authentication-and-value-guides/ /blog/ 301
 /category/rickenbacker /blog/ 301
-/category/rickenbacker/* /blog/ 301
 # The Guild model charts moved back onto the Guild lookup (2026-12-02). The
 # browser keeps #models-1965 and the other chart anchors, which exist there too.
 /guild-model-prefix-serial-number-charts /guild-serial-number-lookup/ 301
@@ -26,19 +25,8 @@
 # so the splats cannot shadow a real page.
 /feed              /feed.xml      301
 /feed/             /feed.xml      301
-/feed/*            /feed.xml      301
 /comments/feed     /feed.xml      301
 /comments/feed/    /feed.xml      301
-/comments/feed/*   /feed.xml      301
-/post/:slug/feed   /post/:slug/   301
-/post/:slug/feed/  /post/:slug/   301
-/post/:slug/feed/* /post/:slug/   301
-/category/:cat/feed   /category/:cat/   301
-/category/:cat/feed/  /category/:cat/   301
-/category/:cat/feed/* /category/:cat/   301
-
-# --- Tag archives: never rebuilt. Send to the blog index. ---
-/tag/*  /blog/  301
 
 # Corrected date: the published orange label reads A 20058, a 1955 serial.
 /post/bob-denton-1957-gibson-j200   /post/bob-denton-1955-gibson-j200/  301
@@ -52,23 +40,6 @@
 #     value-evaluation (2026-08-07), so the route no longer builds. ---
 /category/uncategorized     /blog/  301
 /category/uncategorized/    /blog/  301
-/category/uncategorized/*   /blog/  301
-
-# --- Author archive: single-author site. Send to About Joe. ---
-/author/*  /about-me/  301
-
-# --- Date archives (year and year/month): never rebuilt. Send to the blog index. ---
-/2016/*  /blog/  301
-/2017/*  /blog/  301
-/2018/*  /blog/  301
-/2019/*  /blog/  301
-/2020/*  /blog/  301
-/2021/*  /blog/  301
-/2022/*  /blog/  301
-/2023/*  /blog/  301
-/2024/*  /blog/  301
-/2025/*  /blog/  301
-/2026/*  /blog/  301
 
 # Cutover: old WordPress sitemap URLs -> new Astro sitemap (GSC + external refs)
 /sitemap_index.xml     /sitemap-index.xml   301
@@ -108,7 +79,6 @@
 /vintage-guitar-appraisal/                                       /free-appraisal/                      301
 /vintage-guitar-resource-center                                  /blog/                                301
 /vintage-guitar-resource-center/                                 /blog/                                301
-/vintage-guitar-resource-center/*                                /blog/                                301
 /post/1968-gibson-es335-guide                                    /post/1968-gibson-es-335-guide/       301
 /post/1968-gibson-es335-guide/                                   /post/1968-gibson-es-335-guide/       301
 /post/how-to-identify-the-manufacture-date-of-a-gretsch-guitar   /gretsch-serial-number-lookup/        301
@@ -161,8 +131,6 @@
 /post/martin-serial-and-model-numbers/amp/                       /martin-serial-and-model-numbers/     301
 
 # Generic suffix form: a post's AMP twin belongs on the post itself.
-/post/:slug/amp                                                  /post/:slug/                          301
-/post/:slug/amp/                                                 /post/:slug/                          301
 
 # Homepage AMP. Listed before the /amp/* splat so it cannot resolve to an
 # empty splat.
@@ -171,7 +139,6 @@
 
 # Prefix form. The AMP plugin mirrored the real site structure, so the splat is
 # the live path (e.g. /amp/free-appraisal/ -> /free-appraisal/).
-/amp/*                                                           /:splat                               301
 
 # Consolidated L-0 / L-00 guide requested by Joe.
 /vintage-gibson-l-0-value-guide /vintage-gibson-l-0-l-00-value-guide/ 301
@@ -182,3 +149,40 @@
 /gibson-l-0-authentication-guide/ /vintage-gibson-l-0-l-00-value-guide/#authentication-checklist 301
 /gibson-l-00-authentication-guide /vintage-gibson-l-0-l-00-value-guide/#authentication-checklist 301
 /gibson-l-00-authentication-guide/ /vintage-gibson-l-0-l-00-value-guide/#authentication-checklist 301
+
+# ---------------------------------------------------------------------------
+# WILDCARD AND :PLACEHOLDER RULES. KEEP THIS BLOCK LAST.
+# Cloudflare Pages reads at most 100 "dynamic" rules, and every line after the
+# first wildcard or placeholder counts as one, plain or not. With these mixed in
+# above, the last plain rules in the file were silently ignored (404). Add new
+# plain rules ABOVE this block.
+# Feeds: splats also catch WordPress format variants. Tag, author and date
+# archives were never rebuilt. /amp/* is the AMP prefix form; its splat is the
+# live path.
+/category/rickenbacker/* /blog/ 301
+/feed/*            /feed.xml      301
+/comments/feed/*   /feed.xml      301
+/post/:slug/feed   /post/:slug/   301
+/post/:slug/feed/  /post/:slug/   301
+/post/:slug/feed/* /post/:slug/   301
+/category/:cat/feed   /category/:cat/   301
+/category/:cat/feed/  /category/:cat/   301
+/category/:cat/feed/* /category/:cat/   301
+/tag/*  /blog/  301
+/category/uncategorized/*   /blog/  301
+/author/*  /about-me/  301
+/2016/*  /blog/  301
+/2017/*  /blog/  301
+/2018/*  /blog/  301
+/2019/*  /blog/  301
+/2020/*  /blog/  301
+/2021/*  /blog/  301
+/2022/*  /blog/  301
+/2023/*  /blog/  301
+/2024/*  /blog/  301
+/2025/*  /blog/  301
+/2026/*  /blog/  301
+/vintage-guitar-resource-center/*                                /blog/                                301
+/post/:slug/amp                                                  /post/:slug/                          301
+/post/:slug/amp/                                                 /post/:slug/                          301
+/amp/*                                                           /:splat                               301

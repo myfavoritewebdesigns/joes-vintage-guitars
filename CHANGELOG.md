@@ -6,6 +6,14 @@ against what changed that day. Design decisions and their reasons live in the De
 
 ## 2026-12-23
 
+- **Five old Gibson L-0 and L-00 addresses redirect again.** Cloudflare Pages reads at most 100
+  wildcard or placeholder rules, and counts every line after the first one. Five plain rules at the
+  bottom of `public/_redirects` were past that line and answered 404 (the Dec 16 sitemap release
+  added one line and pushed the fifth over). All 27 wildcard rules now sit last. Same rules, same
+  targets.
+- **Old prices removed from two posts' hidden FAQ data.** The Gretsch Duo Jet and Gibson Firebird
+  "what is it worth" answers in the markup now match the text on the page. Nothing visible changed
+  and no page dates moved.
 - **Fixed the TikTok link sitewide.** The header, phone menu, footer and the business entry's
   `sameAs` pointed to `@joesvintageguitar`, an account that doesn't exist. They now point to
   Joe's real account, `@joesvintageguitars`. One address in `src/config/site.ts`, two lines. A
