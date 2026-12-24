@@ -1,3 +1,9 @@
+# RULE ORDER: every exact rule goes ABOVE the wildcard block at the bottom.
+# Cloudflare Pages allows 100 wildcard (* or :name) rules, and counts every rule
+# after the first wildcard toward that 100, exact ones included. Rules past the
+# limit are ignored without an error. Five were on 2026-12-23. Add new exact
+# rules above the "WILDCARD RULES" line, never below it.
+#
 # Cloudflare Pages 301s for WordPress-only URL shapes that have no equivalent
 # on the static rebuild. Top-level page slugs and /post/<slug>/ URLs were
 # preserved 1:1, so they need no rules here (and adding any would risk loops).
@@ -20,9 +26,7 @@
 # from real nested routes, so a wildcard would catch live pages.
 
 # --- Feeds. The real feed now lives at /feed.xml (src/pages/feed.xml.ts). ---
-# Splat rules also catch WordPress format variants (/feed/atom/, /feed/rss2/,
-# /post/<slug>/feed/atom/, and so on). No built route contains a /feed segment,
-# so the splats cannot shadow a real page.
+# The wildcard feed rules are at the bottom of this file.
 /feed              /feed.xml      301
 /feed/             /feed.xml      301
 /comments/feed     /feed.xml      301
@@ -116,11 +120,11 @@
 # page, so these are true 301s, not the soft-404 pattern we deliberately avoid
 # for the query-string and /wp-content 404s.
 #
-# ORDER MATTERS, first match wins. The rule above for dating-a-les-paul stays
-# ahead of everything here because that post has no live base page. The three
-# guides below moved OUT of /post/ at cutover, so each needs an explicit rule
-# ahead of the generic /post/:slug/amp rule; without it they would land on
-# /post/<slug>/ and take a second hop.
+# ORDER MATTERS, first match wins. dating-a-les-paul has no live base page, and
+# the three guides below moved OUT of /post/ at cutover, so each needs an exact
+# rule here. The generic /post/:slug/amp rules are at the bottom of this file;
+# without these exact ones the guides would land on /post/<slug>/ and take a
+# second hop.
 /post/dating-a-les-paul-with-serial-numbers/amp                  /how-to-read-gibson-serial-numbers/   301
 /post/dating-a-les-paul-with-serial-numbers/amp/                 /how-to-read-gibson-serial-numbers/   301
 /post/how-to-read-gibson-serial-numbers/amp                      /how-to-read-gibson-serial-numbers/   301
@@ -130,15 +134,10 @@
 /post/martin-serial-and-model-numbers/amp                        /martin-serial-and-model-numbers/     301
 /post/martin-serial-and-model-numbers/amp/                       /martin-serial-and-model-numbers/     301
 
-# Generic suffix form: a post's AMP twin belongs on the post itself.
-
-# Homepage AMP. Listed before the /amp/* splat so it cannot resolve to an
-# empty splat.
+# Homepage AMP. Must stay above the /amp/* wildcard at the bottom, so it cannot
+# resolve to an empty splat.
 /amp                                                             /                                     301
 /amp/                                                            /                                     301
-
-# Prefix form. The AMP plugin mirrored the real site structure, so the splat is
-# the live path (e.g. /amp/free-appraisal/ -> /free-appraisal/).
 
 # Consolidated L-0 / L-00 guide requested by Joe.
 /vintage-gibson-l-0-value-guide /vintage-gibson-l-0-l-00-value-guide/ 301
@@ -151,15 +150,13 @@
 /gibson-l-00-authentication-guide/ /vintage-gibson-l-0-l-00-value-guide/#authentication-checklist 301
 
 # ---------------------------------------------------------------------------
-# WILDCARD AND :PLACEHOLDER RULES. KEEP THIS BLOCK LAST.
-# Cloudflare Pages reads at most 100 "dynamic" rules, and every line after the
-# first wildcard or placeholder counts as one, plain or not. With these mixed in
-# above, the last plain rules in the file were silently ignored (404). Add new
-# plain rules ABOVE this block.
-# Feeds: splats also catch WordPress format variants. Tag, author and date
-# archives were never rebuilt. /amp/* is the AMP prefix form; its splat is the
-# live path.
+# WILDCARD RULES. Keep this block last. First match wins, so keep its order.
+# ---------------------------------------------------------------------------
+# Rickenbacker category pages. Must stay above the /category/:cat rules.
 /category/rickenbacker/* /blog/ 301
+
+# Feeds: WordPress format variants (/feed/atom/, /post/<slug>/feed/rss2/ and so on).
+# No built route contains a /feed segment, so these cannot shadow a real page.
 /feed/*            /feed.xml      301
 /comments/feed/*   /feed.xml      301
 /post/:slug/feed   /post/:slug/   301
@@ -168,9 +165,17 @@
 /category/:cat/feed   /category/:cat/   301
 /category/:cat/feed/  /category/:cat/   301
 /category/:cat/feed/* /category/:cat/   301
+
+# Tag archives: never rebuilt. Send to the blog index.
 /tag/*  /blog/  301
+
+# Uncategorized: a WordPress leftover (see above).
 /category/uncategorized/*   /blog/  301
+
+# Author archive: single-author site. Send to About Joe.
 /author/*  /about-me/  301
+
+# Date archives (year and year/month): never rebuilt. Send to the blog index.
 /2016/*  /blog/  301
 /2017/*  /blog/  301
 /2018/*  /blog/  301
@@ -182,7 +187,14 @@
 /2024/*  /blog/  301
 /2025/*  /blog/  301
 /2026/*  /blog/  301
+
+# Old resource center.
 /vintage-guitar-resource-center/*                                /blog/                                301
+
+# AMP, suffix form: a post's AMP twin belongs on the post itself.
 /post/:slug/amp                                                  /post/:slug/                          301
 /post/:slug/amp/                                                 /post/:slug/                          301
+
+# AMP, prefix form. The AMP plugin mirrored the real site structure, so the splat is
+# the live path (e.g. /amp/free-appraisal/ -> /free-appraisal/).
 /amp/*                                                           /:splat                               301

@@ -4,16 +4,19 @@ Releases to https://www.joesvintageguitarsaz.com, newest first, so a ranking mov
 against what changed that day. Design decisions and their reasons live in the Decision log in
 `CLAUDE.md`.
 
+## 2026-12-24
+
+- **Old prices corrected in two posts' FAQ markup.** On the Gretsch Duo Jet and Gibson Firebird
+  history posts, the "what is it worth" answer in the FAQ data now matches the answer shown on the
+  page. The October 29 re-price missed both. Nothing visible changed and no page dates moved.
+
 ## 2026-12-23
 
-- **Five old Gibson L-0 and L-00 addresses redirect again.** Cloudflare Pages reads at most 100
-  wildcard or placeholder rules, and counts every line after the first one. Five plain rules at the
-  bottom of `public/_redirects` were past that line and answered 404 (the Dec 16 sitemap release
-  added one line and pushed the fifth over). All 27 wildcard rules now sit last. Same rules, same
-  targets.
-- **Old prices removed from two posts' hidden FAQ data.** The Gretsch Duo Jet and Gibson Firebird
-  "what is it worth" answers in the markup now match the text on the page. Nothing visible changed
-  and no page dates moved.
+- **Five old guide addresses redirect again.** `/vintage-gibson-l-00-value-guide/` and the old
+  L-0 and L-00 authentication guide addresses returned 404. Cloudflare Pages ignored the last five
+  rules in `public/_redirects`: it allows 100 wildcard rules and counts every rule after the first
+  wildcard. The wildcard rules moved to the bottom, so 27 count now instead of 105. No rule was
+  added, removed or retargeted, and no page changed.
 - **Fixed the TikTok link sitewide.** The header, phone menu, footer and the business entry's
   `sameAs` pointed to `@joesvintageguitar`, an account that doesn't exist. They now point to
   Joe's real account, `@joesvintageguitars`. One address in `src/config/site.ts`, two lines. A
