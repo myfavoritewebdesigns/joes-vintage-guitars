@@ -2,6 +2,7 @@ import { guitarGuides } from "../config/site";
 import { appraisalPages } from "../data/appraisal-pages";
 import { authenticationGuides } from "../data/authentication-guides";
 import { phoenixMetroPages } from "../data/phoenix-metro-pages";
+import { groups as reviewGroups } from "../data/reviews/groups";
 import { stratocasterYearGuides } from "../data/stratocasterValueYears";
 import { telecasterValueGuides } from "../data/telecasterValueGuides";
 
@@ -164,6 +165,7 @@ for (const page of phoenixMetroPages) addPage(`/${page.slug}/`, page.navLabel, "
 for (const page of authenticationGuides) addPage(`/how-to-spot-a-fake-${page.brand.toLowerCase()}/`, `How To Spot A Fake ${page.brand}`, "Authentication Guides", true);
 for (const guide of stratocasterYearGuides) addPage(`/vintage-fender-stratocaster-value-guide/${guide.year}/`, `${guide.year} Fender Stratocaster Value Guide`, "Value Guides", true);
 for (const guide of telecasterValueGuides) addPage(`/vintage-fender-telecaster-value-guide/${guide.slug}/`, `${guide.navLabel} Value Guide`, "Value Guides", true);
+for (const group of reviewGroups) if (group.expertPage === null) addPage(`/reverb-reviews/${group.slug}/`, `${group.label} Reverb Reviews`, "Main Pages", true);
 
 export const excludedSiteMapRoutes = new Set<string>([
   "/404/", "/thank-you/", "/jvg-shipping-process/", "/jvg-shipping-process-2/",
