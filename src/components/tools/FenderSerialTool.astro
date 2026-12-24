@@ -168,6 +168,7 @@ const cardImage = (src: string) => resolveImage("images/fender-sn/" + src.split(
           <span>Email me my dating report and it's OK for Joe's Vintage Guitars to follow up. You can opt out anytime.</span>
         </label>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="fsn2-visually-hidden" aria-hidden="true" data-fsn2-hp />
+        <div class="fsn2-emailcap-captcha" data-fsn2-captcha></div>
         <p class="fsn2-emailcap-status" data-fsn2-email-status role="status" aria-live="polite" hidden></p>
       </form>
     </div>
@@ -196,6 +197,7 @@ const cardImage = (src: string) => resolveImage("images/fender-sn/" + src.split(
 
 <script>
   import { decodeSerial, answerStep, type Outcome, type StepId } from "../../data/fender-serials";
+  import { createCaptcha, loadOnFirstUse } from "../../scripts/hcaptcha";
 
   const root = document.querySelector<HTMLElement>("[data-fsn2]");
   if (root) {
@@ -217,7 +219,10 @@ const cardImage = (src: string) => resolveImage("images/fender-sn/" + src.split(
     const emailStatus = root.querySelector<HTMLElement>("[data-fsn2-email-status]");
     const emailSubmit = root.querySelector<HTMLButtonElement>("[data-fsn2-email-submit]");
 
+    const captchaMount = root.querySelector<HTMLElement>("[data-fsn2-captcha]");
+
     let serial = "";
+    let lookup = 0; // goes up each time the email card is cleared for a new lookup
 
     /** Fire a dataLayer event for GA4/Zaraz/GTM. No-ops until a tag is live. */
     const track = (event: string, data: Record<string, unknown> = {}) => {
@@ -233,6 +238,7 @@ const cardImage = (src: string) => resolveImage("images/fender-sn/" + src.split(
     const serialPrefix = (s: string) => (s.match(/^[A-Za-z]+/)?.[0].toUpperCase() ?? "numeric");
 
     const resetEmailCard = () => {
+      lookup++;
       if (!emailForm) return;
       emailForm.reset();
       if (emailStatus) {
@@ -310,7 +316,10 @@ const cardImage = (src: string) => resolveImage("images/fender-sn/" + src.split(
       input.focus();
     });
 
-    if (emailForm && emailInput && emailStatus && emailSubmit) {
+    if (emailForm && emailInput && emailStatus && emailSubmit && captchaMount) {
+      const captcha = createCaptcha(captchaMount);
+      loadOnFirstUse(emailForm, captcha);
+
       const showStatus = (msg: string, ok: boolean) => {
         emailStatus.textContent = msg;
         emailStatus.classList.toggle("is-ok", ok);
@@ -341,6 +350,20 @@ const cardImage = (src: string) => resolveImage("images/fender-sn/" + src.split(
           showStatus("Decode a serial number first, then request the report.", false);
           return;
         }
+        if (!captcha.ready) {
+          showStatus("The security check is still loading. Please wait a moment, tick “I'm human” and try again.", false);
+          if (!(await captcha.load())) showStatus("The security check could not load. Please try again.", false);
+          return;
+        }
+        const token = captcha.token();
+        if (!token) {
+          showStatus("Please tick the “I'm human” box, then request the report.", false);
+          return;
+        }
+        // The visitor can start another lookup while this one is sending, so keep
+        // this one's serial and leave the new card alone when the reply arrives.
+        const sent = { serial, lookup };
+        captcha.reset(); // each answer works once
 
         emailSubmit.disabled = true;
         showStatus("Sending your report…", true);
@@ -350,24 +373,29 @@ const cardImage = (src: string) => resolveImage("images/fender-sn/" + src.split(
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
               email,
-              serial,
+              serial: sent.serial,
               year,
               consent: true,
+              "h-captcha-response": token,
               _gotcha: honeypot?.value ?? "",
             }),
           });
           const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
           if (res.ok && data.ok) {
-            showStatus("Sent! Check your inbox for your Fender dating report.", true);
             track("fender_serial_report_request", {
-              serial_prefix: serialPrefix(serial),
+              serial_prefix: serialPrefix(sent.serial),
               decoded_year: year,
             });
+          }
+          if (sent.lookup !== lookup) return;
+          if (res.ok && data.ok) {
+            showStatus("Sent! Check your inbox for your Fender dating report.", true);
           } else {
             emailSubmit.disabled = false;
             showStatus(data.error || "Something went wrong. Please try again.", false);
           }
         } catch {
+          if (sent.lookup !== lookup) return;
           emailSubmit.disabled = false;
           showStatus("Network error. Please try again.", false);
         }
@@ -693,6 +721,7 @@ const cardImage = (src: string) => resolveImage("images/fender-sn/" + src.split(
     line-height: 1.35;
   }
   .fsn2-emailcap-consent input { margin-top: 2px; }
+  .fsn2-emailcap-captcha:not(:empty) { margin-top: 10px; }
   .fsn2-emailcap-status { margin: 10px 0 0; font-size: 0.85rem; font-weight: 600; }
   .fsn2-emailcap-status.is-ok { color: #2e6b3e; }
   .fsn2-emailcap-status.is-error { color: var(--color-brand-rust-bright); }

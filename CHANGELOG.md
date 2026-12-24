@@ -6,6 +6,11 @@ against what changed that day. Design decisions and their reasons live in the De
 
 ## 2026-12-24
 
+- **Stronger spam checks on the site's three forms.** The contact forms, the photo upload on
+  `/thank-you/` and the emailed Fender dating report now share one set of server checks. A visitor
+  who just sent a contact form still adds photos without a second "I'm human" box. Asking for a
+  dating report now needs that box, and so does sending photos on a later visit. No page copy, title
+  or date changed. After this goes live, send one test lead, one test photo and one test report.
 - **Old prices corrected in two posts' FAQ markup.** On the Gretsch Duo Jet and Gibson Firebird
   history posts, the "what is it worth" answer in the FAQ data now matches the answer shown on the
   page. The October 29 re-price missed both. Nothing visible changed and no page dates moved.

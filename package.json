@@ -17,7 +17,8 @@
     "audit:copy": "node scripts/check-copy.mjs",
     "verify": "pnpm run build && pnpm exec astro check && pnpm run audit:copy",
     "test:indexnow": "node --test scripts/indexnow.test.mjs",
-    "test:image-variants": "node --test scripts/prune-unused-image-variants.test.mjs"
+    "test:image-variants": "node --test scripts/prune-unused-image-variants.test.mjs",
+    "test:forms": "node --experimental-strip-types --test tests/form-security.test.ts"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
