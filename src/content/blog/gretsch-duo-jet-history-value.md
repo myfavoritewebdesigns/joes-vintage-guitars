@@ -342,7 +342,7 @@ Modern reissues are good guitars, but they are worth a fraction of a vintage ori
       "name": "What is my vintage Gretsch Duo Jet worth?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "An all-original single-cut Duo Jet from the 1950s generally falls in the range of about 8,000 to 14,000 dollars in excellent condition, with 1958 to 1961 Filter'Tron guitars a bit under that and double-cut 1960s examples lower still. A first-batch 1953 is worth a strong premium, and any refinish, converted pickups, or added Bigsby lowers the number. Condition and originality matter most, so the only way to know is to have it appraised."
+        "text": "An all-original single-cut Duo Jet from the 1950s generally falls in the range of about $5,400 to $9,000 in excellent condition, with 1958 to 1961 Filter'Tron guitars a bit under that and double-cut 1960s examples lower still. A first-batch 1953 is worth a strong premium, and any refinish, converted pickups, or added Bigsby lowers the number. Condition and originality matter more than anything else, so the only way to know is to have it appraised."
       }
     },
     {

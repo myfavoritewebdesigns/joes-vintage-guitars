@@ -4,6 +4,12 @@ Releases to https://www.joesvintageguitarsaz.com, newest first, so a ranking mov
 against what changed that day. Design decisions and their reasons live in the Decision log in
 `CLAUDE.md`.
 
+## 2026-12-24
+
+- **Old prices corrected in two posts' FAQ markup.** On the Gretsch Duo Jet and Gibson Firebird
+  history posts, the "what is it worth" answer in the FAQ data now matches the answer shown on the
+  page. The October 29 re-price missed both. Nothing visible changed and no page dates moved.
+
 ## 2026-12-23
 
 - **Five old guide addresses redirect again.** `/vintage-gibson-l-00-value-guide/` and the old
