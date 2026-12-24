@@ -6,7 +6,6 @@
 
 /** Cap for the JSON forms. The photo upload has its own, larger limit. */
 const MAX_JSON_BYTES = 50 * 1024;
-const MAX_FIELD_CHARS = 5000;
 const PASS_LIFETIME_SECONDS = 2 * 60 * 60;
 const PASS_PREFIX = "jvg-upload-pass.v1";
 
@@ -69,8 +68,11 @@ export async function readJsonObject(
 export const cleanLine = (value: unknown, max = 400): string =>
   String(value ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max);
 
-/** Free text for the email body: line breaks stay, other control characters go. */
-export const cleanText = (value: unknown, max = MAX_FIELD_CHARS): string =>
+/**
+ * Free text for the email body: line breaks stay, other control characters go.
+ * The cap equals the JSON limit, so a long message is never cut without notice.
+ */
+export const cleanText = (value: unknown, max = MAX_JSON_BYTES): string =>
   String(value ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]+/g, "").trim().slice(0, max);
 
 /**

@@ -23,7 +23,7 @@
  */
 
 import { captchaProblem, cleanLine, EMAIL_RE, json, readJsonObject, sameOrigin } from "../_form-security.ts";
-import { possibleYears } from "../_serial-years.ts";
+import { possibleYears, tidySerial } from "../_serial-years.ts";
 
 interface Env {
   MAILGUN_API_KEY: string;
@@ -187,7 +187,7 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
   }
 
   const email = cleanLine(payload.email);
-  const serial = cleanLine(payload.serial, 40);
+  const serial = tidySerial(payload.serial);
   const year = String(payload.year ?? "").trim();
   const consent = payload.consent === true || payload.consent === "true";
 

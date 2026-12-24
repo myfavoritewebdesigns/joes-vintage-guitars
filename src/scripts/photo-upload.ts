@@ -238,9 +238,10 @@ function init() {
         submit.disabled = false;
         return;
       }
-      if (uploadPass) fd.set("uploadPass", uploadPass);
-      else fd.set("h-captcha-response", captcha.token());
-      const res = await fetch("/api/upload-photos", { method: "POST", body: fd });
+      const headers: Record<string, string> = uploadPass
+        ? { "X-Upload-Pass": uploadPass }
+        : { "X-Captcha-Response": captcha.token() };
+      const res = await fetch("/api/upload-photos", { method: "POST", headers, body: fd });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string; error?: string };
       if (res.ok && body.ok) {
         files = [];

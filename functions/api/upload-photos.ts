@@ -44,17 +44,15 @@ const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/gif", "image/we
 
 const MAX_REQUEST_BYTES = MAX_TOTAL_BYTES + 1024 * 1024; // photos plus the text fields
 
-/** Compare the first bytes of the file with the type it claims to be. */
-async function looksLikeItsType(file: File): Promise<boolean> {
+/** True when the first bytes are a known photo format, whatever the file is named. */
+async function isPhoto(file: File): Promise<boolean> {
   const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
   const ascii = String.fromCharCode(...b);
-  switch (file.type) {
-    case "image/jpeg": return b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
-    case "image/png": return ascii.startsWith("\x89PNG\r\n\x1a\n");
-    case "image/gif": return ascii.startsWith("GIF87a") || ascii.startsWith("GIF89a");
-    case "image/webp": return ascii.startsWith("RIFF") && ascii.slice(8, 12) === "WEBP";
-    default: return false;
-  }
+  return (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) // JPEG
+    || ascii.startsWith("\x89PNG\r\n\x1a\n")
+    || ascii.startsWith("GIF87a") || ascii.startsWith("GIF89a")
+    || (ascii.startsWith("RIFF") && ascii.slice(8) === "WEBP")
+    || /^ftyp(hei|hev|mif|msf)/.test(ascii.slice(4)); // iPhone HEIC saved as .jpg
 }
 
 export const onRequestPost = async ({ request, env }: PagesContext): Promise<Response> => {
@@ -69,6 +67,13 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
 
   if (Number(request.headers.get("content-length") ?? 0) > MAX_REQUEST_BYTES) {
     return json({ ok: false, error: "Those photos are too large in total. Please send a few at a time." }, 413);
+  }
+
+  // The pass or captcha answer travels in a header so it is checked before the
+  // photos are read: a slow upload can outlast an answer, which lives about two minutes.
+  if (!(await validUploadPass(env.FORM_SIGNING_KEY, request.headers.get("X-Upload-Pass") ?? ""))) {
+    const problem = await captchaProblem(request, env.HCAPTCHA_SECRET, request.headers.get("X-Captcha-Response") ?? "");
+    if (problem) return problem;
   }
 
   let data: FormData;
@@ -101,19 +106,13 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
     if (f.size > MAX_FILE_BYTES) {
       return json({ ok: false, error: "One of the images is too large to send by email." }, 400);
     }
-    if (!(await looksLikeItsType(f))) {
-      return json({ ok: false, error: "One of the files is not a photo we can read. Please try a JPG." }, 400);
+    if (!(await isPhoto(f))) {
+      return json({ ok: false, error: `We can't read ${cleanLine(f.name, 80)} as a photo. Please remove it or send a JPG.` }, 400);
     }
     total += f.size;
   }
   if (total > MAX_TOTAL_BYTES) {
     return json({ ok: false, error: "Those photos are too large in total. Please send a few at a time." }, 400);
-  }
-
-  // Last, so a captcha answer is never spent on photos that would be refused anyway.
-  if (!(await validUploadPass(env.FORM_SIGNING_KEY, String(data.get("uploadPass") ?? "")))) {
-    const problem = await captchaProblem(request, env.HCAPTCHA_SECRET, String(data.get("h-captcha-response") ?? ""));
-    if (problem) return problem;
   }
 
   const text = [

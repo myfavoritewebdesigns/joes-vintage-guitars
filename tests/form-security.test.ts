@@ -6,7 +6,7 @@ import { ALLOWED_FIELDS, onRequestPost as contact } from "../functions/api/conta
 import { onRequestPost as upload } from "../functions/api/upload-photos.ts";
 import { onRequestPost as report } from "../functions/api/serial-report.ts";
 import { createUploadPass, validUploadPass } from "../functions/_form-security.ts";
-import { possibleYears } from "../functions/_serial-years.ts";
+import { possibleYears, tidySerial } from "../functions/_serial-years.ts";
 import { answerStep, decodeSerial, PREFIXES } from "../src/data/fender-serials.ts";
 
 // No test sends anything: fetch is replaced, and any unexpected address fails.
@@ -55,12 +55,16 @@ async function sendLead(lead: unknown, { env = ENV as object, origin = SITE as s
   return { status: res.status, body: await res.json() as { ok: boolean; code?: string; uploadPass?: string } };
 }
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4, 5, 6, 7, 8]);
-async function sendPhoto(fields: Record<string, string>, file = new File([JPEG], "a.jpg", { type: "image/jpeg" }), origin: string | null = SITE) {
+type Proof = { pass?: string; answer?: string };
+async function sendPhoto(proof: Proof, file = new File([JPEG], "a.jpg", { type: "image/jpeg" }), { origin = SITE, email = "person@example.test" } = {}) {
   const data = new FormData();
-  for (const [k, v] of Object.entries({ email: "person@example.test", ...fields })) data.set(k, v);
+  data.set("email", email);
   data.append("photos", file);
-  const res = await upload({ request: post("/api/upload-photos", data, origin), env: ENV });
-  return { status: res.status, body: await res.json() as { ok: boolean; code?: string } };
+  const request = post("/api/upload-photos", data, origin);
+  if (proof.pass) request.headers.set("X-Upload-Pass", proof.pass);
+  if (proof.answer) request.headers.set("X-Captcha-Response", proof.answer);
+  const res = await upload({ request, env: ENV });
+  return { status: res.status, body: await res.json() as { ok: boolean; code?: string; error?: string } };
 }
 async function sendReport(fields: Record<string, unknown>, origin: string | null = SITE) {
   const res = await report({
@@ -112,6 +116,13 @@ test("a local run without the secret still works", async () => {
   assert.equal(sent.mail.length, 1);
 });
 
+test("a long message arrives whole", async () => {
+  const sent = stubFetch();
+  const comments = "1964 Jaguar, all original\n".repeat(400) + "THE END";
+  assert.equal((await sendLead({ ...LEAD, comments, "h-captcha-response": "a" })).status, 200);
+  assert.match(String(sent.mail[0].get("text")), /THE END/);
+});
+
 test("a failed email is reported to the visitor and gives no pass", async () => {
   stubFetch({ mailStatus: 500 });
   const r = await sendLead({ ...LEAD, "h-captcha-response": "a" });
@@ -147,34 +158,36 @@ test("every field name used in a lead form is on the allowlist", () => {
 test("photos need a pass or a captcha answer", async () => {
   let sent = stubFetch();
   assert.equal((await sendPhoto({})).body.code, "captcha");
-  assert.equal((await sendPhoto({ uploadPass: "nonsense" })).status, 400);
-  assert.equal((await sendPhoto({ uploadPass: await createUploadPass("another-key") })).status, 400);
-  assert.equal((await sendPhoto({ uploadPass: await createUploadPass(ENV.FORM_SIGNING_KEY, Date.now() - 3 * 3600_000) })).status, 400);
+  assert.equal((await sendPhoto({ pass: "nonsense" })).status, 400);
+  assert.equal((await sendPhoto({ pass: await createUploadPass("another-key") })).status, 400);
+  assert.equal((await sendPhoto({ pass: await createUploadPass(ENV.FORM_SIGNING_KEY, Date.now() - 3 * 3600_000) })).status, 400);
   assert.equal(sent.mail.length, 0);
 
   sent = stubFetch();
-  assert.equal((await sendPhoto({ uploadPass: await createUploadPass(ENV.FORM_SIGNING_KEY) })).status, 200);
+  assert.equal((await sendPhoto({ pass: await createUploadPass(ENV.FORM_SIGNING_KEY) })).status, 200);
   assert.equal(sent.captcha, 0);
-  assert.equal((await sendPhoto({ "h-captcha-response": "a" })).status, 200);
+  assert.equal((await sendPhoto({ answer: "a" })).status, 200);
   assert.equal(sent.mail.length, 2);
 });
 
 test("photos need a real image, an address and our own page", async () => {
   const sent = stubFetch();
-  const uploadPass = await createUploadPass(ENV.FORM_SIGNING_KEY);
-  assert.equal((await sendPhoto({ uploadPass }, new File(["<html>"], "a.jpg", { type: "image/jpeg" }))).status, 400);
-  assert.equal((await sendPhoto({ uploadPass }, new File(["x"], "a.svg", { type: "image/svg+xml" }))).status, 400);
-  assert.equal((await sendPhoto({ uploadPass, email: "" })).body.code, "email");
-  assert.equal((await sendPhoto({ uploadPass }, undefined, "https://evil.pages.dev")).status, 403);
+  const pass = await createUploadPass(ENV.FORM_SIGNING_KEY);
+  const fake = await sendPhoto({ pass }, new File(["<html>"], "a.jpg", { type: "image/jpeg" }));
+  assert.equal(fake.status, 400);
+  assert.match(fake.body.error!, /a\.jpg/);
+  assert.equal((await sendPhoto({ pass }, new File(["x"], "a.svg", { type: "image/svg+xml" }))).status, 400);
+  assert.equal((await sendPhoto({ pass }, undefined, { email: "" })).body.code, "email");
+  assert.equal((await sendPhoto({ pass }, undefined, { origin: "https://evil.pages.dev" })).status, 403);
   assert.equal(sent.mail.length, 0);
 });
 
 test("each allowed image type is recognized", async () => {
-  const uploadPass = await createUploadPass(ENV.FORM_SIGNING_KEY);
+  const pass = await createUploadPass(ENV.FORM_SIGNING_KEY);
   const bytes = (s: string) => Uint8Array.from(s, (c) => c.charCodeAt(0));
-  for (const [type, head] of [["image/png", "\x89PNG\r\n\x1a\n0000"], ["image/gif", "GIF89a000000"], ["image/webp", "RIFF0000WEBP"]]) {
+  for (const [type, head] of [["image/png", "\x89PNG\r\n\x1a\n0000"], ["image/gif", "GIF89a000000"], ["image/webp", "RIFF0000WEBP"], ["image/jpeg", "\0\0\0\x18ftypheic"]]) {
     stubFetch();
-    assert.equal((await sendPhoto({ uploadPass }, new File([bytes(head)], "a", { type }))).status, 200, type);
+    assert.equal((await sendPhoto({ pass }, new File([bytes(head)], "a", { type }))).status, 200, type);
   }
 });
 
@@ -187,6 +200,9 @@ test("a dating report needs a captcha answer and a year the tool can show", asyn
   const year = outcome.kind === "result" ? outcome.year : "";
   assert.equal((await sendReport({ serial: "L12345", year })).body.code, "captcha");
   assert.equal((await sendReport({ serial: "L12345", year, "h-captcha-response": "a" }, null)).status, 403);
+  // The tool reads CA then a digit, so this shape must not carry a phone number out.
+  assert.equal(possibleYears("CA 800-555-1234").size, 0);
+  for (const [typed, clean] of [["E412345.", "E412345"], ["E4\u00a0 12345", "E4 12345"]]) assert.equal(tidySerial(typed), clean);
   assert.equal(sent.mail.length, 0);
   sent = stubFetch();
   assert.equal((await sendReport({ serial: "L12345", year, "h-captcha-response": "a" })).status, 200);
@@ -196,6 +212,7 @@ test("a dating report needs a captcha answer and a year the tool can show", asyn
 test("every year the tool shows can be emailed", () => {
   const serials = ["0100", "1300", "8001", "57000", "150000", "200000", "500001", "7612345", "76123", "MX15012345", "JD12000001",
     "R12345", "V012345", "S912345", "N912345", "T012345", "A012345", "B012345", "O012345", "L12345", "L123456",
+    "E4 12345", "MZ 1 123456", "US10 012345", "MX 10 123456", "Z6 123456", "N9 12345", "S8 12345", "L-12345", "MN9N12345", "S9-12345",
     ...PREFIXES.map(([prefix]) => `${prefix}12345`)];
   for (const serial of serials) {
     const first = decodeSerial(serial);
