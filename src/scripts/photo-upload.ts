@@ -3,9 +3,15 @@
  * seller flow). Drag-and-drop or pick up to 10 images, resize them in the
  * browser so the email stays small, then POST multipart to /api/upload-photos.
  *
- * Name / email / phone are pre-filled from the URL params the main form adds on
- * its redirect (see src/scripts/contact-form.ts), but stay editable.
+ * Name / email / phone are pre-filled from the sessionStorage handoff the main
+ * form writes before its redirect (see src/scripts/contact-form.ts), but stay
+ * editable. The same handoff carries the upload pass, so a visitor who just sent
+ * the form never sees a second captcha. Without a pass (a later visit, another
+ * tab, or one past its two hours) this form asks for its own.
  */
+
+import { contact } from "../config/site";
+import { createCaptcha, loadOnFirstUse } from "./hcaptcha";
 
 const MAX_FILES = 10;
 const MAX_DIM = 1600; // longest edge after resize
@@ -21,6 +27,9 @@ const IMG_EXT = /\.(jpe?g|png|gif|webp|heic|heif)$/i;
 const isHeic = (f: File) => HEIC_TYPES.includes(f.type) || /\.(heic|heif)$/i.test(f.name);
 const acceptable = (f: File) =>
   ALLOWED.includes(f.type) || isHeic(f) || (f.type === "" && IMG_EXT.test(f.name));
+
+const TICK_THE_BOX = "Please tick the “I'm human” box and press Send again.";
+const CHECK_NOT_LOADED = `The security check could not load. Please try again, or email your photos to ${contact.email}.`;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
@@ -79,22 +88,13 @@ function init() {
 
   // Pre-fill from the sessionStorage handoff the main form writes on redirect.
   // PII deliberately does NOT travel in the URL (it would leak into GA4,
-  // Cloudflare logs, browser history, and outbound Referer headers). The
-  // query-string fallback only covers visitors mid-flow across this deploy and
-  // can be deleted once it has been live a day; nothing writes those params now.
+  // Cloudflare logs, browser history, and outbound Referer headers).
   const handoff: Record<string, string> = (() => {
     try {
-      const raw = sessionStorage.getItem("jvg:lead-handoff");
-      if (raw) return JSON.parse(raw) as Record<string, string>;
+      return JSON.parse(sessionStorage.getItem("jvg:lead-handoff") ?? "{}") as Record<string, string>;
     } catch {
-      // Malformed or unavailable storage: fall through to the URL fallback.
+      return {}; // Malformed or unavailable storage: the form just starts empty.
     }
-    const params = new URLSearchParams(location.search);
-    return {
-      name: params.get("name") ?? "",
-      email: params.get("email") ?? "",
-      phone: params.get("phone") ?? "",
-    };
   })();
 
   for (const key of ["name", "email", "phone"] as const) {
@@ -102,6 +102,10 @@ function init() {
     const val = handoff[key];
     if (el && val) el.value = val;
   }
+
+  const captcha = createCaptcha(document.getElementById("pu-captcha") as HTMLElement);
+  let uploadPass = handoff.uploadPass ?? "";
+  if (!uploadPass) loadOnFirstUse(form, captcha);
 
   let files: File[] = [];
 
@@ -194,6 +198,16 @@ function init() {
       return;
     }
 
+    if (!uploadPass && !captcha.ready) {
+      setStatus("error", "The security check is still loading. Please wait a moment, tick “I'm human” and press Send again.");
+      if (!(await captcha.load())) setStatus("error", CHECK_NOT_LOADED);
+      return;
+    }
+    if (!uploadPass && !captcha.token()) {
+      setStatus("error", TICK_THE_BOX);
+      return;
+    }
+
     submit.disabled = true;
     setStatus("submitting", "Resizing and sending your photos…");
 
@@ -224,8 +238,10 @@ function init() {
         submit.disabled = false;
         return;
       }
+      if (uploadPass) fd.set("uploadPass", uploadPass);
+      else fd.set("h-captcha-response", captcha.token());
       const res = await fetch("/api/upload-photos", { method: "POST", body: fd });
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string; error?: string };
       if (res.ok && body.ok) {
         files = [];
         render();
@@ -233,11 +249,20 @@ function init() {
         setStatus("success", "Got them! Your photos are on the way to Joe. Thanks.");
         submit.remove();
       } else {
-        setStatus("error", body.error || "Something went wrong sending your photos. Please try again.");
+        captcha.reset();
         submit.disabled = false;
+        if (body.code === "captcha") {
+          // The pass ran out or the answer was refused. The chosen photos stay in the list.
+          uploadPass = "";
+          setStatus("error", TICK_THE_BOX);
+          if (!(await captcha.load())) setStatus("error", CHECK_NOT_LOADED);
+        } else {
+          setStatus("error", body.error || "Something went wrong sending your photos. Please try again.");
+        }
       }
     } catch (err) {
       console.error("[photo-upload]", err);
+      captcha.reset();
       setStatus("error", "Network error. Please try again, or email your photos to Joe directly.");
       submit.disabled = false;
     }

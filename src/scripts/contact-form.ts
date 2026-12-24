@@ -10,7 +10,8 @@
  * which form fired (e.g., "consultation", "contact", "free-appraisal").
  */
 
-import { contact, hcaptchaSiteKey } from "../config/site";
+import { contact } from "../config/site";
+import { createCaptcha, loadOnFirstUse, type Captcha } from "./hcaptcha";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -33,58 +34,23 @@ function wcCapture(payload: Record<string, unknown>, label: string): void {
   window.jvgWcTrack?.(payload, label);
 }
 
-/** Minimal shape of the global hCaptcha API we rely on (explicit-render mode). */
-interface HCaptcha {
-  render(el: HTMLElement, opts: { sitekey: string }): string;
-  getResponse(widgetId?: string): string;
-  reset(widgetId?: string): void;
-}
 declare global {
   interface Window {
-    hcaptcha?: HCaptcha;
-    onJvgHcaptchaLoad?: () => void;
     /** WhatConverts capture helper, defined inline in Layout.astro. */
     jvgWcTrack?: (payload: Record<string, unknown>, formLabel: string) => void;
   }
 }
 
-const HCAPTCHA_SRC =
-  "https://js.hcaptcha.com/1/api.js?render=explicit&onload=onJvgHcaptchaLoad";
-
-/** Render one widget per form in its reserved mount. Idempotent. */
-function renderCaptchas() {
-  const hcaptcha = window.hcaptcha;
-  if (!hcaptcha) return;
-  document
-    .querySelectorAll<HTMLFormElement>("form[data-jvg-contact-form]")
-    .forEach((form) => {
-      if (form.dataset.hcaptchaId) return; // already rendered
-      let mount = form.querySelector<HTMLElement>(".h-captcha-mount");
-      if (!mount) {
-        mount = document.createElement("div");
-        mount.className = "h-captcha-mount";
-        const submit = form.querySelector('button[type="submit"]');
-        if (submit) submit.before(mount);
-        else form.appendChild(mount);
-      }
-      try {
-        form.dataset.hcaptchaId = hcaptcha.render(mount, { sitekey: hcaptchaSiteKey });
-      } catch (err) {
-        console.error("[contact-form] hcaptcha render failed", err);
-      }
-    });
-}
-
-/** Inject the hCaptcha script once; render widgets when it finishes loading. */
-function loadHcaptcha() {
-  if (document.querySelector('script[data-jvg-hcaptcha]')) return;
-  window.onJvgHcaptchaLoad = renderCaptchas;
-  const s = document.createElement("script");
-  s.src = HCAPTCHA_SRC;
-  s.async = true;
-  s.defer = true;
-  s.dataset.jvgHcaptcha = "1";
-  document.head.appendChild(s);
+/** The form's reserved captcha spot, or a new one above the submit button. */
+function captchaMount(form: HTMLFormElement): HTMLElement {
+  const existing = form.querySelector<HTMLElement>(".h-captcha-mount");
+  if (existing) return existing;
+  const mount = document.createElement("div");
+  mount.className = "h-captcha-mount";
+  const submit = form.querySelector('button[type="submit"]');
+  if (submit) submit.before(mount);
+  else form.appendChild(mount);
+  return mount;
 }
 
 function setState(form: HTMLFormElement, state: FormState, message?: string) {
@@ -107,7 +73,7 @@ function setState(form: HTMLFormElement, state: FormState, message?: string) {
   }
 }
 
-async function handleSubmit(e: SubmitEvent) {
+async function handleSubmit(e: SubmitEvent, captcha: Captcha) {
   const form = e.currentTarget as HTMLFormElement;
   e.preventDefault();
 
@@ -118,14 +84,14 @@ async function handleSubmit(e: SubmitEvent) {
   }
 
   // Require a solved hCaptcha before we bother the server.
-  const widgetId = form.dataset.hcaptchaId;
-  if (!widgetId) {
-    loadHcaptcha();
+  if (!captcha.ready) {
     setState(form, "error", "The security check is still loading. Please wait a moment, tick “I'm human” and press Send again.");
+    if (!(await captcha.load())) {
+      setState(form, "error", `The security check could not load. Please try again, or call ${contact.phone}.`);
+    }
     return;
   }
-  const token = window.hcaptcha?.getResponse(widgetId) ?? "";
-  if (!token) {
+  if (!captcha.token()) {
     setState(form, "error", "Please complete the “I'm human” check above.");
     return;
   }
@@ -155,7 +121,9 @@ async function handleSubmit(e: SubmitEvent) {
     const isLocalDevStub = import.meta.env.DEV
       && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
       && res.status === 404;
-    if (res.ok || isLocalDevStub) {
+    // Some upstream errors don't return JSON.
+    const body = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string; uploadPass?: string };
+    if ((res.ok && body.ok === true) || isLocalDevStub) {
       wcCapture(payload, String(payload.formId ?? "contact"));
       const pick = (...keys: string[]) => {
         for (const k of keys) {
@@ -168,6 +136,8 @@ async function handleSubmit(e: SubmitEvent) {
         name: pick("name", "your-name"),
         email: pick("email", "your-email"),
         phone: pick("phone", "your-phone"),
+        // Lets the photo step skip a second captcha for two hours.
+        uploadPass: body.uploadPass ?? "",
       };
       try {
         sessionStorage.setItem(HANDOFF_KEY, JSON.stringify(handoff));
@@ -177,23 +147,23 @@ async function handleSubmit(e: SubmitEvent) {
       window.location.assign("/thank-you/");
       return;
     }
-    let serverMessage = "";
-    try {
-      const body = await res.json() as { error?: string };
-      serverMessage = body.error ?? "";
-    } catch {
-      // Some upstream errors don't return JSON.
-    }
-    if (res.status === 400 && /captcha/i.test(serverMessage)) {
-      setState(form, "error", "Please tick the “I'm human” box and press Send again.");
+    if (body.code === "email") {
+      // The address is checked first, so the captcha answer is still good.
+      setState(form, "error", "Please check your email address and press Send again.");
       return;
     }
-    setState(form, "error", `Something went wrong. Please call ${contact.phone}.`);
-    window.hcaptcha?.reset(widgetId);
+    captcha.reset();
+    if (body.code === "captcha") {
+      setState(form, "error", "Please tick the “I'm human” box and press Send again.");
+    } else if (body.code === "unavailable") {
+      setState(form, "error", `The security check is not working right now. Please call ${contact.phone}.`);
+    } else {
+      setState(form, "error", `Something went wrong. Please call ${contact.phone}.`);
+    }
   } catch (err) {
     console.error("[contact-form]", err);
     setState(form, "error", `Network error. Please call ${contact.phone}.`);
-    window.hcaptcha?.reset(widgetId);
+    captcha.reset();
   }
 }
 
@@ -201,27 +171,14 @@ function init() {
   const forms = document.querySelectorAll<HTMLFormElement>("form[data-jvg-contact-form]");
   if (forms.length === 0) return;
 
-  // Defer the hCaptcha third-party script until the visitor first interacts with
-  // a form (focus or pointer/touch). Keeps ~api.js off the initial-load critical
-  // path; it still loads well before they can submit, since filling any field
-  // fires focusin first. loadHcaptcha() is idempotent, so double-arming is safe.
-  let armed = false;
-  const armHcaptcha = () => {
-    if (armed) return;
-    armed = true;
-    loadHcaptcha();
-  };
-
   forms.forEach((form) => {
     if (form.dataset.bound === "1") return;
     form.dataset.bound = "1";
-    form.addEventListener("submit", handleSubmit);
-    form.addEventListener("focusin", armHcaptcha, { once: true });
-    form.addEventListener("pointerdown", armHcaptcha, { once: true });
+    const captcha = createCaptcha(captchaMount(form));
+    form.addEventListener("submit", (e) => handleSubmit(e, captcha));
+    // Filling any field fires focusin first, so the check loads well before they can submit.
+    loadOnFirstUse(form, captcha);
   });
-
-  // If the script was already loaded by a prior init pass, render now.
-  if (window.hcaptcha) renderCaptchas();
 }
 
 if (document.readyState === "loading") {

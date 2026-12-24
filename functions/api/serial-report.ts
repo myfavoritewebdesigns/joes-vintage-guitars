@@ -7,20 +7,23 @@
  * serial they just decoded, and drops a lead notification in Joe's inbox so he
  * can follow up on a warm prospect (the seller-acquisition funnel).
  *
- * The visitor's YEAR comes from the client-side resolver (some serials need a
- * follow-up MIJ/CIJ answer the server can't reproduce from the number alone),
- * so every user-supplied string is HTML-escaped before it goes into the email.
- * The report BODY is a fixed template — the visitor cannot inject content, only
- * choose the recipient — which keeps this from being a general-purpose relay.
+ * Each request needs an hCaptcha answer. The YEAR comes from the on-page tool
+ * (some serials need a follow-up answer), and is only accepted when that tool
+ * can really show it for the serial, so nobody can put their own words in the
+ * email. Strings are still HTML-escaped and the body is a fixed template.
  *
  * Required env vars (CF Pages → Settings → Environment variables, as secrets):
  *   MAILGUN_API_KEY   Mailgun private API key
  *   MAILGUN_DOMAIN    e.g. "mg.joesvintageguitarsaz.com"
  *   MAILGUN_TO        where the lead notification lands (Joe)
+ *   HCAPTCHA_SECRET   hCaptcha secret key; reports are refused without it
  * Optional:
  *   MAILGUN_FROM      sender; defaults to "Joe's Vintage Guitars <noreply@<DOMAIN>>"
  *   MAILGUN_REGION    "us" (default) or "eu"
  */
+
+import { captchaProblem, cleanLine, EMAIL_RE, json, readJsonObject, sameOrigin } from "../_form-security.ts";
+import { possibleYears } from "../_serial-years.ts";
 
 interface Env {
   MAILGUN_API_KEY: string;
@@ -28,29 +31,12 @@ interface Env {
   MAILGUN_TO: string;
   MAILGUN_FROM?: string;
   MAILGUN_REGION?: string;
+  HCAPTCHA_SECRET?: string;
 }
 
 interface PagesContext {
   request: Request;
   env: Env;
-}
-
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json" },
-  });
-
-/** Allow requests only from our own site (and the CF Pages preview). Empty
- *  Origin (some same-origin posts) is allowed; a present, foreign Origin is not. */
-function originAllowed(origin: string | null): boolean {
-  if (!origin) return true;
-  try {
-    const host = new URL(origin).hostname;
-    return /(^|\.)joesvintageguitarsaz\.com$/.test(host) || /\.pages\.dev$/.test(host);
-  } catch {
-    return false;
-  }
 }
 
 const escapeHtml = (s: string) =>
@@ -169,6 +155,7 @@ async function mailgunSend(env: Env, fields: Record<string, string>): Promise<bo
       method: "POST",
       headers: { Authorization: "Basic " + btoa(`api:${env.MAILGUN_API_KEY}`) },
       body: form,
+      signal: AbortSignal.timeout(20000),
     });
     if (!res.ok) {
       console.error(`[api/serial-report] Mailgun ${res.status}: ${await res.text()}`);
@@ -186,36 +173,35 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
     console.error("[api/serial-report] Missing Mailgun env vars");
     return json({ ok: false, error: "Email reports are not configured yet." }, 500);
   }
-  if (!originAllowed(request.headers.get("Origin"))) {
+  if (!sameOrigin(request)) {
     return json({ ok: false, error: "Request blocked." }, 403);
   }
 
-  let payload: Record<string, unknown>;
-  try {
-    payload = (await request.json()) as Record<string, unknown>;
-  } catch {
-    return json({ ok: false, error: "Invalid request body." }, 400);
-  }
+  const body = await readJsonObject(request);
+  if ("error" in body) return body.error;
+  const payload = body.data;
 
   // Honeypot: bots fill hidden fields. If present and non-empty, fake success.
   if (typeof payload._gotcha === "string" && payload._gotcha.trim() !== "") {
     return json({ ok: true });
   }
 
-  const email = String(payload.email ?? "").trim();
-  const serial = String(payload.serial ?? "").trim().slice(0, 40);
-  const year = String(payload.year ?? "").trim().slice(0, 120);
+  const email = cleanLine(payload.email);
+  const serial = cleanLine(payload.serial, 40);
+  const year = String(payload.year ?? "").trim();
   const consent = payload.consent === true || payload.consent === "true";
 
-  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-    return json({ ok: false, error: "A valid email is required." }, 400);
+  if (!EMAIL_RE.test(email)) {
+    return json({ ok: false, code: "email", error: "A valid email is required." }, 400);
   }
   if (!consent) {
     return json({ ok: false, error: "Please check the box to have the report emailed to you." }, 400);
   }
-  if (!serial || !year) {
-    return json({ ok: false, error: "Decode a serial number first." }, 400);
+  if (!possibleYears(serial).has(year)) {
+    return json({ ok: false, error: "Look up the full serial number first, then request the report." }, 400);
   }
+  const problem = await captchaProblem(request, env.HCAPTCHA_SECRET, String(payload["h-captcha-response"] ?? ""));
+  if (problem) return problem;
 
   // 1) The report, to the visitor.
   const reportOk = await mailgunSend(env, {
