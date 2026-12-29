@@ -1,4 +1,5 @@
 ---
+import { FENDER_680, FENDER_MEASURE } from "../components/fender-photo-sizes";
 /**
  * Fender pickup dates spoke, CONDENSED REBUILD.
  *
@@ -178,7 +179,7 @@ const breadcrumbSchema = {
           <span>Joe Dampt</span><span>12 years buying vintage Fenders full-time</span><span>10,000+ appraised</span>
         </div>
         <figure class="sfig herofig">
-          <LicensedImage src={meta("1966-fender-stratocaster-pickup-dates.jpg")} alt="The underside of a 1966 Fender Stratocaster pickguard, its three pickups each dated on the base in November 1966" width={1600} loading="eager" />
+          <LicensedImage src={meta("1966-fender-stratocaster-pickup-dates.jpg")} alt="The underside of a 1966 Fender Stratocaster pickguard, its three pickups each dated on the base in November 1966" width={1600} loading="eager" sizes={FENDER_MEASURE} />
           <figcaption>The underside of a 1966 Stratocaster pickguard. This set happens to carry a date on all three pickups, within a day of each other in November 1966. How many pickups get a date varies from guitar to guitar, sometimes one, sometimes some, sometimes all, and any of those is right on an original set.</figcaption>
         </figure>
       </div>
@@ -237,8 +238,8 @@ const breadcrumbSchema = {
         </div>
         <p>The other trouble is reading it at all. These marks are small, they sit on a dark fiber base, and decades of grime and handling wear them down, so a real date can be faint to the point of almost gone. A raking-light photo you can zoom into beats squinting at it in the guitar.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("fender-pickup-pencil-dates.jpg")} alt="A faint pencil date reading 1-27-66 on the base of a vintage Fender pickup" width={1200} /><figcaption>A penciled pickup base, 1-27-66 for January 27, 1966. Penciled dates are often faint and hard to make out.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("fender-pickup-date-ink.jpg")} alt="The base of a vintage Fender single-coil pickup, an inked date reading 9-8-65 for September 8, 1965" width={1280} /><figcaption>An inked date on a 1960s pickup base, 9-8-65 for September 8, 1965.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-pickup-pencil-dates.jpg")} alt="A faint pencil date reading 1-27-66 on the base of a vintage Fender pickup" width={1200} sizes={FENDER_680} /><figcaption>A penciled pickup base, 1-27-66 for January 27, 1966. Penciled dates are often faint and hard to make out.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-pickup-date-ink.jpg")} alt="The base of a vintage Fender single-coil pickup, an inked date reading 9-8-65 for September 8, 1965" width={1280} sizes={FENDER_680} /><figcaption>An inked date on a 1960s pickup base, 9-8-65 for September 8, 1965.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -261,7 +262,7 @@ const breadcrumbSchema = {
         </div>
         <p class="secintro">Here's a 1970s numeric code on a real pickup base, the year stamped at the tail end:</p>
         <div class="figrow single">
-          <figure class="sfig"><LicensedImage src={meta("fender-1970s-pickup-code.jpg")} alt="The base of a 1970s Fender pickup stamped with the numeric code 1140" width={1280} /><figcaption>A 1970s pickup stamped 1140. The final digit, 0, dates it to 1970.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-1970s-pickup-code.jpg")} alt="The base of a 1970s Fender pickup stamped with the numeric code 1140" width={1280} sizes={FENDER_680} /><figcaption>A 1970s pickup stamped 1140. The final digit, 0, dates it to 1970.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -279,7 +280,7 @@ const breadcrumbSchema = {
           <tbody>{featureRows.map((r) => (<tr><td data-label="Feature">{r[3] ? (<a class="spoke" href={r[3]}>{r[0]}</a>) : r[0]}</td><td data-label="What to look for">{r[1]}</td><td data-label="What it tells you">{r[2]}</td></tr>))}</tbody>
         </table></div>
         <div class="figrow single">
-          <figure class="sfig"><LicensedImage src={meta("telecaster-pickup-transition.jpg")} alt="An early Fender Telecaster bridge pickup with flat, even pole pieces on a brass-saddle bridge" width={960} /><figcaption>An early Telecaster bridge pickup with flat, even pole pieces. Fender raised the D and G poles in late 1955, so a flat set like this points to an earlier build.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("telecaster-pickup-transition.jpg")} alt="An early Fender Telecaster bridge pickup with flat, even pole pieces on a brass-saddle bridge" width={960} sizes={FENDER_680} /><figcaption>An early Telecaster bridge pickup with flat, even pole pieces. Fender raised the D and G poles in late 1955, so a flat set like this points to an earlier build.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>Look at the D and the G together.</b> On a genuine staggered set it's those two poles that stand proud of the other four, not the D on its own. Fender raised them because the third string was still wound in the 1950s and the pair needed balancing against it. If only one pole is high, or the stagger sits on different strings, you're looking at a replacement or a reproduction.</p>

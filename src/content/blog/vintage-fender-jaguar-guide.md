@@ -2,7 +2,7 @@
 title: "Vintage Fender Jaguar Dating And Authentication Guide"
 seoTitle: "Vintage Fender Jaguar Dating And Authentication Guide"
 pubDate: "2026-05-14T15:52:34"
-modified: "2026-10-19T12:00:00-07:00"
+modified: "2026-12-10T12:00:00-07:00"
 excerpt: "Authenticate a vintage Fender Jaguar from 1962 to 1975 by cross-checking its neck, finish, pickups, electronics, hardware, dates, and value factors."
 category: "specific-model-highlights"
 categoryName: "Specific Model Highlights"
@@ -204,7 +204,7 @@ The shorter scale is what gives the Jaguar its distinctive feel. Easier bends. S
 
 ### The String Tension Problem
 
-Vintage Jaguar owners learn the 24 inch scale's practical drawback fast: **at standard concert pitch with light gauge strings, the strings are too loose**. The Jaguar bridge has a relatively shallow break angle behind the saddles, the trem is a long floating design, and that combination of low tension and shallow break angle is exactly why so many original Jaguars buzz, rattle, or pop strings out of the saddle slots. Fender shipped these guitars expecting players to use heavier flatwound strings, which were standard in the early 60s. A modern player putting 10s or 9s on an unmodified vintage Jaguar will hit setup issues that usually take a heavier string set, a Buzz Stop, a Mastery bridge, or some combination of those to solve.
+Vintage Jaguar owners learn the 24 inch scale's practical drawback fast: **at standard concert pitch with light gauge strings, the strings are too loose**. The Jaguar bridge has a relatively shallow break angle behind the saddles, the trem is a long floating design, and that combination of low tension and shallow break angle is exactly why so many original Jaguars buzz, rattle, or pop strings out of the saddle slots. Fender shipped these guitars expecting players to use heavier flatwound strings, which were standard in the early 60s. A modern player putting 10s or 9s on an unmodified vintage Jaguar will hit setup issues that usually take a heavier string set, a Buzz Stop, a Mastery bridge, or some combination of those to solve. Joe explains how he sets up his own Jaguars, with 11s or 12s and usually a shim in the neck pocket, on [Vintage Guitar magazine's Buy That Guitar podcast](/videos/buy-that-guitar-podcast-joe-dampt/?t=3933).
 
 All of this matters for authentication because **many working vintage Jaguars have been modified to improve the setup**. Buzz Stops and correctly fitted Mastery or Staytrem bridges are often reversible; heavier strings leave no modification at all. Confirm how the part was installed, whether the factory thimbles and screw holes remain untouched, and whether the original bridge stayed with the guitar.
 

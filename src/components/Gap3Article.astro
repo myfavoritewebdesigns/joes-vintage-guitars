@@ -1,4 +1,5 @@
 ---
+import { RFD_PAIR, LOVED_ONES_CARD } from "./content-photo-sizes";
 // Adapted from the found-an-old-guitar IdentificationArticle scaffold.
 // These references intentionally use a solid header and a fixed desktop TOC.
 import { getImage } from 'astro:assets';
@@ -34,7 +35,7 @@ for (const element of $('figure[data-photo]').toArray()) {
   const built = await getImage({ src: source, width: Math.min(860, source.width), layout: 'constrained' });
   const img = $('<img>').attr({ src: built.src, alt: photo.alt,
     width: String(built.attributes.width), height: String(built.attributes.height),
-    loading: 'lazy', decoding: 'async', sizes: '(max-width: 900px) calc(100vw - 72px), 800px' });
+    loading: 'lazy', decoding: 'async', sizes: $(element).closest('.rfd-photo-pair').length ? RFD_PAIR : $(element).closest('.slg-story-card').length ? LOVED_ONES_CARD : '(max-width: 900px) calc(100vw - 72px), 800px' });
   if (built.srcSet.attribute) img.attr('srcset', built.srcSet.attribute);
   const caption = $('<figcaption>').text(photo.caption);
   if ('captionLabel' in photo) caption.prepend($('<strong>').text(photo.captionLabel), ' ');

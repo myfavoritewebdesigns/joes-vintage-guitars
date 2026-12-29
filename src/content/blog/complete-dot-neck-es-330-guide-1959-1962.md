@@ -356,17 +356,17 @@ The ES-330 has a pair of **bound f-holes**: traditional archtop-style openings i
 
 ### No Interior Labels, Ink Stamp and FON Only
 
-One detail that surprises many buyers encountering their first dot-neck ES-330 is the **absence of any interior paper label**. Unlike later Gibsons and many other manufacturers of the period, dot-neck ES-330s don't carry a label glued inside the body. Identification is provided by two elements: the **model name and serial number ink-stamped directly on the inside of the body** (visible through the treble f-hole), and the **Factory Order Number (FON)** written in pencil on the interior.
+One detail that surprises many buyers encountering their first dot-neck ES-330 is the **absence of any interior paper label**. Unlike later Gibsons and many other manufacturers of the period, dot-neck ES-330s don't carry a label glued inside the body. Identification is provided by two elements: the **model name and serial number ink-stamped directly on the inside of the body** (visible through the treble f-hole), and the **Factory Order Number (FON)** ink-stamped on the bare wood nearby.
 
 The ink stamp typically shows the model designation ("ES-330T" or "ES-330TD") alongside other production markings. On 1959 examples, there is generally **no serial number on the back of the headstock**. The primary identification is the FON visible through the f-hole. A headstock serial number began appearing more consistently from 1960 onward. This means that on many 1959 examples, the only external identification is the model name stamped on the headstock face below the logo, and the interior FON is the primary dating tool.
 
-![Interior ink stamp on a 1959 Gibson ES-330 showing the model designation, dot-neck ES-330s have no interior label, only this ink stamp and the penciled FON](../../assets/blog/complete-dot-neck-es-330-guide-1959-1962/1959-gibson-es-330-sunburst-27-scaled.jpg)
+![Interior ink stamp on a 1959 Gibson ES-330 showing the model designation, dot-neck ES-330s have no interior label, only this ink stamp and the stamped FON](../../assets/blog/complete-dot-neck-es-330-guide-1959-1962/1959-gibson-es-330-sunburst-27-scaled.jpg)
 
-The interior ink stamp on a 1959 ES-330. This model designation stamped inside the body is the primary identification on dot-neck examples. There is no paper label. The penciled FON (Factory Order Number) appears nearby and is the main dating tool for 1959 instruments, which typically lack a headstock serial number.
+The interior ink stamp on a 1959 ES-330. This model designation stamped inside the body is the primary identification on dot-neck examples. There is no paper label. The ink-stamped FON (Factory Order Number) appears nearby and is the main dating tool for 1959 instruments, which typically lack a headstock serial number.
 
-![Factory Order Number (FON) close-up inside a 1959 Gibson ES-330, the T-prefix identifies this as a 1959 build](../../assets/blog/complete-dot-neck-es-330-guide-1959-1962/1959-gibson-es-330-sunburst-8-scaled.jpg)
+![Factory Order Number (FON) close-up inside a 1959 Gibson ES-330, the S prefix identifies a 1959 batch](../../assets/blog/complete-dot-neck-es-330-guide-1959-1962/1959-gibson-es-330-sunburst-8-scaled.jpg)
 
-FON close-up on a 1959 ES-330. The "T" prefix letter identifies this as a 1959 build. This penciled number, visible through the treble f-hole, is the most reliable dating tool on the instrument.
+FON close-up on a 1959 ES-330. The "S" prefix letter identifies a 1959 production batch. This stamped number, visible through the treble f-hole, is the most reliable dating tool on the instrument.
 
 ### The Gibson Serial Number System
 
@@ -376,15 +376,15 @@ In 1961 Gibson transitioned to a new serial number format, and these numbers ove
 
 ### Factory Order Numbers (FON)
 
-The FON is written in pencil (sometimes ink) on the inside of the guitar body, visible through the treble f-hole with a light and mirror. It typically consists of a letter prefix indicating the year, followed by a batch number and sometimes a sequence number.
+The FON is ink-stamped on the bare wood inside the guitar body, visible through the treble f-hole with a light and mirror. It typically consists of a letter prefix indicating the year, followed by a batch number and sometimes a sequence number. The letters run backward through the alphabet, one per year, and the system ended after 1961.
 
 | Year | FON Letter Prefix | Notes |
 | --- | --- | --- |
-| 1958 | S | Rare pre-production / very early-build examples only |
-| 1959 | T | Standard introduction year; no headstock serial on most examples |
-| 1960 | U | Headstock serial begins appearing more consistently |
-| 1961 | V | New serial number format transition; some overlap |
-| 1962 | Z or no prefix | FON system less consistently applied by this point |
+| 1958 | T | Rare pre-production / very early-build examples only |
+| 1959 | S | Standard introduction year; no headstock serial on most examples |
+| 1960 | R | Headstock serial begins appearing more consistently |
+| 1961 | Q | New serial number format transition; some overlap |
+| 1962 | None | Gibson discontinued the regular FON system after 1961 |
 
 **Pro tip:** The combination of pot date codes + FON prefix + serial number range + physical specifications gives the most reliable date estimate. No single element should be considered definitive on its own. Always look through the treble f-hole with a good flashlight and a small mirror to read the FON directly. Don't rely on the seller's description of it. On 1959 examples especially, the FON is often the *only* hard dating evidence on the instrument. For context on how many ES-330s were actually produced in each year, our [Gibson shipping totals guide](/post/gibson-shipping-totals-1948-1979/) gives the factory numbers from 1948 through 1979.
 
@@ -403,7 +403,7 @@ The FON is written in pencil (sometimes ink) on the inside of the guitar body, v
 -   Nickel-plated brass ABR-1 saddles; non-wire-retained bridge
 -   Nickel hardware throughout
 -   Gold Bonnet (top hat) knobs
--   FON prefix: T (very rare S prefix on earliest examples)
+-   FON prefix: S (a rare T prefix marks the earliest, 1958-batch examples)
 -   Four-ply black pickguard with single-arm nickel bracket
 -   Bumble bee or black beauty capacitors
 -   Cases: alligator-grain chipboard (standard) or Lifton brown/pink hard shell (upgrade)
@@ -415,7 +415,7 @@ The FON is written in pencil (sometimes ink) on the inside of the guitar body, v
 -   Slim C neck profile: typically .82" to .87" at first fret
 -   Knobs: Gold Bonnet early in year → **Gold Reflector knobs from approximately mid-year**
 -   Single-line Kluson transitioning to double-line Kluson Deluxe by mid-year
--   FON prefix: U
+-   FON prefix: R
 -   Nickel-plated brass ABR-1 saddles continue
 -   Nickel hardware throughout
 -   Headstock serial beginning to appear more consistently (no "Made in USA" stamp yet; that did not appear until 1970)
@@ -426,7 +426,7 @@ The FON is written in pencil (sometimes ink) on the inside of the guitar body, v
 -   Slim taper neck profile: typically .80" to .83" at first fret
 -   Gold Reflector knobs standard
 -   New serial number format on headstock back
--   FON prefix: V
+-   FON prefix: Q
 -   ABR-1 saddles: nickel-plated brass transitioning to **nylon late in the year**
 -   Wire-retained ABR-1 on some examples
 -   Double-line Kluson Deluxe tuners
@@ -437,7 +437,7 @@ The FON is written in pencil (sometimes ink) on the inside of the guitar body, v
 
 -   Slim taper neck profile: .80" to .83" at first fret
 -   Gold Reflector knobs
--   New serial number format; FON less consistently applied
+-   New serial number format; no regular FON (Gibson ended the system after 1961)
 -   Nylon ABR-1 saddles standard; wire-retained bridge standard
 -   Dogear P-90 covers: black plastic through most of the year; **nickel-plated covers beginning to appear late 1962**
 -   Nickel hardware throughout
@@ -455,7 +455,7 @@ The FON is written in pencil (sometimes ink) on the inside of the guitar body, v
 | **Pickup covers** | Black plastic | Black plastic | Black plastic | Black → Nickel (late year) |
 | **Hardware finish** | Nickel | Nickel | Nickel | Nickel |
 | **Kluson tuners** | Single-line | Single → Double-line | Double-line | Double-line |
-| **FON prefix** | T (rare S) | U | V | Z / none |
+| **FON prefix** | S (rare T on 1958 batches) | R | Q | None |
 | **Headstock serial** | Usually absent | Begins appearing | New format, consistent | New format |
 | **Standard case** | Chipboard or Lifton brown/pink | Lifton / Stone / transitional black & gold | Black and gold | Black and gold |
 

@@ -1,4 +1,5 @@
 ---
+import { FENDER_680, FENDER_MEASURE } from "../components/fender-photo-sizes";
 /**
  * Fender Stratocaster dating guide. FIRST OF THE MODEL-AXIS SPOKES.
  *
@@ -347,7 +348,7 @@ const breadcrumbSchema = {
           <a class="hubcta__b" href={HUB_HREF}>Look Up A Serial Number</a>
         </div>
         <figure class="sfig herofig">
-          <LicensedImage src={bmeta(G62, "1962-fender-stratocaster-sunburst-8-scaled.jpg")} alt="A 1962 Fender Stratocaster in three-color sunburst with a small pre-CBS headstock and a rosewood fingerboard" width={1600} loading="eager" />
+          <LicensedImage src={bmeta(G62, "1962-fender-stratocaster-sunburst-8-scaled.jpg")} alt="A 1962 Fender Stratocaster in three-color sunburst with a small pre-CBS headstock and a rosewood fingerboard" width={1600} loading="eager" sizes={FENDER_MEASURE} />
           <figcaption>A 1962 Stratocaster. Small headstock, spaghetti logo, rosewood board, clay dots, eleven screws in the guard. Five features, and between them they place this guitar inside a two-year window before anybody picks up a screwdriver.</figcaption>
         </figure>
       </div>
@@ -453,11 +454,11 @@ const breadcrumbSchema = {
         <p>Fender widened the Stratocaster headstock late in 1965 and it stayed wide, so the large outline is a floor: late 1965 or later, full stop. It is the single most useful thing on the guitar for a first look, because you can read it from a photograph taken across a room. Two cautions. The Mustang took the enlarged CBS headstock across the same stretch, late 1965 into 1966, so this is not a Strat-only tell. And the Telecaster never grew at all, so the check does not transfer to a Tele. The Jazzmaster is a third case: its outline was reshaped around mid-1967 to match the post-1965 Strat, but it never really got bigger, and you only catch that one side by side.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(G62, "1962-fender-stratocaster-sunburst-spaghetti-logo-headstock-scaled.jpg")} alt="The small headstock of a 1962 Fender Stratocaster with the thin gold spaghetti logo and three patent numbers" width={1280} />
+            <LicensedImage src={bmeta(G62, "1962-fender-stratocaster-sunburst-spaghetti-logo-headstock-scaled.jpg")} alt="The small headstock of a 1962 Fender Stratocaster with the thin gold spaghetti logo and three patent numbers" width={1280} sizes={FENDER_680} />
             <figcaption>A 1962. The small pre-CBS outline, and the spaghetti logo sitting on top of the finish with no clear coat over it, so you can catch its edge with a fingernail.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta(G66, "1966-fender-stratocaster-headstock-scaled.jpg")} alt="The large CBS headstock of a 1966 Fender Stratocaster with the gold transition logo" width={1280} />
+            <LicensedImage src={bmeta(G66, "1966-fender-stratocaster-headstock-scaled.jpg")} alt="The large CBS headstock of a 1966 Fender Stratocaster with the gold transition logo" width={1280} sizes={FENDER_680} />
             <figcaption>A 1966, and the same view four years later. Wider, more upright, and wearing the transition logo.</figcaption>
           </figure>
         </div>
@@ -466,9 +467,9 @@ const breadcrumbSchema = {
         <p>The logo runs on its own clock and on a Stratocaster it moves in mid-1964, a year and a half before the headstock grows. That gap is real and it catches people out. A guitar with a transition logo on a small headstock is a genuine late-1964 or 1965 Stratocaster rather than a parts guitar, and those crossover instruments are often underpriced because somebody read the logo, decided it was a CBS guitar, and stopped looking. A transition logo does not make a guitar a CBS guitar.</p>
         <p><b>Go by the weight of the script, not the color.</b> On a Stratocaster the spaghetti and the transition logos are both gold, so anybody telling you to look for the change from silver to gold is describing a different model. Spaghetti is thin, fine, and delicate. Transition is the same gold in a noticeably heavier hand. The CBS logo that follows is the easy one, because it is black and much bolder than either.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("fender-spaghetti-logo-1950-1964-on-vintage-stratocaster-headstock.jpg")} alt="The gold spaghetti logo on a vintage Fender Stratocaster headstock, used from 1950 to mid-1964" width={1100} /><figcaption>Spaghetti, 1950 to mid-1964. Thin gold script with a fine dark outline, and the patent numbers stacked beside the model name.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("transition-logo-64.jpg")} alt="The gold transition logo on a vintage Fender Stratocaster headstock, used from mid-1964 to 1967" width={1100} /><figcaption>Transition, mid-1964 to 1967. The same gold, drawn much heavier. Put it next to the one above and the weight is the whole difference.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("fender-cbs-tv-logo-1968-1980s-on-vintage-stratocaster-headstock.jpg")} alt="The heavy black CBS or TV logo on a vintage Fender Stratocaster headstock, used from 1968 into the 1980s" width={1100} /><figcaption>CBS, also called the TV logo, 1968 into the 1980s. Heavy black script drawn thick enough to read on camera.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-spaghetti-logo-1950-1964-on-vintage-stratocaster-headstock.jpg")} alt="The gold spaghetti logo on a vintage Fender Stratocaster headstock, used from 1950 to mid-1964" width={1100} sizes={FENDER_680} /><figcaption>Spaghetti, 1950 to mid-1964. Thin gold script with a fine dark outline, and the patent numbers stacked beside the model name.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("transition-logo-64.jpg")} alt="The gold transition logo on a vintage Fender Stratocaster headstock, used from mid-1964 to 1967" width={1100} sizes={FENDER_680} /><figcaption>Transition, mid-1964 to 1967. The same gold, drawn much heavier. Put it next to the one above and the weight is the whole difference.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-cbs-tv-logo-1968-1980s-on-vintage-stratocaster-headstock.jpg")} alt="The heavy black CBS or TV logo on a vintage Fender Stratocaster headstock, used from 1968 into the 1980s" width={1100} sizes={FENDER_680} /><figcaption>CBS, also called the TV logo, 1968 into the 1980s. Heavy black script drawn thick enough to read on camera.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>The patent numbers under the logo are the check that catches a good fake decal.</b> Getting the script right is easy. Getting the exact patent list right for one specific window is not, and reproductions routinely carry a number that was never there. The most useful of them is 3,143,028, the neck patent granted in August 1964: if it sits under the logo, the guitar is 1964 or later whatever the seller says, because the number did not exist before then.</p>
@@ -493,16 +494,16 @@ const breadcrumbSchema = {
         <h3 id="board">Maple, Slab, Veneer, And The Maple Cap</h3>
         <p>Four boards across the years, in this order. Through mid-1959 the neck is one piece of maple with the frets cut straight into it. Around the middle of 1959 Fender went to a rosewood fingerboard glued on top, and the first of those are thick flat-bottomed slabs about 4.8mm deep at the nut. Partway through August 1962 the slab gives way to a thin curved veneer, roughly 2mm, whose underside follows the radius of the neck. Then around the middle of 1967 maple comes back, but built the other way round as a separate cap glued over the truss rod rather than a one-piece neck.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("slabboard.jpg")} alt="A Fender slab rosewood fretboard, 1959 to mid-1962, showing a thick rosewood band at the headstock" width={1100} /><figcaption>Slab, 1959 to August 1962. At the nut the rosewood reads as a thick band and the glue line sits well down the neck.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("veneer-board.jpg")} alt="A Fender veneer rosewood fretboard, mid-1962 onward, showing a thin rosewood line at the headstock" width={1100} /><figcaption>Veneer, August 1962 onward. Same view, and the rosewood is a thin line with maple visible much higher up.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("slabboard.jpg")} alt="A Fender slab rosewood fretboard, 1959 to mid-1962, showing a thick rosewood band at the headstock" width={1100} sizes={FENDER_680} /><figcaption>Slab, 1959 to August 1962. At the nut the rosewood reads as a thick band and the glue line sits well down the neck.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("veneer-board.jpg")} alt="A Fender veneer rosewood fretboard, mid-1962 onward, showing a thin rosewood line at the headstock" width={1100} sizes={FENDER_680} /><figcaption>Veneer, August 1962 onward. Same view, and the rosewood is a thin line with maple visible much higher up.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>August 1962 is the month to know on a Stratocaster.</b> Fender changed over partway through it, so both boards turn up on necks stamped August 1962. A slab board with an August 1962 neck date is a genuine transition guitar and worth more than either side of the change. A slab example is worth a real premium over a veneer one from the same year with otherwise identical specs, so if a seller describing an early 1962 has not mentioned which it is, look before you buy.</p>
         </div>
         <p><b>The back of the neck settles the maple question.</b> A maple board on its own tells you almost nothing, because Fender used maple twice and the two look identical from the playing side. A one-piece 1950s neck has to carry a dark walnut skunk stripe down the back, since the truss rod went in from behind and the stripe is the lid on that channel, with a small walnut plug at the headstock end where the rod was fed in. The maple cap that returned around mid-1967 has a separate board glued over the rod, so nothing needs filling from behind and the back is clean unbroken maple with no stripe and no plug. Flip the neck over and the answer takes a second.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("1959-fender-telecaster-skunk-stripe.jpg")} alt="The back of a one-piece maple Fender neck showing the dark walnut skunk stripe running down the center" width={1280} /><figcaption>A one-piece maple neck, photographed on a 1959 Telecaster because the construction is identical across the models. The dark walnut stripe runs the length of the back, capping the truss rod channel.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("1970-fender-telecaster-maple-cap.jpg")} alt="The back of a maple cap Fender neck, clean unbroken maple with no skunk stripe" width={1100} /><figcaption>A maple cap neck, here on a 1970 Telecaster. Same wood, same look from the front, and no stripe at all, because the truss rod went in from the other side.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1959-fender-telecaster-skunk-stripe.jpg")} alt="The back of a one-piece maple Fender neck showing the dark walnut skunk stripe running down the center" width={1280} sizes={FENDER_680} /><figcaption>A one-piece maple neck, photographed on a 1959 Telecaster because the construction is identical across the models. The dark walnut stripe runs the length of the back, capping the truss rod channel.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1970-fender-telecaster-maple-cap.jpg")} alt="The back of a maple cap Fender neck, clean unbroken maple with no skunk stripe" width={1100} sizes={FENDER_680} /><figcaption>A maple cap neck, here on a 1970 Telecaster. Same wood, same look from the front, and no stripe at all, because the truss rod went in from the other side.</figcaption></figure>
         </div>
         <p>So a stripe on a claimed 1967 or 1968 maple-board Strat is wrong, and no stripe on a claimed 1950s one is equally wrong. This is one of the few checks on the page where the two answers point at genuinely different decades.</p>
         <p><b>The stripe comes back in 1969, and that is earlier than most people place it.</b> Fender returned to routing the truss rod channel from behind that year and standardised the tooling across the line, so from 1969 a maple neck carries a stripe again and rosewood-board necks built from then on carry one too. It is a common mistake to date the return to 1971 and the bullet truss rod. The bullet arrived two years later and adjusts at the headstock instead of the heel, so it is a separate change that happens to need the same rear channel. Practically: no stripe narrows a maple-board Strat to roughly 1967 and 1968, not to the whole late-1960s stretch, and a stripe on a rosewood-board neck is normal from 1969 rather than evidence of a replacement.</p>
@@ -510,9 +511,9 @@ const breadcrumbSchema = {
         <h3 id="dots">Clay Dots And Pearloid</h3>
         <p>Clay dots run from 1959 to late 1964. They are dull, matte, slightly chalky, and by now usually discolored to an off-white. Pearloid took over from late 1964 and is bright, shiny, and visibly swirled. Shiny dots on a claimed pre-1965 Stratocaster are a problem.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("clay-dots-1959-1964.jpg")} alt="Fender clay dot fretboard inlays, 1959 to late 1964, dull and matte" width={1100} /><figcaption>Clay, 1959 to late 1964. Dull, matte, and usually discolored to an off-white by now.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("pearloid-dots-1964-1970.jpg")} alt="Fender pearloid dot fretboard inlays from late 1964 onward, bright and marbled" width={1100} /><figcaption>Pearloid, late 1964 onward. Bright, shiny, and visibly swirled. Next to a clay board there is no mistaking them.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={bmeta(G66, "1966-fender-stratocaster-pearloid-side-dots-scaled.jpg")} alt="Pearloid side dots on the edge of a 1966 Fender Stratocaster neck" width={1280} /><figcaption>The side dots on a 1966, pearloid too by this point. On a late-1964 or 1965 transition neck these can still be clay while the face has changed over.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("clay-dots-1959-1964.jpg")} alt="Fender clay dot fretboard inlays, 1959 to late 1964, dull and matte" width={1100} sizes={FENDER_680} /><figcaption>Clay, 1959 to late 1964. Dull, matte, and usually discolored to an off-white by now.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("pearloid-dots-1964-1970.jpg")} alt="Fender pearloid dot fretboard inlays from late 1964 onward, bright and marbled" width={1100} sizes={FENDER_680} /><figcaption>Pearloid, late 1964 onward. Bright, shiny, and visibly swirled. Next to a clay board there is no mistaking them.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={bmeta(G66, "1966-fender-stratocaster-pearloid-side-dots-scaled.jpg")} alt="Pearloid side dots on the edge of a 1966 Fender Stratocaster neck" width={1280} sizes={FENDER_680} /><figcaption>The side dots on a 1966, pearloid too by this point. On a late-1964 or 1965 transition neck these can still be clay while the face has changed over.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>The face changed before the edge.</b> In late 1964 Fender switched the dots on the face of the board to pearloid while the small dots on the side of the neck stayed clay into 1965. So a transition neck can show bright pearloid on the face and dull clay on the edge, which looks wrong to anybody meeting it for the first time and is one of the sharpest tells for the transition period there is. One more quirk worth knowing: during 1963 the pair of dots at the twelfth fret moved from wide spacing to narrow, and both are correct for the year depending on the month.</p>
@@ -531,7 +532,7 @@ const breadcrumbSchema = {
         <p>Better still, count the holes in the body rather than the screws in the guard. A guard gets swapped all the time and the holes underneath it cannot be. Eleven holes in a guitar sold to you as a <a class="spoke" href="/vintage-fender-stratocaster-value-guide/1956/">1956</a> means the body has worn a later guard, whatever is bolted to it now.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(G62, "1962-fender-stratocaster-sunburst-black-white-black-mint-pickguard.jpg")} alt="The edge of a 1962 Fender Stratocaster three-ply pickguard showing white, black, and white layers with mint green aging" width={1280} />
+            <LicensedImage src={bmeta(G62, "1962-fender-stratocaster-sunburst-black-white-black-mint-pickguard.jpg")} alt="The edge of a 1962 Fender Stratocaster three-ply pickguard showing white, black, and white layers with mint green aging" width={1280} sizes={FENDER_680} />
             <figcaption>The edge of a 1962 three-ply guard. White, black, white, and the outer layer gone mint green as the celluloid off-gasses. It left the factory white.</figcaption>
           </figure>
         </div>
@@ -541,11 +542,11 @@ const breadcrumbSchema = {
         <p>Turn a pickup over and the color of the fibre flatwork on the bottom splits pre-CBS from CBS. Black is correct for every pre-CBS Stratocaster. Grey came in around 1964 and ran on through the CBS years, so a grey bottom indicates a later instrument rather than an earlier one.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(G62, "1962-fender-stratocaster-sunburst-black-back-pickups-scaled.jpg")} alt="The three black-bottom pickups under the pickguard of a 1962 Fender Stratocaster with cloth-covered wiring" width={1280} />
+            <LicensedImage src={bmeta(G62, "1962-fender-stratocaster-sunburst-black-back-pickups-scaled.jpg")} alt="The three black-bottom pickups under the pickguard of a 1962 Fender Stratocaster with cloth-covered wiring" width={1280} sizes={FENDER_680} />
             <figcaption>A 1962, and black fibre flatwork on all three bobbins. The cloth-covered wire and the undisturbed factory masking tape on the pots say this harness has been left alone.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta(G66, "1966-fender-stratocaster-pickups-grey-bobbin-scaled.jpg")} alt="A grey-bottom 1966 Fender Stratocaster pickup with the winder's date written on the bobbin" width={1280} />
+            <LicensedImage src={bmeta(G66, "1966-fender-stratocaster-pickups-grey-bobbin-scaled.jpg")} alt="A grey-bottom 1966 Fender Stratocaster pickup with the winder's date written on the bobbin" width={1280} sizes={FENDER_680} />
             <figcaption>A 1966, and the grey vulcanized fibreboard that replaced it, with the winder's date written on the base.</figcaption>
           </figure>
         </div>
@@ -564,7 +565,7 @@ const breadcrumbSchema = {
         <p>This is the single most reliable dating reference on a pre-CBS Fender, and unlike everything above it, it is a date rather than a window. Fender wrote the month and year on the butt end of the neck heel, so you have to take the neck off the body to see it. On a genuine old one the ink has aged and partly absorbed into the grain. A fresh-looking stamp on wood that shows its age everywhere else is worth questioning.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(G62, "1962-fender-stratocaster-sunburst-neck-heel-date-scaled.jpg")} alt="The neck heel of a 1962 Fender Stratocaster with a rubber-stamped month and year date on the butt end" width={1280} />
+            <LicensedImage src={bmeta(G62, "1962-fender-stratocaster-sunburst-neck-heel-date-scaled.jpg")} alt="The neck heel of a 1962 Fender Stratocaster with a rubber-stamped month and year date on the butt end" width={1280} sizes={FENDER_680} />
             <figcaption>A 1962 heel stamp. The ink has aged into the grain, which is what a sixty-year-old stamp should look like.</figcaption>
           </figure>
         </div>
@@ -592,11 +593,11 @@ const breadcrumbSchema = {
         <p><b>Check the pickup cavities first, then the tremolo spring cavity.</b> The middle and neck pickup routes are the usual spots. If it is not there, take the back plate off and look in the spring cavity. What a Stratocaster body date is usually not is in the neck pocket, which is where people look first and come away thinking the guitar has no date at all.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={meta("1956-fender-stratocaster-body-date-neck-pickup-cavity.jpg")} alt="A penciled body date inside the neck pickup cavity of a 1956 Fender Stratocaster" width={1280} />
+            <LicensedImage src={meta("1956-fender-stratocaster-body-date-neck-pickup-cavity.jpg")} alt="A penciled body date inside the neck pickup cavity of a 1956 Fender Stratocaster" width={1280} sizes={FENDER_680} />
             <figcaption>A 1956 Stratocaster with the date penciled inside a pickup route. This is the first place to look on a Strat.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={meta("1955-fender-stratocaster-body-date.jpg")} alt="A penciled body date written directly on the body in the rear tremolo spring cavity of a 1955 Fender Stratocaster" width={1600} />
+            <LicensedImage src={meta("1955-fender-stratocaster-body-date.jpg")} alt="A penciled body date written directly on the body in the rear tremolo spring cavity of a 1955 Fender Stratocaster" width={1600} sizes={FENDER_680} />
             <figcaption>A 1955, and the second place to look. The date is penciled directly on the body inside the spring cavity, hidden under the tremolo back plate.</figcaption>
           </figure>
         </div>
@@ -619,9 +620,9 @@ const breadcrumbSchema = {
           <tbody>{plateRows.map((r) => (<tr><td data-label="Plate"><b>{r[0]}</b></td><td data-label="Years" class="yr">{r[1]}</td><td data-label="What it looks like">{r[2]}</td></tr>))}</tbody>
         </table></div>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("1960-fender-stratocaster-neck-plate-code.jpg")} alt="The plain chrome four-bolt neck plate of a 1960 Fender Stratocaster with a five-digit serial number" width={1280} /><figcaption>A 1960 Stratocaster. This one carries its serial along the bottom edge of the plate, which is correct and makes people doubt an honest guitar.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("fender-l-plate-serial-number-guide-1-scaled-1.jpg")} alt="An L-series Fender neck plate serial number from 1963 to 1965" width={1280} /><figcaption>The L plate, late 1962 to late 1965. The L is the giveaway and it is the last of the pre-CBS plates.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("1967-fender-f-plate-serial-number.jpg")} alt="A 1967 Fender big-F neck plate with a six-digit serial number stamped above a large stylized F" width={1280} /><figcaption>The big-F plate, from about the third quarter of 1965. The six digits sit above the large stylized F, not below it.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1960-fender-stratocaster-neck-plate-code.jpg")} alt="The plain chrome four-bolt neck plate of a 1960 Fender Stratocaster with a five-digit serial number" width={1280} sizes={FENDER_680} /><figcaption>A 1960 Stratocaster. This one carries its serial along the bottom edge of the plate, which is correct and makes people doubt an honest guitar.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-l-plate-serial-number-guide-1-scaled-1.jpg")} alt="An L-series Fender neck plate serial number from 1963 to 1965" width={1280} sizes={FENDER_680} /><figcaption>The L plate, late 1962 to late 1965. The L is the giveaway and it is the last of the pre-CBS plates.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1967-fender-f-plate-serial-number.jpg")} alt="A 1967 Fender big-F neck plate with a six-digit serial number stamped above a large stylized F" width={1280} sizes={FENDER_680} /><figcaption>The big-F plate, from about the third quarter of 1965. The six digits sit above the large stylized F, not below it.</figcaption></figure>
         </div>
         <p>Use the plate to sanity-check the features rather than the other way round. An L plate on a guitar with a large headstock is worth a hard look, because the headstock did not grow until after the L series was most of the way through. The <a class="spoke" href={HUB_HREF}>full Fender serial number guide</a> has the year-by-year charts, the free lookup, and every prefix from the 1950s through the modern reissues and imports.</p>
       </div>

@@ -1,0 +1,34 @@
+---
+interface Props {id?:string;label?:string;}
+const {id,label='Filter All Model Charts'}=Astro.props;
+---
+<div class="gu-chart-filter" id={id}><label for="guild-chart-search">{label}</label><div><input type="search" id="guild-chart-search" placeholder="Model Or Prefix, Such As F50 Or AD" autocomplete="off" spellcheck="false"/><button type="button" id="guild-chart-clear" class="gu-button">Show All Rows</button></div><p id="guild-chart-count" role="status" aria-live="polite">All published model rows are shown. Search by model name or serial prefix.</p><nav id="guild-chart-jumps" class="gu-chart-jumps" aria-label="Charts with matching rows" hidden></nav></div>
+<script>
+ import {chartRowMatches,chartQuery} from '../lib/guild-chart-filter';
+ const input=document.querySelector<HTMLInputElement>('#guild-chart-search'),status=document.querySelector('#guild-chart-count'),jumps=document.querySelector<HTMLElement>('#guild-chart-jumps');
+ const charts=[...document.querySelectorAll<HTMLElement>('[data-guild-chart]')];
+ // Charts folded on a phone open while they hold matches, then return to how the visitor had them.
+ const folds=new Map<HTMLDetailsElement,boolean>();
+ const cells=(row:HTMLTableRowElement)=>[...row.cells].map(cell=>cell.textContent||'');
+ function filter(){
+  if(!input||!status)return;
+  const rows=charts.flatMap(chart=>[...chart.querySelectorAll<HTMLTableRowElement>('tbody tr')].map(cells));
+  const {q,fallback}=chartQuery(input.value,rows);
+  let count=0;const found:HTMLAnchorElement[]=[];
+  charts.forEach(chart=>{
+   let visible=0;
+   chart.querySelectorAll<HTMLTableRowElement>('tbody tr').forEach(row=>{const match=chartRowMatches(cells(row),q);row.hidden=!match;if(match){count++;visible++}});
+   const empty=chart.querySelector<HTMLElement>('.gsl-empty');if(empty)empty.hidden=visible!==0;
+   const fold=chart.closest<HTMLDetailsElement>('details.gu-chart-fold');
+   if(fold&&q){if(!folds.has(fold))folds.set(fold,fold.open);fold.open=visible>0;}
+   else if(fold&&folds.has(fold)){fold.open=folds.get(fold)!;folds.delete(fold);}
+   if(q&&visible&&chart.dataset.chartAnchor){const a=document.createElement('a');a.href='#'+chart.dataset.chartAnchor;a.textContent=`${chart.dataset.chartLabel} (${visible})`;found.push(a);}
+  });
+  const n=`${count} ${count===1?'row':'rows'}`;
+  status.textContent=!q?`All ${count} published model rows are shown.`:fallback&&!count?`No published row uses the ${q} prefix. Check each letter against the label and headstock.`:fallback?`The charts print ranges and year-end numbers, so ${fallback} may not appear by itself. ${count===1?'One row uses':count+' rows use'} the ${q} prefix.`:`${n} ${count===1?'matches':'match'}. Clear the filter to show all records.`;
+  if(jumps){jumps.replaceChildren(...found);jumps.hidden=!found.length;}
+ }
+ input?.addEventListener('input',filter);
+ document.querySelector('#guild-chart-clear')?.addEventListener('click',()=>{if(input){input.value='';filter();input.focus()}});
+ document.addEventListener('guild-chart-filter',event=>{if(input){input.value=(event as CustomEvent<string>).detail;filter()}});
+</script>

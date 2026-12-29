@@ -1,4 +1,5 @@
 ---
+import { FENDER_680, FENDER_MEASURE } from "../components/fender-photo-sizes";
 /**
  * Fender physical features spoke.
  *
@@ -198,7 +199,7 @@ const breadcrumbSchema = {
           <span>Joe Dampt</span><span>12 years buying vintage Fenders full-time</span><span>10,000+ appraised</span>
         </div>
         <figure class="sfig herofig">
-          <LicensedImage src={meta("1967-fender-stratocaster-bridge-saddles.jpg")} alt="The bridge of a 1967 Fender Stratocaster, showing stamped steel saddles marked FENDER PAT. PEND." width={1600} loading="eager" />
+          <LicensedImage src={meta("1967-fender-stratocaster-bridge-saddles.jpg")} alt="The bridge of a 1967 Fender Stratocaster, showing stamped steel saddles marked FENDER PAT. PEND." width={1600} loading="eager" sizes={FENDER_MEASURE} />
           <figcaption>The bridge of a 1967 Stratocaster. Every saddle carries FENDER PAT. PEND. stamped into it, which is one of the quickest originality checks on the whole guitar.</figcaption>
         </figure>
       </div>
@@ -230,9 +231,9 @@ const breadcrumbSchema = {
           <tbody>{logoRows.map((r) => (<tr><td data-label="Logo">{r[0]}</td><td data-label="Years" class="yr">{r[1]}</td><td data-label="What it looks like">{r[2]}</td></tr>))}</tbody>
         </table></div>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("fender-spaghetti-logo-1950-1964-on-vintage-stratocaster-headstock.jpg")} alt="Fender spaghetti logo, 1950 to mid-1964, thin elegant script" width={1100} /><figcaption>Spaghetti, 1950 to mid-1964. Thin, elegant, with a fine black outline.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("transition-logo-64.jpg")} alt="Fender transition logo, mid-1964 to 1967, thicker bolder gold foil" width={1100} /><figcaption>Transition, mid-1964 to 1967. Thicker and bolder, in gold foil.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("fender-cbs-tv-logo-1968-1980s-on-vintage-stratocaster-headstock.jpg")} alt="Fender CBS or TV logo, 1968 into the 1980s, heavy black script" width={1100} /><figcaption>CBS, or TV, 1968 into the 1980s. Heavy black script drawn to read on camera.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-spaghetti-logo-1950-1964-on-vintage-stratocaster-headstock.jpg")} alt="Fender spaghetti logo, 1950 to mid-1964, thin elegant script" width={1100} sizes={FENDER_680} /><figcaption>Spaghetti, 1950 to mid-1964. Thin, elegant, with a fine black outline.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("transition-logo-64.jpg")} alt="Fender transition logo, mid-1964 to 1967, thicker bolder gold foil" width={1100} sizes={FENDER_680} /><figcaption>Transition, mid-1964 to 1967. Thicker and bolder, in gold foil.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-cbs-tv-logo-1968-1980s-on-vintage-stratocaster-headstock.jpg")} alt="Fender CBS or TV logo, 1968 into the 1980s, heavy black script" width={1100} sizes={FENDER_680} /><figcaption>CBS, or TV, 1968 into the 1980s. Heavy black script drawn to read on camera.</figcaption></figure>
         </div>
         <p><b>The models didn't change together, and this catches people.</b> The Stratocaster moved to the transition logo in mid-1964, but the Telecaster and Esquire held onto the spaghetti logo about a year longer, into the middle or end of 1965. So a spaghetti logo on a 1965 Telecaster is correct and original. Read the Stratocaster timeline onto a Tele and you'll date the guitar a year or more too early, which is the kind of mistake that turns into a bad offer in either direction.</p>
         <p class="note-sm">One more trap: the transition logo sits on plenty of guitars that are otherwise pre-CBS in spec. A transition logo does not make a guitar a CBS guitar, and those crossover instruments are often underpriced because people read the logo and stop.</p>
@@ -271,8 +272,8 @@ const breadcrumbSchema = {
           <tbody>{boardRows.map((r) => (<tr><td data-label="Board">{r[0]}</td><td data-label="Years" class="yr">{r[1]}</td><td data-label="What to look for">{r[2]}</td></tr>))}</tbody>
         </table></div>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("slabboard.jpg")} alt="A Fender slab rosewood fretboard, 1959 to mid-1962, showing a thick convex rosewood band at the headstock" width={1100} /><figcaption>Slab board, 1959 to mid-1962. The rosewood reads as a thick, curved band at the nut.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("veneer-board.jpg")} alt="A Fender veneer rosewood fretboard, mid-1962 onward, showing a thin flat rosewood line at the headstock" width={1100} /><figcaption>Veneer board, mid-1962 onward. The same view, but the rosewood is a thin, flat line.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("slabboard.jpg")} alt="A Fender slab rosewood fretboard, 1959 to mid-1962, showing a thick convex rosewood band at the headstock" width={1100} sizes={FENDER_680} /><figcaption>Slab board, 1959 to mid-1962. The rosewood reads as a thick, curved band at the nut.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("veneer-board.jpg")} alt="A Fender veneer rosewood fretboard, mid-1962 onward, showing a thin flat rosewood line at the headstock" width={1100} sizes={FENDER_680} /><figcaption>Veneer board, mid-1962 onward. The same view, but the rosewood is a thin, flat line.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>August 1962 is the month to know.</b> Fender changed from slab to veneer boards partway through that month, so both turn up on necks stamped August 1962. A slab board with an August 1962 neck date is a genuine transition guitar and worth more than either side of the change.</p>
@@ -283,8 +284,8 @@ const breadcrumbSchema = {
         <p>On a one-piece maple neck there is no separate fretboard. The frets are cut straight into the neck itself, which means the truss rod has to go in from behind. Fender routed a channel up the back, dropped the rod in, and filled the channel with a strip of dark walnut. That strip is the <b>skunk stripe</b>, and there's a small walnut plug at the headstock end where the rod was fed in. It isn't decoration, it's the lid on the truss rod channel.</p>
         <p>A maple cap neck is built the other way round. A separate maple fingerboard is glued on top, so the truss rod drops in from the front before the board goes on and covers it. Nothing needs filling from behind, so the back is clean unbroken maple with <b>no skunk stripe and no plug</b>.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("1959-fender-telecaster-skunk-stripe.jpg")} alt="The back of a 1959 Fender Telecaster one-piece maple neck showing the dark walnut skunk stripe running down the center" width={1280} /><figcaption>A 1959 Telecaster, one-piece maple. The dark walnut skunk stripe runs the length of the back, capping the truss rod channel.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("1970-fender-telecaster-maple-cap.jpg")} alt="The back of a 1970 Fender Telecaster maple cap neck, clean maple with no skunk stripe" width={1100} /><figcaption>A 1970 Telecaster, maple cap. Same wood, same look from the front, and no stripe at all because the truss rod went in from the other side.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1959-fender-telecaster-skunk-stripe.jpg")} alt="The back of a 1959 Fender Telecaster one-piece maple neck showing the dark walnut skunk stripe running down the center" width={1280} sizes={FENDER_680} /><figcaption>A 1959 Telecaster, one-piece maple. The dark walnut skunk stripe runs the length of the back, capping the truss rod channel.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1970-fender-telecaster-maple-cap.jpg")} alt="The back of a 1970 Fender Telecaster maple cap neck, clean maple with no skunk stripe" width={1100} sizes={FENDER_680} /><figcaption>A 1970 Telecaster, maple cap. Same wood, same look from the front, and no stripe at all because the truss rod went in from the other side.</figcaption></figure>
         </div>
         <p>Which matters because a maple neck on its own tells you almost nothing about the year. Fender dropped maple boards in 1959, brought maple back as a glued-on cap in the late 1960s, and returned to one-piece necks in the early 1970s. So the question is never just whether the board is maple. It's whether the back has a stripe.</p>
         <div class="tip">
@@ -297,9 +298,9 @@ const breadcrumbSchema = {
           <tbody>{inlayRows.map((r) => (<tr><td data-label="Inlay">{r[0]}</td><td data-label="Years" class="yr">{r[1]}</td><td data-label="What to look for">{r[2]}</td></tr>))}</tbody>
         </table></div>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("clay-dots-1959-1964.jpg")} alt="Fender clay dot fretboard inlays, 1959 to 1964, dull and matte" width={1100} /><figcaption>Clay dots, 1959 to late 1964. Dull, matte, and usually discolored by now.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("pearloid-dots-1964-1970.jpg")} alt="Fender pearloid dot inlays from late 1964 onward, bright and marbled" width={1100} /><figcaption>Pearloid dots, late 1964 onward. Bright, shiny, and visibly swirled.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("block-inaly-1966-1970.jpg")} alt="Fender large pearloid block inlays from 1966 on a Jazzmaster" width={1100} /><figcaption>Block inlays, 1966 on, on the Jazzmaster and Jaguar.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("clay-dots-1959-1964.jpg")} alt="Fender clay dot fretboard inlays, 1959 to 1964, dull and matte" width={1100} sizes={FENDER_680} /><figcaption>Clay dots, 1959 to late 1964. Dull, matte, and usually discolored by now.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("pearloid-dots-1964-1970.jpg")} alt="Fender pearloid dot inlays from late 1964 onward, bright and marbled" width={1100} sizes={FENDER_680} /><figcaption>Pearloid dots, late 1964 onward. Bright, shiny, and visibly swirled.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("block-inaly-1966-1970.jpg")} alt="Fender large pearloid block inlays from 1966 on a Jazzmaster" width={1100} sizes={FENDER_680} /><figcaption>Block inlays, 1966 on, on the Jazzmaster and Jaguar.</figcaption></figure>
         </div>
         <p>The blocks weren't only a guitar thing. The Jazz Bass got them in the middle of 1966 as well, on a bound neck, and for bass collectors that changeover is every bit the anchor the offset guitars are.</p>
         <div class="tip">
@@ -323,9 +324,9 @@ const breadcrumbSchema = {
           <tbody>{guardRows.map((r) => (<tr><td data-label="Material">{r[0]}</td><td data-label="Years" class="yr">{r[1]}</td><td data-label="What to look for">{r[2]}</td></tr>))}</tbody>
         </table></div>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("fender-vintage-mint-cellulose-nitrate-pickguard.jpg")} alt="A vintage Fender cellulose nitrate mint green pickguard" width={1100} /><figcaption>Nitrate, gone mint green with age. It left the factory white.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("fender-tortoise-pickguard-years.jpg")} alt="A vintage Fender tortoise shell nitrate pickguard on an offset guitar" width={1100} /><figcaption>Tortoise nitrate, on the Jazzmaster and Jaguar.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("fender-telecaster-white-pickguard-1966.jpg")} alt="A white PVC Fender Telecaster pickguard from 1966" width={1100} /><figcaption>White PVC, from mid-1965. It ages cream at most, never mint.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-vintage-mint-cellulose-nitrate-pickguard.jpg")} alt="A vintage Fender cellulose nitrate mint green pickguard" width={1100} sizes={FENDER_680} /><figcaption>Nitrate, gone mint green with age. It left the factory white.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-tortoise-pickguard-years.jpg")} alt="A vintage Fender tortoise shell nitrate pickguard on an offset guitar" width={1100} sizes={FENDER_680} /><figcaption>Tortoise nitrate, on the Jazzmaster and Jaguar.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-telecaster-white-pickguard-1966.jpg")} alt="A white PVC Fender Telecaster pickguard from 1966" width={1100} sizes={FENDER_680} /><figcaption>White PVC, from mid-1965. It ages cream at most, never mint.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>The tortoise rule catches more fakes than anything else here.</b> Fender never paired a tortoise guard with a custom color at the factory, with exactly one exception: Olympic White. So tortoise on a Fiesta Red, a Lake Placid Blue, or any other custom color means swapped parts or a respray, every time. That single rule has saved buyers more money than every logo comparison on this page.</p>
@@ -336,7 +337,7 @@ const breadcrumbSchema = {
         <p>The other guard worth knowing is not plastic at all. Fender also made pickguards from anodized aluminum, finished in a warm brushed gold, and they look like nothing else the company built.</p>
         <p>You'll meet them mainly on <a class="spoke" href="/post/gold-guard-fender-precision-bass/">Precision Basses</a> and <a class="spoke" href="/fender-jazzmaster-dating-guide/">Jazzmasters</a>, where the gold guard ran for only about nine months and takes nine screws rather than the thirteen every later guard uses. They turn up very occasionally on other Fender models too, and when they do it's usually because somebody ordered one that way rather than because the model ever shipped with them as standard. So a gold guard on an unexpected model isn't automatically wrong, it just needs the rest of the guitar to back it up.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("1959-fender-jazzmaster-gold-pickguard.jpg")} alt="A 1959 Fender Jazzmaster in sunburst with a gold anodized aluminum pickguard" width={1600} /><figcaption>A 1959 Jazzmaster with its gold anodized guard, and a clean one. The brushed grain runs the length of the metal and shifts as the light moves across it, which is how anodized aluminum reads next to plastic.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1959-fender-jazzmaster-gold-pickguard.jpg")} alt="A 1959 Fender Jazzmaster in sunburst with a gold anodized aluminum pickguard" width={1600} sizes={FENDER_680} /><figcaption>A 1959 Jazzmaster with its gold anodized guard, and a clean one. The brushed grain runs the length of the metal and shifts as the light moves across it, which is how anodized aluminum reads next to plastic.</figcaption></figure>
         </div>
         <p>The gold is an anodized surface layer rather than the color of the metal underneath, which is worth knowing for two reasons. On a guitar that has seen hard use, the gold can thin toward bare silvery aluminum where a forearm or a picking hand has sat for decades, and that is honest wear rather than damage. And because the layer is thin, these guards should never be polished or scrubbed. You can take the gold off one and it does not come back.</p>
       </div>
@@ -355,10 +356,10 @@ const breadcrumbSchema = {
           <tbody>{saddleRows.map((r) => (<tr><td data-label="Saddle">{r[0]}</td><td data-label="Years and model" class="yr">{r[1]}</td><td data-label="What to look for">{r[2]}</td></tr>))}</tbody>
         </table></div>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("brass-saddles-2.jpg")} alt="Brass Telecaster bridge saddles, 1950 to mid-1954, gold colored with a dull patina" width={1100} /><figcaption>Brass, 1950 to mid-1954. Gold colored, settling into a dull patina.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("steelsaddles.jpg")} alt="Steel Telecaster bridge saddles, mid-1954 to 1958, silver and prone to rust" width={1100} /><figcaption>Steel, mid-1954 to 1958. Silver, and these rust.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("fender-stamped-saddles-1960s.jpg")} alt="Stamped steel Stratocaster saddles marked FENDER PAT. PEND." width={1100} /><figcaption>Stamped steel, 1954 to 1971. Every one reads FENDER PAT. PEND.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("fender-die-cast-zinc-saddles.jpg")} alt="Die-cast zinc block Stratocaster saddles from late 1971 onward, thick and unbranded" width={1100} /><figcaption>Die-cast zinc, late 1971 on. Thick, blank, unmistakable.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("brass-saddles-2.jpg")} alt="Brass Telecaster bridge saddles, 1950 to mid-1954, gold colored with a dull patina" width={1100} sizes={FENDER_680} /><figcaption>Brass, 1950 to mid-1954. Gold colored, settling into a dull patina.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("steelsaddles.jpg")} alt="Steel Telecaster bridge saddles, mid-1954 to 1958, silver and prone to rust" width={1100} sizes={FENDER_680} /><figcaption>Steel, mid-1954 to 1958. Silver, and these rust.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-stamped-saddles-1960s.jpg")} alt="Stamped steel Stratocaster saddles marked FENDER PAT. PEND." width={1100} sizes={FENDER_680} /><figcaption>Stamped steel, 1954 to 1971. Every one reads FENDER PAT. PEND.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-die-cast-zinc-saddles.jpg")} alt="Die-cast zinc block Stratocaster saddles from late 1971 onward, thick and unbranded" width={1100} sizes={FENDER_680} /><figcaption>Die-cast zinc, late 1971 on. Thick, blank, unmistakable.</figcaption></figure>
         </div>
         <p>Read the brass-to-steel change as the boundary, not the steel itself. Brass only ran to the middle of 1954, so brass saddles put a Telecaster in the first few years, and that's a genuinely narrow window. Steel is the opposite: once it arrived it never left, right through into the 1980s.</p>
         <p>What narrows it down is which steel. Smooth barrels with flat bottoms are the 1950s. Threaded barrels run from 1958 to 1968 and are the ones most people picture on a vintage Tele. From 1968 Fender went back to a smooth barrel, but with a groove cut for each string. So "steel saddles" on its own tells you almost nothing about the year, and knowing which of the three you're holding tells you a great deal.</p>
@@ -381,10 +382,10 @@ const breadcrumbSchema = {
           <tbody>{tunerRows.map((r) => (<tr><td data-label="Tuner">{r[0]}</td><td data-label="Years" class="yr">{r[1]}</td><td data-label="What to look for">{r[2]}</td></tr>))}</tbody>
         </table></div>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("kluson-deluxe-no-line-tuner.jpg")} alt="A no-line Kluson Deluxe tuner with a completely smooth housing back" width={1100} /><figcaption>No line. The housing back is smooth, with nothing stamped on it.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("kluson-deluxe-single-line-tuner-1956-1964-on-vintage-fender-telecaster.jpg")} alt="A single-line Kluson Deluxe tuner on a vintage Fender Telecaster" width={1100} /><figcaption>Single line. KLUSON DELUXE runs down the housing in one column.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("kluson-deluxe-double-line-tuner-1964-1967-on-fender-telecaster.jpg")} alt="A double-line Kluson Deluxe tuner on a Fender Telecaster" width={1100} /><figcaption>Double line. The same words, split into two columns.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("vintage-kluson-deluxe-tuner-casing-underside-showing-pat.jpg")} alt="The underside of a vintage Kluson Deluxe tuner casing stamped PAT. APPLD." width={1100} /><figcaption>The underside of a no-line Kluson, stamped PAT. APPLD. That marking gives way to a full patent number around 1958.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("kluson-deluxe-no-line-tuner.jpg")} alt="A no-line Kluson Deluxe tuner with a completely smooth housing back" width={1100} sizes={FENDER_680} /><figcaption>No line. The housing back is smooth, with nothing stamped on it.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("kluson-deluxe-single-line-tuner-1956-1964-on-vintage-fender-telecaster.jpg")} alt="A single-line Kluson Deluxe tuner on a vintage Fender Telecaster" width={1100} sizes={FENDER_680} /><figcaption>Single line. KLUSON DELUXE runs down the housing in one column.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("kluson-deluxe-double-line-tuner-1964-1967-on-fender-telecaster.jpg")} alt="A double-line Kluson Deluxe tuner on a Fender Telecaster" width={1100} sizes={FENDER_680} /><figcaption>Double line. The same words, split into two columns.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("vintage-kluson-deluxe-tuner-casing-underside-showing-pat.jpg")} alt="The underside of a vintage Kluson Deluxe tuner casing stamped PAT. APPLD." width={1100} sizes={FENDER_680} /><figcaption>The underside of a no-line Kluson, stamped PAT. APPLD. That marking gives way to a full patent number around 1958.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>Don't hang a year on a Kluson stamp.</b> The single-line to double-line changeover is genuinely disputed among researchers, with published dates ranging from the late 1950s to about 1964, and no one has settled it. Double lines on a claimed 1962 are a reason to check the neck date and the pot codes, not a reason to walk away. Anybody who quotes you a single confident year for that change is quoting one source and not telling you the others exist.</p>
@@ -406,8 +407,8 @@ const breadcrumbSchema = {
         <h3 id="knobs">Round Top And Flat Top Knobs</h3>
         <p>Up to the middle of 1956, Telecasters, Esquires, and early Precision Basses wore round-top Bakelite knobs with a domed crown and coarse, heavy knurling. From mid-1956 Fender moved to the flat-top skirted knob with finer knurling that most people picture. The switch tip changed in the same era: a plain round barrel tip into the mid-1950s, then the top hat shape still fitted to Telecasters today.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("fender-telecaster-round-top-control-knob-.jpg")} alt="A round-top Bakelite control knob on a vintage Fender Telecaster, used before mid-1956" width={1100} /><figcaption>Round top, before mid-1956. Domed crown, coarse knurling, Bakelite.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("top-hat.jpg")} alt="A top hat style switch tip on a vintage Fender Telecaster, from late 1954 onward" width={1100} /><figcaption>The top hat switch tip, from late 1954. The round barrel tip came before it.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-telecaster-round-top-control-knob-.jpg")} alt="A round-top Bakelite control knob on a vintage Fender Telecaster, used before mid-1956" width={1100} sizes={FENDER_680} /><figcaption>Round top, before mid-1956. Domed crown, coarse knurling, Bakelite.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("top-hat.jpg")} alt="A top hat style switch tip on a vintage Fender Telecaster, from late 1954 onward" width={1100} sizes={FENDER_680} /><figcaption>The top hat switch tip, from late 1954. The round barrel tip came before it.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>Turn a round barrel switch tip over.</b> Many of the originals were made by Daka-Ware in Chicago and carry that name molded into the underside. Reproductions are almost always blank. The originals are Bakelite too, so they feel harder, heavier, and more ceramic than a modern ABS tip, which feels slick and light by comparison. It's a two-second check on a part most people never remove.</p>
@@ -416,8 +417,8 @@ const breadcrumbSchema = {
         <h3 id="trees">String Trees</h3>
         <p>Before mid-1956 Fender used a small round metal string guide. From mid-1956 it changed to the wider butterfly, or wing, tree that holds a more consistent break angle over the nut. It's a small part and an easy one to replace, so treat it as supporting evidence rather than proof of anything.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("fender-telecaster-vintage-round-string-tree-scaled.jpg")} alt="A round string guide on a vintage Fender Telecaster headstock, used before mid-1956" width={1100} /><figcaption>The round string guide, before mid-1956.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("vintage-fender-butterfly-string-tree-1.jpg")} alt="A butterfly or wing string tree on a vintage Fender headstock, from mid-1956 onward" width={1100} /><figcaption>The butterfly tree, mid-1956 onward.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-telecaster-vintage-round-string-tree-scaled.jpg")} alt="A round string guide on a vintage Fender Telecaster headstock, used before mid-1956" width={1100} sizes={FENDER_680} /><figcaption>The round string guide, before mid-1956.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("vintage-fender-butterfly-string-tree-1.jpg")} alt="A butterfly or wing string tree on a vintage Fender headstock, from mid-1956 onward" width={1100} sizes={FENDER_680} /><figcaption>The butterfly tree, mid-1956 onward.</figcaption></figure>
         </div>
       </div>
     </section>

@@ -245,7 +245,7 @@ const serviceSchema = {
         </div>
         <div class="ap-process">
           {page.process.map((step, index) => (
-            <article><span>{String(index + 1).padStart(2, "0")}</span><h3>{step.title}</h3><p>{step.body}</p></article>
+            <article><span>{index + 1}</span><h3>{step.title}</h3><p>{step.body}</p></article>
           ))}
         </div>
       </div>

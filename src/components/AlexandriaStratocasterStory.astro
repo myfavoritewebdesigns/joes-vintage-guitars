@@ -1,4 +1,5 @@
 ---
+import { STRAT_STORY_HERO } from "./story-photo-sizes";
 import { Image } from 'astro:assets';
 import LicensedImage from './primitives/LicensedImage.astro';
 import owner from '../assets/blog/one-owner-1965-fender-stratocaster/owner-holding-stratocaster.jpg';
@@ -19,7 +20,7 @@ import guitar from '../assets/blog/one-owner-1965-fender-stratocaster/stratocast
             <p class="dek">A rare factory tortoise guard, decades of playwear, and the story of the husband-and-wife duo that kept this Olympic White Fender making music.</p>
           </div>
           <figure class="hero-image">
-            <LicensedImage src={owner} width={1600} loading="eager" fetchpriority="high" alt="The original owner holding his 1965 Olympic White Fender Stratocaster with its factory tortoise pickguard" />
+            <LicensedImage src={owner} width={1600} loading="eager" fetchpriority="high" alt="The original owner holding his 1965 Olympic White Fender Stratocaster with its factory tortoise pickguard" sizes={STRAT_STORY_HERO} />
             <figcaption>The original owner with his 1965 Fender Stratocaster</figcaption>
           </figure>
         </section>

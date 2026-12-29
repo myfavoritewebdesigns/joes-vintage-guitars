@@ -49,7 +49,7 @@ const toc = [
           <p>On This Page</p>
           <ol>
             {toc.map(([href, label], index) => (
-              <li><a href={href}><span>{String(index + 1).padStart(2, "0")}</span>{label}</a></li>
+              <li><a href={href}><span>{index + 1}</span>{label}</a></li>
             ))}
           </ol>
           <a class="es225-rail-cta" href="/free-appraisal/">Free Appraisal</a>
@@ -145,7 +145,7 @@ const toc = [
     scroll-margin-top: 95px;
     text-wrap: balance;
   }
-  .article-body :global(h2::before) { content: "FIELD NOTE " counter(guide-section, decimal-leading-zero); display: block; margin-bottom: 12px; color: #987a5a; font: 700 11px/1 var(--font-display, Oswald), sans-serif; letter-spacing: .15em; }
+  .article-body :global(h2::before) { content: "FIELD NOTE " counter(guide-section, decimal); display: block; margin-bottom: 12px; color: #987a5a; font: 700 11px/1 var(--font-display, Oswald), sans-serif; letter-spacing: .15em; }
   .article-body :global(h3) { margin: 42px 0 12px; padding-left: 18px; border-left: 4px solid var(--rust-bright); color: var(--brown); font: 600 25px/1.15 var(--font-display, Oswald), sans-serif; letter-spacing: -.01em; }
   .article-body :global(h4) { margin: 32px 0 10px; color: var(--brown); font: 600 20px/1.2 var(--font-display, Oswald), sans-serif; }
 
@@ -184,7 +184,7 @@ const toc = [
 
   .article-body :global(#appraisal-photos + ol) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 28px 0; padding: 1px; background: var(--line); list-style: none; counter-reset: photo-list; }
   .article-body :global(#appraisal-photos + ol li) { counter-increment: photo-list; display: grid; grid-template-columns: 34px 1fr; gap: 12px; margin: 0; padding: 17px 19px; background: #faf7f1; }
-  .article-body :global(#appraisal-photos + ol li::before) { content: counter(photo-list, decimal-leading-zero); color: var(--rust-bright); font: 700 13px/1.5 var(--font-display, Oswald), sans-serif; }
+  .article-body :global(#appraisal-photos + ol li::before) { content: counter(photo-list, decimal); color: var(--rust-bright); font: 700 13px/1.5 var(--font-display, Oswald), sans-serif; }
   .article-body :global(#appraisal-photos ~ p:last-child) { margin: 42px 0 0; padding: 34px 36px; background: var(--rust); color: #fff; font-size: 20px; line-height: 1.55; }
   .article-body :global(#appraisal-photos ~ p:last-child a) { color: #f0d2a8; font-weight: 700; }
 

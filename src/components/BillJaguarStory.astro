@@ -1,4 +1,5 @@
 ---
+import { STORY_HERO } from "./story-photo-sizes";
 import LicensedImage from "./primitives/LicensedImage.astro";
 import bill from "../assets/blog/bill-one-owner-1966-fender-jaguar/bill-with-1966-fender-jaguar-lake-placid-blue.jpeg";
 import front from "../assets/blog/bill-one-owner-1966-fender-jaguar/1966-fender-jaguar-lake-placid-blue-1.jpg";
@@ -31,7 +32,7 @@ const facts = [
       <a class="bjag-button" href="#story">Read the Story</a>
     </div>
     <figure class="bjag-hero-photo">
-      <LicensedImage src={bill} alt="Bill holding the Lake Placid Blue 1966 Fender Jaguar his father bought for him when he was young" width={Math.min(bill.width, 1600)} loading="eager" fetchpriority="high" />
+      <LicensedImage src={bill} alt="Bill holding the Lake Placid Blue 1966 Fender Jaguar his father bought for him when he was young" width={Math.min(bill.width, 1600)} loading="eager" fetchpriority="high" sizes={STORY_HERO} />
     </figure>
   </section>
 
