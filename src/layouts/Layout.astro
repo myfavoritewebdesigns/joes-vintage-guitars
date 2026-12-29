@@ -92,12 +92,9 @@ const orgSchema = {
   // profile the footer links to.
   sameAs: [...socialSameAs, "https://g.page/joesvintageguitars", `https://www.google.com/maps?cid=${contact.mapCid}`],
   slogan: "We Buy Guitars!",
-  // What Joe buys, so "sell your guitar" pages read as a buyer, not a sale.
-  seeks: [
-    { "@type": "Demand", itemOffered: { "@type": "Product", name: "Vintage guitars" } },
-    { "@type": "Demand", itemOffered: { "@type": "Product", name: "Vintage amplifiers and effects" } },
-    { "@type": "Demand", itemOffered: { "@type": "Product", name: "Guitar collections" } },
-  ],
+  // No `seeks` list here (removed 2026-12-21): its bare Product items (name
+  // only, no offers/review/rating) put three Product snippets errors on every
+  // page in Search Console. Do not add Product nodes to this business entry.
   // ImageObject with real dimensions satisfies Google's Article publisher-logo
   // guidance for every post from one edit. The file is the live site's logo,
   // downloaded to the exact path this URL always pointed at.

@@ -166,11 +166,11 @@
       ]
     ],
     "hero": {
-      "src": "/images/blog/martin-d-35-authentication-guide/d-35-hero.jpg",
-      "alt": "Full front of a 1967 Martin D-35",
-      "caption": "1967 Martin D-35, the 14-fret version. The D-35S discussed below has a different 12-fret layout.",
+      "src": "/images/blog/martin-d-35-authentication-guide/1966-martin-d-35-front.jpg",
+      "alt": "Full front of a 1966 Martin D-35 with a tortoise-pattern pickguard",
+      "caption": "1966 Martin D-35, the 14-fret version. The D-35S discussed below has a different 12-fret layout.",
       "isComparison": false,
-      "year": 1967,
+      "year": 1966,
       "actualModel": "Martin D-35"
     },
     "sections": [
@@ -186,11 +186,11 @@
         "id": "guide-2-1965-the-three-piece-back-and-lighter-bracing",
         "photos": [
           {
-            "src": "/images/blog/martin-d-35-authentication-guide/d-35-detail-1.jpg",
-            "alt": "Three rosewood back sections on a 1967 Martin D-35",
-            "caption": "The three-piece back of the 1967 D-35.",
+            "src": "/images/blog/martin-d-35-authentication-guide/1966-martin-d-35-three-piece-back.jpg",
+            "alt": "Three rosewood back sections on a 1966 Martin D-35",
+            "caption": "The three-piece back of the 1966 D-35.",
             "isComparison": false,
-            "year": 1967,
+            "year": 1966,
             "actualModel": "Martin D-35"
           }
         ]
@@ -201,9 +201,17 @@
         "id": "guide-3-1966-and-1967-binding-pickguard-and-neck-revisions",
         "photos": [
           {
+            "src": "/images/blog/martin-d-35-authentication-guide/1966-martin-d-35-tortoise-pickguard.jpg",
+            "alt": "Tortoise-pattern pickguard and bound ebony fingerboard on the top of a 1966 Martin D-35",
+            "caption": "Tortoise-pattern pickguard on the 1966 D-35. Black pickguards replaced this material during the 1966 to 1967 transition.",
+            "isComparison": false,
+            "year": 1966,
+            "actualModel": "Martin D-35"
+          },
+          {
             "src": "/images/blog/martin-d-35-authentication-guide/d-35-detail-2.jpg",
             "alt": "Close-up of the bound fingerboard on a 1967 Martin D-35",
-            "caption": "Fingerboard binding on the same 1967 D-35.",
+            "caption": "Fingerboard binding on a 1967 D-35.",
             "isComparison": false,
             "year": 1967,
             "actualModel": "Martin D-35"
@@ -220,7 +228,72 @@
         "heading": "1968 And 1969: Bridge Plates And Rosewood",
         "html": "<p>Early D-35s used a small maple bridge plate. Martin’s factory history dates the steel-string change to rosewood plates to April 9, 1968. The later plate specification belongs to the same original D-35 production era as the earlier maple version.</p><p>The exterior wood changed in late 1969 as East Indian rosewood entered standard production. Brazilian and Indian rosewood overlap during the transition; a three-piece back does not identify the species. The D-35 continued beyond 1969 with its three-piece construction intact.</p>",
         "id": "guide-5-1968-and-1969-bridge-plates-and-rosewood",
-        "photos": []
+        "photos": [
+          {
+            "src": "/images/blog/martin-d-35-authentication-guide/1966-martin-d-35-brazilian-rosewood-side.jpg",
+            "alt": "Brazilian rosewood side and white body binding on a 1966 Martin D-35",
+            "caption": "Brazilian rosewood on the side of the 1966 D-35.",
+            "isComparison": false,
+            "year": 1966,
+            "actualModel": "Martin D-35"
+          }
+        ]
+      },
+      {
+        "heading": "A 1966 D-35 Up Close",
+        "html": "<p>The 1966 D-35 photographed for this guide carries serial 210343, which falls in Martin’s 1966 range of 207031 to 217215. The neck block is stamped D-35 above the serial, and the warranty tag repeats both by hand. See the <a href=\"https://www.joesvintageguitarsaz.com/martin-neck-block-stamps/\">neck-block stamp guide</a> for reading the two lines.</p><p>It has the tortoise-pattern pickguard, the bound ebony fingerboard and the Grover Rotomatic tuners found on 1960s D-35s. The <a href=\"/martin-tuner-dating-guide/\">Martin tuner guide</a> compares these Grovers with the sets on other models.</p>",
+        "id": "guide-1966-d-35-up-close",
+        "photoGrid": true,
+        "photos": [
+          {
+            "src": "/images/blog/martin-d-35-authentication-guide/1966-martin-d-35-neck-block-stamp.jpg",
+            "alt": "D-35 model stamp above serial number 210343 on a Martin neck block",
+            "caption": "D-35 above serial 210343 on the neck block. The number falls in Martin’s 1966 range.",
+            "isComparison": false,
+            "year": 1966,
+            "actualModel": "Martin D-35"
+          },
+          {
+            "src": "/images/blog/martin-d-35-authentication-guide/1966-martin-d-35-warranty-tag.jpg",
+            "alt": "Martin warranty tag handwritten with serial number 210343, style D-35 and a price of 390.00",
+            "caption": "The warranty tag repeats the serial and style by hand. The price reads 390.00, written above a crossed-out earlier figure.",
+            "isComparison": false,
+            "year": 1966,
+            "actualModel": "Martin D-35"
+          },
+          {
+            "src": "/images/blog/martin-d-35-authentication-guide/1966-martin-d-35-headstock.jpg",
+            "alt": "Gold C. F. Martin & Co. logo on the headstock of a 1966 Martin D-35",
+            "caption": "Headstock and gold logo on the 1966 D-35.",
+            "isComparison": false,
+            "year": 1966,
+            "actualModel": "Martin D-35"
+          },
+          {
+            "src": "/images/blog/martin-d-35-authentication-guide/1966-martin-d-35-grover-rotomatics.jpg",
+            "alt": "Chrome Grover Rotomatic tuners stamped PAT. PEND. U.S.A. on the back of a 1966 Martin D-35 headstock",
+            "caption": "Grover Rotomatic tuners on the 1966 D-35. Each housing is stamped GROVER, with PAT. PEND. U.S.A. on the round gear cap.",
+            "isComparison": false,
+            "year": 1966,
+            "actualModel": "Martin D-35"
+          },
+          {
+            "src": "/images/blog/martin-d-35-authentication-guide/1966-martin-d-35-bridge.jpg",
+            "alt": "Bridge, saddle and white bridge pins on a 1966 Martin D-35",
+            "caption": "Bridge, saddle and bridge pins on the 1966 D-35.",
+            "isComparison": false,
+            "year": 1966,
+            "actualModel": "Martin D-35"
+          },
+          {
+            "src": "/images/blog/martin-d-35-authentication-guide/1966-martin-d-35-in-case.jpg",
+            "alt": "1966 Martin D-35 lying in a hard case with green lining",
+            "caption": "The 1966 D-35 in its case.",
+            "isComparison": false,
+            "year": 1966,
+            "actualModel": "Martin D-35"
+          }
+        ]
       },
       {
         "heading": "Did The D-35S Replace The D-35?",

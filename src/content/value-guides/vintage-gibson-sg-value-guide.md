@@ -1,4 +1,4 @@
-Vintage Gibson SG guide values range from $1,700 to $2,250 for 1970s mini-humbucker Specials to $16,950 to $24,350 for early Standards, as of October 2026. The model, pickups, finish and repair history explain the spread; I've listed the four main models through 1979 below.
+Vintage Gibson SG guide values range from $1,700 to $2,250 for 1970s mini-humbucker Specials to $16,950 to $23,900 for early Standards, as of October 2026. The model, pickups, finish and repair history explain the spread; I've listed the four main models through 1979 below.
 
 For the year and original specification, use my [Gibson SG dating and identification guide](/gibson-sg-dating-guide/). This guide covers market value and the features that move it.
 
@@ -8,7 +8,7 @@ For the year and original specification, use my [Gibson SG dating and identifica
 
 | Year | Standard | Special | Junior | Custom | Year Notes | Shipments |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1961 | $19,600 to $24,350 | $6,150 to $7,900 | $5,200 to $6,950 | $16,000 to $22,000 | Pointed SG body; earlier rounded Special excluded. | Not listed |
+| 1961 | $19,200 to $23,900 | $6,150 to $7,900 | $5,200 to $6,950 | $16,000 to $22,000 | Pointed SG body; earlier rounded Special excluded. | Not listed |
 | 1962 | $13,000 to $23,000 | $5,500 to $10,000 | $5,200 to $6,950 | $16,000 to $22,000 | Small-guard era; factory pickups and vibratos. | Standard: 1,449; Special: 1,336; Junior: 2,395; Custom: 298 |
 | 1963 | $16,950 to $21,650 | $6,550 to $8,250 | $4,950 to $6,650 | $20,700 to $27,400 | Small-guard era; factory pickups and vibratos. | Standard: 1,445; Special: 1,391; Junior: 2,318; Custom: 264 |
 | 1964 | $13,000 to $23,000 | $6,400 to $8,100 | $5,100 to $6,600 | $19,800 to $26,400 | Small-guard era; factory pickups and vibratos. | Standard: 1,375; Special: 2,022; Junior: 3,364; Custom: 130 |

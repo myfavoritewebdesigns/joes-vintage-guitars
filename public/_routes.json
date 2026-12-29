@@ -7,7 +7,8 @@
     "/product-category",
     "/product-category/*",
     "/shop",
-    "/shop/*"
+    "/shop/*",
+    "/wp-content/uploads/*"
   ],
   "exclude": []
 }
