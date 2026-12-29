@@ -134,6 +134,27 @@
 /post/martin-serial-and-model-numbers/amp                        /martin-serial-and-model-numbers/     301
 /post/martin-serial-and-model-numbers/amp/                       /martin-serial-and-model-numbers/     301
 
+# Live guides asked for without /post/. Bing still asked for these nine addresses and got
+# a 404 (Bing Webmaster Tools, 2026-12-23). None has a page at the top level, so no loop.
+/1952-fender-telecaster-authentication-guide    /post/1952-fender-telecaster-authentication-guide/  301
+/1952-fender-telecaster-authentication-guide/   /post/1952-fender-telecaster-authentication-guide/  301
+/1957-les-paul-goldtop-guide    /post/1957-les-paul-goldtop-guide/  301
+/1957-les-paul-goldtop-guide/   /post/1957-les-paul-goldtop-guide/  301
+/1959-gibson-es-335-authentication-guide    /post/1959-gibson-es-335-authentication-guide/  301
+/1959-gibson-es-335-authentication-guide/   /post/1959-gibson-es-335-authentication-guide/  301
+/1966-fender-stratocaster-authentication-guide    /post/1966-fender-stratocaster-authentication-guide/  301
+/1966-fender-stratocaster-authentication-guide/   /post/1966-fender-stratocaster-authentication-guide/  301
+/1966-gibson-es-335-authentication-guide    /post/1966-gibson-es-335-authentication-guide/  301
+/1966-gibson-es-335-authentication-guide/   /post/1966-gibson-es-335-authentication-guide/  301
+/gibson-les-paul-junior-guide    /post/gibson-les-paul-junior-guide/  301
+/gibson-les-paul-junior-guide/   /post/gibson-les-paul-junior-guide/  301
+/gold-guard-fender-precision-bass    /post/gold-guard-fender-precision-bass/  301
+/gold-guard-fender-precision-bass/   /post/gold-guard-fender-precision-bass/  301
+/hardtail-stratocaster-vintage-guide    /post/hardtail-stratocaster-vintage-guide/  301
+/hardtail-stratocaster-vintage-guide/   /post/hardtail-stratocaster-vintage-guide/  301
+/martin-d18e-vs-d28e-authentication-guide    /post/martin-d18e-vs-d28e-authentication-guide/  301
+/martin-d18e-vs-d28e-authentication-guide/   /post/martin-d18e-vs-d28e-authentication-guide/  301
+
 # Homepage AMP. Must stay above the /amp/* wildcard at the bottom, so it cannot
 # resolve to an empty splat.
 /amp                                                             /                                     301
