@@ -4,12 +4,6 @@ Releases to https://www.joesvintageguitarsaz.com, newest first, so a ranking mov
 against what changed that day. Design decisions and their reasons live in the Decision log in
 `CLAUDE.md`.
 
-## Unreleased (draft)
-
-- **ES-225 guide shipment totals corrected.** `/post/gibson-es-225-guide/` said 7,517. It now says 7,974,
-  the total on `/post/gibson-shipping-totals-1948-1979/`, in the table, the text and the FAQ data. The
-  guide still carried the figures that page used before Joe's November 3 audit. Page date moved.
-
 ## 2026-12-29
 
 - **Nine dead guide addresses.** Nine live guides now also answer at their address without `/post/`,
