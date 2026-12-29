@@ -2,7 +2,7 @@
 title: "Gibson ES-225 Model Guide: Variations, Transitions & Authentication"
 seoTitle: "Gibson ES-225: Variations, Transitions & Authentication"
 pubDate: "2026-09-04T12:00:00-07:00"
-modified: "2026-09-04T12:00:00-07:00"
+modified: "2026-12-29T12:00:00-07:00"
 excerpt: "A comprehensive field guide to the 1955 to 1959 Gibson ES-225, including every model suffix, factory transitions, shipping totals, natural finish examples, and the authentication details that matter."
 category: "specific-model-highlights"
 categoryName: "Specific Model Highlights"
@@ -46,7 +46,7 @@ toc:
 ---
 The original Gibson ES-225 family was shipped from 1955 through 1959. Every version is a fully hollow, single-cutaway thinline with a bound rosewood fingerboard and one or two black P-90 pickups. The single-pickup ES-225T places its pickup in the middle of the body. The two-pickup ES-225TD joined it in 1956.
 
-Gibson introduced three thin-bodied electrics in 1955: the upscale [Byrdland](/post/gibson-byrdland-authentication-guide/), the mid-priced ES-350T, and the ES-225T for what the 1956 catalog called the popular price field. The Byrdland reached prototype and serial production first, so the ES-225 should not be called Gibson's first thinline. It was the accessible member of that first-year group and the immediate sales leader. Gibson's ledger records 470 ES-225-family shipments in 1955, compared with three Byrdlands.
+Gibson introduced three thin-bodied electrics in 1955: the upscale [Byrdland](/post/gibson-byrdland-authentication-guide/), the mid-priced ES-350T, and the ES-225T for what the 1956 catalog called the popular price field. The Byrdland reached prototype and serial production first, so the ES-225 should not be called Gibson's first thinline. It was the accessible member of that first-year group and the immediate sales leader. Gibson shipping totals record 467 ES-225 shipments in 1955, compared with three Byrdlands.
 
 The ES-225 connects two Gibson eras. Its outline comes from the full-depth [ES-175 family](/post/gibson-es-175-evolution-and-specifications/), while its shallow rim anticipates the [ES-335 family](/post/gibson-es-335-345-355-guide/) and the fully hollow [ES-330](/post/complete-dot-neck-es-330-guide-1959-1962/). It also uses the long combined bridge and tailpiece associated with early Les Pauls. That mixture makes the model easy to recognize from across a room, but harder to authenticate from one photograph.
 
@@ -122,7 +122,7 @@ Gibson used parts in batches and changed specifications gradually. Treat these d
 
 ### 1955: FON prefix W
 
-The one-pickup ES-225T arrives alongside the Byrdland and ES-350T as the popular-priced member of Gibson's new thin-bodied group. Its P-90 sits in the middle position, and the strings top-wrap over Gibson's long combined bridge and tailpiece. Shipping ledgers show two Natural examples, but the regular Natural option is generally associated with 1956 onward.
+The one-pickup ES-225T arrives alongside the Byrdland and ES-350T as the popular-priced member of Gibson's new thin-bodied group. Its P-90 sits in the middle position, and the strings top-wrap over Gibson's long combined bridge and tailpiece. The shipping totals list no Natural examples for 1955, and the Natural option is generally associated with 1956 onward.
 
 ### 1956: FON prefix V
 
@@ -144,20 +144,20 @@ Some late examples receive a shorter ES-330-style trapeze and a separate adjusta
 
 <h2 id="shipping-totals">Recorded ES-225 Shipping Totals</h2>
 
-These figures are Gibson shipment totals grouped by finish for the ES-225 family. They are not a surviving-population census, and they do not separate T from TD.
+These figures are Gibson shipment totals grouped by finish for the ES-225 family. They are not a surviving-population census. Of the 7,974 total, 5,220 are one-pickup ES-225T guitars and 2,754 are two-pickup ES-225TD guitars, which are first listed in 1956.
 
 | Year | Sunburst | Natural | Combined | FON prefix |
 | --- | ---: | ---: | ---: | --- |
-| 1955 | 468 | 2 | 470 | W |
-| 1956 | 1,648 | 157 | 1,805 | V |
-| 1957 | 1,753 | 229 | 1,982 | U |
-| 1958 | 1,291 | 326 | 1,617 | T |
-| 1959 | 1,395 | 248 | 1,643 | S |
-| **Recorded total** | **6,555** | **962** | **7,517** | Not applicable |
+| 1955 | 467 | None listed | 467 | W |
+| 1956 | 1,668 | 94 | 1,762 | V |
+| 1957 | 1,774 | 263 | 2,037 | U |
+| 1958 | 1,659 | 346 | 2,005 | T |
+| 1959 | 1,444 | 259 | 1,703 | S |
+| **Recorded total** | **7,012** | **962** | **7,974** | Not applicable |
 
 The figures come from [Joe's transcription of Gibson shipping totals](/post/gibson-shipping-totals-1948-1979/). "Shipped" and "built" are not interchangeable. A guitar could be completed in one period and shipped in another.
 
-The ledger's two Natural shipments in 1955 predate the commonly cited 1956 catalog introduction. They may represent special-order work, early examples, or ledger timing. They prove that exceptions exist. They do not establish a regular 1955 Natural specification by themselves.
+No Natural shipments are listed for 1955, which fits the commonly cited 1956 catalog introduction. A blank in the totals means no record was found, so a Natural guitar claimed as a 1955 needs its factory order number and finish checked closely.
 
 <h2 id="specifications">Core Construction and Original Specification</h2>
 
@@ -629,7 +629,7 @@ An original 1955 to 1959 guitar should show Kalamazoo-era body stamps, 1950s com
 
 <h2 id="faq">Gibson ES-225 FAQ</h2>
 
-<details><summary>Where does the ES-225 fit among Gibson's first thinlines?</summary><p>The ES-225T was one of three new Gibson thinlines in 1955, alongside the Byrdland and ES-350T. The Byrdland reached prototype and serial production earlier that year. The ES-225T was the popular-priced member of the group, and Gibson's shipment ledger records 470 ES-225-family shipments versus three Byrdlands in 1955.</p></details>
+<details><summary>Where does the ES-225 fit among Gibson's first thinlines?</summary><p>The ES-225T was one of three new Gibson thinlines in 1955, alongside the Byrdland and ES-350T. The Byrdland reached prototype and serial production earlier that year. The ES-225T was the popular-priced member of the group, and Gibson shipping totals record 467 ES-225 shipments versus three Byrdlands in 1955.</p></details>
 
 <details><summary>Is an ES-225 semi-hollow?</summary><p>No. The original ES-225 is fully hollow and has no solid center block. Thinline describes body depth, not internal construction.</p></details>
 
@@ -645,7 +645,7 @@ An original 1955 to 1959 guitar should show Kalamazoo-era body stamps, 1950s com
 
 <details><summary>Should I replace the long tailpiece for better intonation?</summary><p>A reversible compensated unit can make a player more accurate. Avoid drilling, photograph the change, and keep every original part. For collector value, an original undisturbed assembly remains important.</p></details>
 
-<details><summary>How many ES-225s were made?</summary><p>Gibson's surviving shipment totals record 7,517 ES-225-family shipments from 1955 through 1959: 6,555 sunburst and 962 Natural. The ledger does not break those totals into T and TD, and shipment counts are not the same as exact production or surviving examples.</p></details>
+<details><summary>How many ES-225s were made?</summary><p>Gibson shipping totals record 7,974 ES-225 shipments from 1955 through 1959: 7,012 sunburst and 962 Natural. By pickup count, 5,220 were one-pickup ES-225T guitars and 2,754 were two-pickup ES-225TD guitars. Shipment counts are not the same as exact production or surviving examples.</p></details>
 
 <h2 id="appraisal-photos">The 12 Photographs That Make an ES-225 Evaluation Possible</h2>
 
