@@ -51,6 +51,8 @@ import { contact, hrefs } from "../config/site";
             <input id="pu-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" class="pu-hp" aria-hidden="true" />
           </div>
 
+          <!-- filled by photo-upload.ts, only for visitors without an upload pass -->
+          <div id="pu-captcha" class="pu-captcha"></div>
           <button id="pu-submit" type="submit" class="pu-submit" disabled>Send Photos</button>
           <div id="pu-status" class="pu-status" role="status" aria-live="polite"></div>
         </form>
@@ -196,6 +198,7 @@ import { contact, hrefs } from "../config/site";
   }
   .pu-item__remove:hover { background: var(--color-brand-rust, #a03a1e); color: #fff; }
 
+  .pu-captcha:not(:empty) { margin-top: 16px; }
   .pu-submit {
     margin-top: 16px; width: 100%;
     font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;

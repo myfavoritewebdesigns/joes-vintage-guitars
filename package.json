@@ -19,6 +19,7 @@
     "verify": "pnpm run build && pnpm exec astro check && pnpm run audit:copy && pnpm run audit:prices",
     "test:indexnow": "node --test scripts/indexnow.test.mjs",
     "test:image-variants": "node --test scripts/prune-unused-image-variants.test.mjs",
+    "test:forms": "node --experimental-strip-types --test tests/form-security.test.ts",
     "test:hidden-prices": "node --test scripts/check-hidden-prices.test.mjs"
   },
   "dependencies": {

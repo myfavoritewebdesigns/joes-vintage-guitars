@@ -21,6 +21,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test:indexnow
       - run: pnpm run test:image-variants
+      - run: pnpm run test:forms
       - run: pnpm run test:hidden-prices
       - run: pnpm run build
       - run: pnpm run audit:copy
