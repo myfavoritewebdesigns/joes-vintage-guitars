@@ -4,6 +4,12 @@ Releases to https://www.joesvintageguitarsaz.com, newest first, so a ranking mov
 against what changed that day. Design decisions and their reasons live in the Decision log in
 `CLAUDE.md`.
 
+## 2026-12-28
+
+- **A check on hidden prices.** A release now stops when a price in a page's hidden FAQ data is not
+  on the page itself, the mix-up fixed on the Duo Jet and Firebird posts on December 24. Nothing on
+  the site changed.
+
 ## 2026-12-24
 
 - **Old prices corrected in two posts' FAQ markup.** On the Gretsch Duo Jet and Gibson Firebird
