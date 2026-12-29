@@ -1,0 +1,39 @@
+{
+  "sourceSha256": "0b3b2ceb57e2a3336f2c2a1c24b6e11f8812b74795e756c831e599fd5a098c5b",
+  "articleWords": 4707,
+  "bodyWords": 4684,
+  "bodyPhotos": 30,
+  "distinctOriginals": 29,
+  "heroComposites": 1,
+  "title": "Brazilian Rosewood Vs Indian Rosewood: Identification",
+  "titleLength": 53,
+  "descriptionLength": 151,
+  "faqLengths": [
+    49,
+    50,
+    49,
+    50,
+    50,
+    48,
+    49,
+    48,
+    49,
+    48
+  ],
+  "tocCount": 13,
+  "internalLinkCount": 38,
+  "missingLinks": [],
+  "imageErrors": [],
+  "sharedBrandIcons": [
+    "/images/reverb-icon.svg",
+    "/images/reverb-icon.svg"
+  ],
+  "imageCount": 40,
+  "licensedImageNodes": 31,
+  "sourceCounts": {
+    "bodyMarkdownImages": 30,
+    "rawImgTags": 0,
+    "forbiddenBodyImages": 0
+  },
+  "failures": []
+}

@@ -1,0 +1,12 @@
+ARTICLE COMPLETENESS: https://www.joesvintageguitarsaz.com/post/brazilian-vs-indian-rosewood-vintage-guitar/  [page-type: blog]
+  words in the article body: 4842
+  [PRESENT  ] resources       3 explained entries near the end
+  [EXCEPTION] toc             recorded exception: Detector misses existing floating TOC; verified 13 working heading anchors and mobile Sections control independently. (was: 4842 words and no table of contents (required above 800; SEO_STRUCTURE.md section 6))
+  [PRESENT  ] author_link     byline 'About the Author Joe Dampt Joe Dampt has spent decades buying, authenticating, and collecting vintage guitars. He handles Fender, Gibson, Martin, and other classics nationwide and shares what he learns from real instruments, not spec sheets. Have a guitar to identify or sell? Call (602) 900-6635Meet Joe' links to tel:+16029006635; schema author matches
+  [EXCEPTION] reviews         recorded exception: Original photo reference; no topic-matched testimonial supplied. (was: 0 review embed(s) with a linked reviewer name, need 2 (Component D))
+  [EXCEPTION] faq_placement   recorded exception: User explicitly requests one end FAQ block. (was: all 10 FAQs sit in one end block under 'frequently asked questions'; Component E puts each one beside the section it clarifies, with at most one short leftover block)
+  [PRESENT  ] schema_parity   headline matches the H1; 10/10 FAQ pairs match the visible text
+  [PRESENT  ] outbound_links  2 authority (fws.gov, research.fs.usda.gov); 10 other for a person to judge (acousticmusic.org, euphonics.org, gad.net, martinguitar.com, musicaemercado.org, namm.org, vintageguitarandbass.com, wood-database.com); no competitor list given, so competitor links were not checked
+SUMMARY https://www.joesvintageguitarsaz.com/post/brazilian-vs-indian-rosewood-vintage-guitar/: WHOLE - 4 present, 0 missing, 3 exception(s), 0 n/a
+  This is not a readiness verdict. QA_GATE.md (16 checks), ai_tell_scan, title_scan,
+  semantic_coverage and publish_scan are separate gates, and a named human reads the page.

@@ -228,6 +228,7 @@ const sellerPhoto = resolveImage("images/sell-martin/Copy-of-IMG_1620-600x800.jp
         <article>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={item.icon}></path></svg>
           <h3>{item.title}</h3><p>{item.body}</p>
+          {item.title === "Tonewoods and Bracing" && <slot name="rosewood-guide" />}
           {item.link && <a class="smm-value-card__link" href={item.link}>{item.linkLabel}</a>}
         </article>
       ))}
