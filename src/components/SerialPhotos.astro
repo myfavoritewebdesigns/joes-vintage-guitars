@@ -20,7 +20,7 @@ const photos = await Promise.all(chartPhotos[section].map(async photo => ({
       <a class="serial-photo-link" href={photo.full.src} data-serial-photo
         data-photo-title={photo.title} data-photo-caption={photo.caption}
         aria-label={`Enlarge photo: ${photo.title}`} aria-describedby={`${section}-photo-${index}`}>
-        <LicensedImage src={photo.image} alt={photo.alt} emitSchema={schemaOwner.get(photo.image.src) === `${section}-${index}`} />
+        <LicensedImage src={photo.image} alt={photo.alt} emitSchema={schemaOwner.get(photo.image.src) === `${section}-${index}`} widths={[360, 480, 720, 1080]} ownSizes sizes="(max-width: 767px) calc(100vw - 56px), (max-width: 1023px) calc(45vw - 10px), (max-width: 1349px) 450px, 480px" />
         <span class="serial-photo-zoom" aria-hidden="true">Enlarge photo</span>
       </a>
       <figcaption class="jvg-cap" id={`${section}-photo-${index}`}>

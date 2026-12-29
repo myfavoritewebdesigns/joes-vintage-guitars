@@ -3,6 +3,7 @@ import { SELL_SHIPPING } from "./selling-photo-sizes";
 import LicensedImage from "./primitives/LicensedImage.astro";
 import Button from "./primitives/Button.astro";
 import LeadForm from "./LeadForm.astro";
+import VintageGuitarPodcastQuote from "./VintageGuitarPodcastQuote.astro";
 import ContactSection from "./ContactSection.astro";
 import { resolveImage } from "../lib/images";
 import { contact, hrefs } from "../config/site";
@@ -211,6 +212,8 @@ const lymanPhoto = resolveImage("images/sell-gibson/vintage-gibson-guitar-seller
     <div><strong>50</strong><span>States Bought From</span></div>
     <div><strong>2,100+</strong><span>Positive Reviews</span></div>
   </section>
+
+  <VintageGuitarPodcastQuote />
 
   <span class="smg-anchor" id="receive-free-consultation"></span>
   <section class="smg-appraisal" id="appraisal">

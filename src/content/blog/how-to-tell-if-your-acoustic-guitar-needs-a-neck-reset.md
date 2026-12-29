@@ -217,14 +217,6 @@ I also buy [Swedish-made Levin and Goya acoustic guitars](/sell-your-levin-or-go
         "@type": "Answer",
         "text": "It should last decades, but it is not literally forever. The same string tension keeps working on the same wood, so a guitar reset in the 1980s can be ready for another one now. On a guitar that gets normal use and reasonable storage, a reset is a once in a generation job."
       }
-    },
-    {
-      "@type": "Question",
-      "name": "Does a neck reset hurt the value of a vintage guitar?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A properly done neck reset carries almost no penalty, because on a guitar sixty years old it is expected maintenance and it does not affect original finish, parts, or bracing. A guitar that still needs one is usually discounted by roughly the cost of the work. The costly situation is a shortcut, such as a shaved bridge or a badly done reset, which costs more to undo than the original job would have."
-      }
     }
   ]
 }

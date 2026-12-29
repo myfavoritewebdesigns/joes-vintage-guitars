@@ -88,15 +88,15 @@ Fender serial plates from this era are notoriously unreliable for precise dating
 
 ### The Neck Heel Date
 
-The most reliable single dating reference on a pre-CBS Fender is the **penciled or stamped date on the butt end of the neck heel**, visible only when the neck is removed from the body. Our [Fender neck date guide](/fender-neck-dates/) breaks down the heel stamp, its model-code prefix, and the width letter. By 1962, Fender had resumed rubber-stamping dates after the mid-1959 pencil moratorium. The date appears in a month-year format (e.g., "3-62" for March 1962 or "9-62" for September 1962) stamped into the wood.
+The most reliable single dating reference on a pre-CBS Fender is the **penciled or stamped date on the butt end of the neck heel**, visible only when the neck is removed from the body. Our [Fender neck date guide](/fender-neck-dates/) breaks down the heel stamp, its model-code prefix, and the width letter. Early 1962 necks can still carry a penciled month-year date, such as "1-62" for January 1962. From about 1962, Fender switched to an ink stamp that adds a model code before the date and a neck-width letter after it. The neck in this guide reads **2OCT62B**: 2 is the Stratocaster model code, OCT62 is October 1962, and B is the standard neck width.
 
 On a genuine 1962, the stamp ink will have aged and partially absorbed into the wood grain. Fresh-looking stamps on wood that shows other signs of age are suspicious. The stamp is always on the butt end of the heel, never on the face of the heel or on the side.
 
 <figure>
 
-![1962 Fender Stratocaster neck heel showing rubber-stamped month-year date on butt end of neck, most reliable single dating source for pre-CBS Fender](../../assets/blog/1962-fender-stratocaster-authentication-guide/1962-fender-stratocaster-sunburst-neck-heel-date-scaled.jpg)
+![1962 Fender Stratocaster neck heel showing the ink-stamped date 2OCT62B on the butt end of the neck, most reliable single dating source for pre-CBS Fender](../../assets/blog/1962-fender-stratocaster-authentication-guide/1962-fender-stratocaster-sunburst-neck-heel-date-scaled.jpg)
 
-<figcaption><strong>Neck heel date stamp on a 1962 Fender Stratocaster.</strong> The rubber-stamped month-year code on the butt end of the neck heel is the single most reliable dating reference on any pre-CBS Fender. The ink has aged and partially absorbed into the wood grain, consistent with a genuine 60-year-old stamp. The neck must be removed from the body to view this date. Always cross-reference with the body date and pot codes to triangulate the assembly period.</figcaption>
+<figcaption><strong>Neck heel date stamp on a 1962 Fender Stratocaster.</strong> The ink stamp on the butt end of the neck heel reads 2OCT62B: Stratocaster model code 2, October 1962, and a B (standard) neck width. The heel date is the single most reliable dating reference on any pre-CBS Fender. The ink has aged and partially absorbed into the wood grain, consistent with a genuine 60-year-old stamp. The neck must be removed from the body to view this date. Always cross-reference with the body date and pot codes to triangulate the assembly period.</figcaption>
 
 </figure>
 
@@ -371,7 +371,7 @@ Because the 1962 serial number is unreliable as a standalone tool, triangulating
 
 | Source | Where to Find It | What It Tells You | Reliability |
 | --- | --- | --- | --- |
-| **Neck heel date** | Butt end of neck, visible when neck is removed | Month and year neck was manufactured. Rubber stamp format: M-YY (e.g., "6-62") | Very high, single most reliable reference |
+| **Neck heel date** | Butt end of neck, visible when neck is removed | Month and year neck was made. Penciled M-YY on early 1962 necks (e.g., "1-62"); later 1962 ink stamps read model code, month, year and width letter (e.g., "2OCT62B") | Very high, single most reliable reference |
 | **Body date** | Pickup cavity (middle or neck route) or tremolo spring cavity on back | Month and year body was routed. May differ from neck date by months | High, corroborating date |
 | **Pot codes** | Back of volume and tone pots, remove pickguard | Earliest possible assembly date. Format: MFRYYWW | High, gives earliest assembly floor |
 | **Pickup dates** | Bottom of pickup bobbin or tape around base | Approximate manufacture date of pickup when present | Moderate, corroborating, not always present |
@@ -441,7 +441,7 @@ Made in Japan (MIJ) Fenders from this era are sometimes confused with or misrepr
 Fender's Custom Shop produces extremely accurate reproductions including "relic," "closet classic," and "time capsule" finishes designed to look aged. These can fool inexperienced buyers. Key tells:
 
 -   **Serial:** Custom Shop serials typically have a "CZ" prefix or are stamped on a special plate, the "R" prefix does not specifically mean Relic; Custom Shop serial formats vary by era
--   **Neck heel:** This is the most reliable Custom Shop tell, the heel stamp will include the **builder's initials, a "Master Built" designation, or "Fender Custom Shop" text**. A genuine 1962 has a simple rubber-stamped month-year date and nothing else. Any additional text at the heel confirms Custom Shop origin regardless of how aged the guitar appears.
+-   **Neck heel:** Custom Shop heels can carry a **builder's name, a "Master Built" designation, or "Fender Custom Shop" text**, and that kind of marking points to a modern guitar however aged it looks. Don't treat every mark beyond the date as proof, though. A genuine 1962 ink stamp carries more than the date: the neck in this guide reads 2OCT62B, with the Stratocaster model code 2 and a B neck-width letter. A penciled early-1962 date can have a worker's initials beside it. 1980s American Vintage Reissue heels can also carry a builder or inspector name or the word VINTAGE. Read what the marks say, using our [Fender neck date guide](/fender-neck-dates/), then confirm with the serial, pot codes and hardware.
 -   **Artificially aged parts:** Relic treatments are visible up close, the "rust" is often too uniform, the "worn" areas too symmetrical, the "checking" too consistent. Original checking follows grain lines and stress points; artificial checking tends to be more random or uniform.
 
 ### Common Modifications on Genuine 1962 Strats
@@ -474,7 +474,7 @@ Neck & Fingerboard
 -   Clay dot inlays, dull matte finish, NOT shiny pearloid
 -   NO skunk stripe and no walnut plug on a rosewood-board neck (the stripe returns in 1971)
 -   Truss rod adjusts at neck heel (body end), NOT at headstock
--   Neck heel date stamp in M-YY format consistent with claimed year
+-   Neck heel date consistent with claimed year: a penciled M-YY on early 1962 necks, or an ink stamp like 2OCT62B (model code, month, year, width letter)
 -   Slim "C" neck profile, not chunky V (1950s) or extremely thin (late CBS)
 
 Body

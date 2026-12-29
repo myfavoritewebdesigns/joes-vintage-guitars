@@ -1,21 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
-import sitemap from '@astrojs/sitemap';
 
 import tailwindcss from '@tailwindcss/vite';
 import { SITE_URL } from './src/config/site';
 import { blogImageSizes } from './src/lib/markdown-image-sizes.mjs';
-
-// Routes that must stay out of the XML sitemap: noindex hand-out pages, the
-// form thank-you page, and the 404 route. Keep in sync with any future noindex page.
-const SITEMAP_EXCLUDE = [
-  '/thank-you/',
-  '/jvg-shipping-process/',
-  '/jvg-shipping-process-2/',
-  '/404/',
-  '/fender-serial-tool-v2/', // internal test page for the v2 serial tool (noIndex)
-];
 
 // https://astro.build/config
 export default defineConfig({
@@ -43,11 +32,6 @@ export default defineConfig({
   },
   // Hide the floating Astro dev toolbar so the preview matches what end users see.
   devToolbar: { enabled: false },
-  integrations: [
-    sitemap({
-      filter: (page) => !SITEMAP_EXCLUDE.some((path) => page === `${SITE_URL}${path}`),
-    }),
-  ],
   vite: {
     plugins: [tailwindcss()]
   }

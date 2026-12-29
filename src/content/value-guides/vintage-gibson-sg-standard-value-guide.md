@@ -1,4 +1,4 @@
-Vintage Gibson SG Standard guide values run from $2,500 to $3,000 for typical 1970s cherry guitars to $13,000 to $24,350 for early small-guard examples, as of October 2026. Original humbuckers, the factory vibrato and an unbroken neck put the strongest examples near the top of their group.
+Vintage Gibson SG Standard guide values run from $2,500 to $3,000 for typical 1970s cherry guitars to $13,000 to $23,900 for early small-guard examples, as of October 2026. Original humbuckers, the factory vibrato and an unbroken neck put the strongest examples near the top of their group.
 
 For the year and original specification, use my [Gibson SG Standard dating and identification guide](/gibson-sg-dating-guide/#sg-standard). This guide covers market value and the features that move it.
 
@@ -8,7 +8,7 @@ For the year and original specification, use my [Gibson SG Standard dating and i
 
 | Year | Value Range | Configuration And Year Notes | Shipments |
 | --- | --- | --- | --- |
-| 1961 | $19,600 to $24,350 | Small guard, early humbuckers and sideways vibrato. | Not listed |
+| 1961 | $19,200 to $23,900 | Small guard, early humbuckers and sideways vibrato. | Not listed |
 | 1962 | $13,000 to $23,000 | Small guard, early humbuckers and sideways vibrato. | 1,449 |
 | 1963 | $16,950 to $21,650 | Small guard; long lyre Vibrola becomes familiar. | 1,445 |
 | 1964 | $13,000 to $23,000 | Small guard; long lyre Vibrola becomes familiar. | 1,375 |
