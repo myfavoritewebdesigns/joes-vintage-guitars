@@ -257,14 +257,8 @@ const breadcrumbSchema = {
     { "@type": "ListItem", position: 4, name: data.title, item: postUrl },
   ],
 };
-// BlogPosting.image as ImageObject with real dimensions (and the alt text as
-// caption). Falls back to a url-only ImageObject for the 15 public-path heroes
-// whose dimensions are not statically known.
-//
-// Every blog hero is a photo Joe shot, so it carries the PERMISSIVE license
-// (license = acquireLicensePage = imageLicense.photoLicenseUrl) plus credit,
-// creator (reusing the existing shared Person @id node), and copyright. These
-// fields are the single source of truth in src/config/site.ts.
+// BlogPosting.image keeps the full-size image for article results.
+// The layout emits a separate ImageObject with the license for the rendered hero photo.
 const imageSchema = heroAbs
   ? {
       "@type": "ImageObject",
@@ -277,15 +271,6 @@ const imageSchema = heroAbs
           ? { width: ogDims.width, height: ogDims.height }
           : {}),
       ...(data.heroImageAlt ? { caption: data.heroImageAlt } : {}),
-      ...(data.heroImageLicensed
-        ? {
-            license: imageLicense.photoLicenseUrl,
-            acquireLicensePage: imageLicense.photoLicenseUrl,
-            creditText: imageLicense.creditText,
-            creator: { "@id": `${SITE_URL}/about-me/#person` },
-            copyrightNotice: imageLicense.copyrightNotice,
-          }
-        : {}),
     }
   : undefined;
 

@@ -18,10 +18,9 @@
  * this manual render internally; the only difference is the primary-variant hash,
  * which is irrelevant as long as our own <img> uses the same value we license.)
  *
- * USE FOR: genuine content photographs Joe shot, added going forward.
+ * USE FOR: content photographs. Pass licensed={false} for photos Joe cannot license.
  * DO NOT USE FOR: the logo/brand marks (copyright-only, in Layout.astro),
- * decorative/UI SVG icons, the Reverb mark, favicons, CSS background art, or any
- * third-party/manufacturer image.
+ * decorative/UI SVG icons, the Reverb mark, favicons, or CSS background art.
  *
  * Emits a standalone (loose) ImageObject node — correct for the Licensable-images
  * feature, which Google reads from loose ImageObject nodes.
@@ -30,10 +29,17 @@ import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { SITE_URL } from "../../config/site";
 import { permissiveLicenseFields } from "../../lib/imageLicense";
+import { isOptedOutFile } from "../../lib/contentPhotoRule.mjs";
 
 interface Props {
   schemaOnly?: boolean;
   emitSchema?: boolean;
+  /**
+   * Defaults to true. Set false when the photo belongs to family, an owner, or
+   * a third party. This skips the ImageObject and sets data-license="none" on
+   * the img so the middleware skips it too.
+   */
+  licensed?: boolean;
   /** Optimized image source (an import / ImageMetadata under src/assets). */
   src: ImageMetadata;
   /** Alt text (also mirrored into the ImageObject caption). */
@@ -58,7 +64,10 @@ interface Props {
   style?: string;
 }
 
-const { schemaOnly = false, emitSchema = true, src, alt, caption, width, widths, height, loading, decoding, fetchpriority, sizes, class: className, style } = Astro.props;
+const { schemaOnly = false, emitSchema = true, licensed: licensedProp = true, src, alt, caption, width, widths, height, loading, decoding, fetchpriority, sizes, class: className, style } = Astro.props;
+// A post's heroImageLicensed: false photo (an owner's or family's) stays unlicensed
+// wherever it is reused, even if the caller forgot licensed={false}.
+const licensed = licensedProp && !isOptedOutFile(src.src);
 
 // One getImage() call drives BOTH the <img> below and the contentUrl. They share
 // `built.src`, so they cannot diverge.
@@ -103,11 +112,12 @@ const imgAttrs = {
   ...(sizes ? { sizes } : {}),
   ...(className ? { class: className } : {}),
   ...(style ? { style } : {}),
+  ...(!licensed ? { "data-license": "none" } : {}),
 };
 ---
 
 {!schemaOnly && <img {...imgAttrs} />}
-{emitSchema && <script
+{licensed && emitSchema && <script
   is:inline
   type="application/ld+json"
   set:html={JSON.stringify(imageObject)}

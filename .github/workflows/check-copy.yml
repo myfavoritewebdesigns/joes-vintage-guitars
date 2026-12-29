@@ -24,5 +24,8 @@ jobs:
       - run: pnpm run test:hidden-prices
       - run: pnpm run build
       - run: pnpm run audit:copy
+      # Every content photo on every built page has a licensed ImageObject, and
+      # every licensed node points at a photo the page renders.
+      - run: pnpm run audit:image-license
       # Prices in the hidden FAQ data must also be on the page (scripts/check-hidden-prices.mjs).
       - run: pnpm run audit:prices
