@@ -217,13 +217,13 @@ Stored in `~/.claude/projects/C--Users-noahj/memory/feedback_jvg_design_preferen
 
 ## Decision log
 
-- **2026-12-29, Shipping handouts, Step 4 (draft, awaiting Joe):** `/jvg-shipping-process/` and `/jvg-shipping-process-2/` tell sellers that Joe sends the FedEx account details himself by text or email. Keep those details out of the repo. The Fraser Drive shipping address stays exactly as it is.
-
 - **2026-12-29, Nine guides redirect from their address without `/post/`:** Bing still asked for nine live guides at a top-level address that returned 404 (the Les Paul Junior guide, the 1952 Telecaster, 1957 Goldtop, 1959 and 1966 ES-335, 1966 Stratocaster, gold guard Precision Bass, hardtail Stratocaster and D-18E and D-28E guides). Each now has an exact 301 to its `/post/` page, both slash shapes, above the wildcard block. If one of these guides ever moves to the top level, remove its rule first or it will loop.
 
 - **2026-12-24, Re-price passes must cover the FAQ markup too (published):** The October 29 re-price (#296) missed two hidden copies. The Duo Jet markup wrote its price as "8,000 to 14,000 dollars" with no dollar sign, and the Firebird answer is typed separately in `src/pages/post/[slug].astro`, away from the post file. Both now match the visible answer. On every price change, also check amounts written as words or without a dollar sign, and FAQ answers typed by hand in `[slug].astro` or in a JSON-LD block. Josh approved publishing without Joe's preview because only markup changed. The preview requirement still applies to every other change.
 
 - **2026-12-23, Wildcard redirect rules live at the bottom of `_redirects` (published 2026-12-23, PR #385):** Cloudflare Pages allows 100 wildcard rules and counts every rule after the first wildcard toward that limit, exact ones included, then ignores the rest without an error. The first wildcard sat near the top, so the last five rules did nothing and the old L-00 value guide and L-0 and L-00 authentication guide addresses returned 404 (PR #338 pushed one of them over the limit, the other four were already past it). All 27 wildcard rules moved to one block at the bottom in the same order. Add new exact rules above that block.
+
+- **2026-12-29, Shipping handouts, Step 4 (draft, awaiting Joe):** `/jvg-shipping-process/` and `/jvg-shipping-process-2/` tell sellers that Joe sends the FedEx account details himself by text or email. Keep those details out of the repo. The Fraser Drive shipping address stays exactly as it is.
 
 - **2026-12-23, Fender Jaguar is a Thing in the serial number video schema (published):** The `about` list on `/videos/where-to-find-fender-serial-numbers/` had a `Product` with no offer, review or rating, the last one on the site after PR #382. It is now a `Thing`. Josh approved publishing it without Joe's preview on 2026-12-23 because it is schema only with no visible change. The publishing approval requirement still applies to every other change.
 
