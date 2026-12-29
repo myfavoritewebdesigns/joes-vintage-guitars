@@ -173,7 +173,7 @@ export const starfireGuides: ModelGuideData[] = [
               {
                 "label": "1966 · Starfire XII",
                 "title": "Twelve Strings And A Readable Model-Prefix Serial",
-                "html": "<p>The XII archive set includes the complete headstock, body and rear wear. Its DC347 serial supports the 1966 model-chart reading described in the authentication page. The additional tuners and paired strings are visible in the same set as the condition details.</p><p>For a twelve-string appraisal, show the neck heel and bridge as well as the face. A clean-looking top doesn't establish the action, neck angle or condition of every tuner.</p>",
+                "html": "<p>The XII archive set includes the complete headstock, body and rear wear. Its DC347 serial supports the <a href=\"/guild-serial-number-lookup/#models-1965\">1966 model-chart reading</a> described in the authentication page. The additional tuners and paired strings are visible in the same set as the condition details.</p><p>For a twelve-string appraisal, show the neck heel and bridge as well as the face. A clean-looking top doesn't establish the action, neck angle or condition of every tuner.</p>",
                 "photos": [
                   ph.starfirexii5,
                   ph.starfirexii6,
@@ -244,7 +244,7 @@ export const starfireGuides: ModelGuideData[] = [
               },
               {
                 "title": "Include The Serial Prefix",
-                "html": "Keep every letter and digit, plus the headstock and label views that show where the marking appears."
+                "html": "Keep every letter and digit, plus the headstock and label views that show where the marking appears. You can check the number first with the <a href=\"/guild-serial-number-lookup/\">Guild serial number lookup</a>."
               },
               {
                 "title": "Show The Current Equipment",
@@ -444,7 +444,7 @@ export const starfireGuides: ModelGuideData[] = [
               {
                 "date": "1970 And Later",
                 "title": "New Sequences And Revised Hardware",
-                "html": "<p>Guild returned to a shared numeric system in 1970, followed by later model records. Westerly Starfires also changed pickups, bridges, fingerboard appointments and controls. Revival models in the 1990s need their own specifications.</p>"
+                "html": "<p>Guild returned to a <a href=\"/guild-serial-number-lookup/#part2\">shared numeric system in 1970</a>, followed by later model records. Westerly Starfires also changed pickups, bridges, fingerboard appointments and controls. Revival models in the 1990s need their own specifications.</p>"
               }
             ]
           },
@@ -629,13 +629,13 @@ export const starfireGuides: ModelGuideData[] = [
                 "serial": "DC347",
                 "title": "The 1966 Starfire XII",
                 "photo": ph.starfirexii4,
-                "html": "<p>The original-resolution rear-headstock photo reads DC347. Guild’s Starfire XII row gives DC101 through DC586 for 1966. That supports the archive's 1966 identification when the complete twelve-string instrument is considered with the number.</p><p>DC is part of the model-specific sequence. The digits 347 do not encode March, a week number or the year 1947. Nor should this short DC sequence be confused with a different model's later, longer serial.</p>"
+                "html": "<p>The original-resolution rear-headstock photo reads DC347. Guild’s <a href=\"/guild-serial-number-lookup/#models-1965\">Starfire XII row</a> gives DC101 through DC586 for 1966. That supports the archive's 1966 identification when the complete twelve-string instrument is considered with the number.</p><p>DC is part of the model-specific sequence. The digits 347 do not encode March, a week number or the year 1947. Nor should this short DC sequence be confused with a different model's later, longer serial.</p>"
               }
             ]
           },
           {
             "type": "prose",
-            "html": "<p>Earlier Starfires may carry plain numeric serials. Guild's 1960 to 1964 chart supplies first and last numbers for the shared sequence. During 1965 to 1969, use the model row: II and III share EK records, while IV, V, VI, XII and bass models have their own comparisons. Preserve letters and leading digits exactly.</p><p>The <a href=\"/guild-model-prefix-serial-number-charts/\">Guild model-prefix charts</a> distinguish complete ranges from annual last-number records. A missing year between two endpoints limits what can be inferred. Don't invent a date by extending a sequence beyond the records simply because the number looks close.</p><p>Photograph the interior label as well as the rear headstock when both are present. An f-hole may hide a letter or final digit. A second angle is preferable to completing the number from a hoped-for year. Joe’s <a href=\"/guild-labels-and-serial-number-locations/\">label guide</a> explains how a printed Hoboken address and a later model-prefix date can coexist.</p>"
+            "html": "<p>Earlier Starfires may carry plain numeric serials. Guild's 1960 to 1964 chart supplies first and last numbers for the shared sequence. During 1965 to 1969, use the model row: II and III share EK records, while IV, V, VI, XII and bass models have their own comparisons. Preserve letters and leading digits exactly.</p><p>The <a href=\"/guild-serial-number-lookup/#model-charts\">Guild serial number charts</a> distinguish complete ranges from annual last-number records. A missing year between two endpoints limits what can be inferred. Don't invent a date by extending a sequence beyond the records simply because the number looks close.</p><p>Photograph the interior label as well as the rear headstock when both are present. An f-hole may hide a letter or final digit. A second angle is preferable to completing the number from a hoped-for year. Joe’s <a href=\"/guild-labels-and-serial-number-locations/\">label guide</a> explains how a printed Hoboken address and a later model-prefix date can coexist.</p>"
           }
         ],
         "tone": "light"

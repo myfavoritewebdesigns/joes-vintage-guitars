@@ -1,4 +1,5 @@
 ---
+import { LPF_MODEL, LPF_EVIDENCE } from "./story-photo-sizes";
 import type { ImageMetadata } from "astro";
 import LicensedImage from "./primitives/LicensedImage.astro";
 
@@ -298,7 +299,7 @@ const faqSchema = {
       </section>
 
       <section class="lpf-answer" aria-labelledby="lpf-answer-heading">
-        <span>01</span>
+        <span>1</span>
         <div>
           <p class="lpf-kicker">The Short Answer</p>
           <h2 id="lpf-answer-heading">What Belongs to the Vintage Les Paul Family?</h2>
@@ -330,11 +331,11 @@ const faqSchema = {
               {models.map((model, index) => (
                 <article class="lpf-model">
                   <a class="lpf-model__photo" href={model.href} aria-label={`Open the source guide for ${model.name}`}>
-                    <LicensedImage class={model.contain ? "is-contained" : undefined} src={model.src} alt={model.alt} width={760} loading="lazy" decoding="async" />
+                    <LicensedImage class={model.contain ? "is-contained" : undefined} src={model.src} alt={model.alt} width={760} loading="lazy" decoding="async" sizes={LPF_MODEL} />
                     <small>{model.label}</small>
                   </a>
                   <div class="lpf-model__copy">
-                    <span>0{index + 1}</span><h3>{model.name}</h3><strong>{model.signal}</strong><p>{model.copy}</p>
+                    <span>{index + 1}</span><h3>{model.name}</h3><strong>{model.signal}</strong><p>{model.copy}</p>
                   </div>
                 </article>
               ))}
@@ -350,7 +351,7 @@ const faqSchema = {
               {evidenceGroups.map((group, index) => (
                 <article class="lpf-evidence__group">
                   <header class="lpf-evidence__heading">
-                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <span>{index + 1}</span>
                     <div><p>{group.era}</p><h3>{group.model}</h3><strong>{group.marker}</strong></div>
                   </header>
                   <div class="lpf-evidence__body">
@@ -362,7 +363,7 @@ const faqSchema = {
                     <div class="lpf-evidence__photos">
                       {group.photos.map((photo) => (
                         <figure>
-                          <LicensedImage class={photo.contain ? "is-contained" : undefined} src={photo.src} alt={photo.alt} width={720} loading="lazy" decoding="async" />
+                          <LicensedImage class={photo.contain ? "is-contained" : undefined} src={photo.src} alt={photo.alt} width={720} loading="lazy" decoding="async" sizes={LPF_EVIDENCE} />
                           <figcaption><strong>{photo.label}</strong><span>{photo.copy}</span></figcaption>
                         </figure>
                       ))}
@@ -419,7 +420,7 @@ const faqSchema = {
             <h2>What Makes a Vintage Gibson Les Paul Valuable?</h2>
             <p>The model and year establish a broad market. Originality, condition, repairs, finish, pickups and documentation determine where an individual guitar belongs inside it. The separate market guide carries current price ranges so this historical guide can stay focused on identification.</p>
             <div class="lpf-values">
-              {valueFactors.map(([title, copy], index) => <article><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}
+              {valueFactors.map(([title, copy], index) => <article><span>{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}
             </div>
             <a class="lpf-primary-link" href={links.value}>Open the Vintage Les Paul Market Value Guide <span aria-hidden="true">→</span></a>
           </section>

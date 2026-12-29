@@ -1,4 +1,5 @@
 ---
+import { FENDER_680, FENDER_MEASURE } from "../components/fender-photo-sizes";
 /**
  * Fender Telecaster dating guide. SECOND OF THE MODEL-AXIS SPOKES.
  *
@@ -377,7 +378,7 @@ const breadcrumbSchema = {
           <a class="hubcta__b" href={HUB_HREF}>Look Up A Serial Number</a>
         </div>
         <figure class="sfig herofig">
-          <LicensedImage src={bmeta(T52, "1952-fender-telecaster-body-scaled.jpg")} alt="A 1952 Fender Telecaster in butterscotch blonde with its original single-ply black phenolic pickguard and brass saddles" width={1600} loading="eager" />
+          <LicensedImage src={bmeta(T52, "1952-fender-telecaster-body-scaled.jpg")} alt="A 1952 Fender Telecaster in butterscotch blonde with its original single-ply black phenolic pickguard and brass saddles" width={1600} loading="eager" sizes={FENDER_MEASURE} />
           <figcaption>A 1952 Telecaster. Black guard, brass saddles, serial in the bridge plate, and a one-piece maple neck. Four features, and between them they place this guitar before the summer of 1954 without anybody picking up a screwdriver.</figcaption>
         </figure>
       </div>
@@ -496,15 +497,15 @@ const breadcrumbSchema = {
         <p>Collectors name whole eras of this guitar after its pickguard, which tells you how much the change matters. A <b>blackguard</b> is a Telecaster or Esquire from 1950 to about the summer of 1954, wearing a single sheet of thick black phenolic. Fender changed to a single-ply white guard mid-1954, and everything from then to 1959 is a <b>whiteguard</b>. Get the two the wrong way round and you have misdated the guitar by years and mispriced it by a great deal more.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(T52, "fender-telecaster-black-phenolic-pickguard-1024x683.jpg")} alt="The single-ply black phenolic pickguard on a 1952 Fender Telecaster, thick and hard with no layers visible at the edge" width={1024} />
+            <LicensedImage src={bmeta(T52, "fender-telecaster-black-phenolic-pickguard-1024x683.jpg")} alt="The single-ply black phenolic pickguard on a 1952 Fender Telecaster, thick and hard with no layers visible at the edge" width={1024} sizes={FENDER_680} />
             <figcaption>The black phenolic guard on a 1952. Thick, hard, and a single sheet, with no layers visible at the edge. Collectors call the material both Bakelite and phenolic.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta(T59, "1959-fender-telecaster-blonde-1-scaled.jpg")} alt="A 1959 Fender Telecaster in blonde with its single-ply white pickguard, maple neck, and chrome ashtray bridge cover" width={1600} />
+            <LicensedImage src={bmeta(T59, "1959-fender-telecaster-blonde-1-scaled.jpg")} alt="A 1959 Fender Telecaster in blonde with its single-ply white pickguard, maple neck, and chrome ashtray bridge cover" width={1600} sizes={FENDER_680} />
             <figcaption>The whiteguard that replaced it, here on a 1959 in blonde. Still a single sheet, so the edge reads as one clean layer of white with no dark line running through it.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={meta("fender-telecaster-white-pickguard-1966.jpg")} alt="A three-ply white plastic Fender Telecaster pickguard from 1966" width={1100} />
+            <LicensedImage src={meta("fender-telecaster-white-pickguard-1966.jpg")} alt="A three-ply white plastic Fender Telecaster pickguard from 1966" width={1100} sizes={FENDER_680} />
             <figcaption>The other end of the run, a three-ply white plastic guard on a 1966. Look at the edge and you can count the layers, which is the quickest way to tell it from the single-ply above. From mid-1965 the material is stable plastic, so it ages to cream at most and never to mint green.</figcaption>
           </figure>
         </div>
@@ -515,7 +516,7 @@ const breadcrumbSchema = {
         </div>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(T52, "1952-fender-telecaster-ghosting-under-pickguard-1024x683.jpg")} alt="Pale unfaded wood revealed under the lifted pickguard of a 1952 Fender Telecaster, next to the darker butterscotch of the exposed body" width={1024} />
+            <LicensedImage src={bmeta(T52, "1952-fender-telecaster-ghosting-under-pickguard-1024x683.jpg")} alt="Pale unfaded wood revealed under the lifted pickguard of a 1952 Fender Telecaster, next to the darker butterscotch of the exposed body" width={1024} sizes={FENDER_680} />
             <figcaption>Ghosting on a 1952. The wood the guard covered is a pale cream against the butterscotch of the rest of the body, which is what six decades of light does to an original finish.</figcaption>
           </figure>
         </div>
@@ -545,11 +546,11 @@ const breadcrumbSchema = {
         <p>A Telecaster normally strings through the body, with six ferrules visible on the back. From about the middle of 1958 through 1959 Fender used a <b>top-loading</b> bridge instead, where the strings anchor at the back of the bridge plate and never pass through the body at all. Documented top-loader overlap can continue into early 1960, so the bridge must be checked against the rest of the guitar rather than rejected from a hard cutoff.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(T59, "1959-fender-telecaster-blonde-top-laoder-example-scaled.jpg")} alt="The top-loading bridge on a 1959 Fender Telecaster, with the strings anchoring at the back of the bridge plate" width={1600} />
+            <LicensedImage src={bmeta(T59, "1959-fender-telecaster-blonde-top-laoder-example-scaled.jpg")} alt="The top-loading bridge on a 1959 Fender Telecaster, with the strings anchoring at the back of the bridge plate" width={1600} sizes={FENDER_680} />
             <figcaption>A top loader. The strings anchor at the rear edge of the bridge plate rather than passing down through the body.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta(T59, "fender-telecaster-string-through-example-scaled.jpg")} alt="A string-through-body Fender Telecaster bridge, with the strings passing down through the body rather than anchoring at the plate" width={1600} />
+            <LicensedImage src={bmeta(T59, "fender-telecaster-string-through-example-scaled.jpg")} alt="A string-through-body Fender Telecaster bridge, with the strings passing down through the body rather than anchoring at the plate" width={1600} sizes={FENDER_680} />
             <figcaption>The standard arrangement either side of that window. The strings pass down through the body, so the back of the guitar carries six ferrules.</figcaption>
           </figure>
         </div>
@@ -558,8 +559,8 @@ const breadcrumbSchema = {
         <h3 id="saddles">Four Saddles, Four Eras</h3>
         <p>The saddles changed more often than any other single part of the Telecaster, which makes them worth learning properly. There are three of them, each carrying two strings.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("brass-saddles-2.jpg")} alt="Brass Telecaster bridge saddles, 1950 to mid-1954, gold colored with a dull patina" width={1100} /><figcaption>Brass, 1950 to mid-1954. Gold brown, settling into a dull patina, and roughly 5/16 inch across.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("steelsaddles.jpg")} alt="Smooth flat-bottom steel Telecaster bridge saddles, mid-1954 to 1958" width={1100} /><figcaption>Smooth steel, mid-1954 to 1958. Bright silver, prone to rust, and roughly 1/4 inch across.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("brass-saddles-2.jpg")} alt="Brass Telecaster bridge saddles, 1950 to mid-1954, gold colored with a dull patina" width={1100} sizes={FENDER_680} /><figcaption>Brass, 1950 to mid-1954. Gold brown, settling into a dull patina, and roughly 5/16 inch across.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("steelsaddles.jpg")} alt="Smooth flat-bottom steel Telecaster bridge saddles, mid-1954 to 1958" width={1100} sizes={FENDER_680} /><figcaption>Smooth steel, mid-1954 to 1958. Bright silver, prone to rust, and roughly 1/4 inch across.</figcaption></figure>
         </div>
         <p>After those two come the <b>threaded barrels</b>, from 1958 to 1968, which are the ones most people picture on a vintage Telecaster, and then from 1968 a return to a <b>smooth barrel with a groove cut for each string</b>. So "steel saddles" on its own tells you almost nothing across a twenty-five year span, and knowing which of the three steels you are holding tells you a great deal.</p>
         <div class="tip">
@@ -578,18 +579,18 @@ const breadcrumbSchema = {
         <p>Four boards across the years. Through about April 1959 the neck is one piece of maple with the frets cut straight into it. Then a thick flat-bottomed slab of rosewood, about 4.8mm at the nut, glued on top. Partway through August 1962 the slab gives way to a thin curved veneer of roughly 2mm whose underside follows the radius of the neck. Then in the late 1960s maple returns, built the other way round as a separate cap glued over the truss rod.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(T59, "1959-fender-telecaster-blonde-maple-board-example.jpg")} alt="The one-piece maple neck of an early 1959 Fender Telecaster" width={1280} />
+            <LicensedImage src={bmeta(T59, "1959-fender-telecaster-blonde-maple-board-example.jpg")} alt="The one-piece maple neck of an early 1959 Fender Telecaster" width={1280} sizes={FENDER_680} />
             <figcaption>An early 1959, still one-piece maple. Fender changed over around April, so both boards are correct for the year depending on the month.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={bmeta(T59, "1959-fender-telecaster-slab-rosewood-board.jpg")} alt="The thick slab rosewood fingerboard of a late 1959 Fender Telecaster" width={1280} />
+            <LicensedImage src={bmeta(T59, "1959-fender-telecaster-slab-rosewood-board.jpg")} alt="The thick slab rosewood fingerboard of a late 1959 Fender Telecaster" width={1280} sizes={FENDER_680} />
             <figcaption>A late 1959, with the thick slab rosewood board that replaced it. The glue line sits well down the neck at the headstock end.</figcaption>
           </figure>
         </div>
         <p><b>The back of the neck settles the maple question.</b> A maple board on its own tells you almost nothing, because Fender used maple twice and the two look identical from the playing side. A one-piece 1950s neck has to carry a dark walnut skunk stripe down the back, since the truss rod went in from behind and the stripe is the lid on that channel, with a small walnut plug at the headstock end. The maple cap of the late 1960s has a separate board glued over the rod, so nothing needs filling from behind and the back is clean unbroken maple with no stripe and no plug.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("1959-fender-telecaster-skunk-stripe.jpg")} alt="The back of a 1959 Fender Telecaster one-piece maple neck showing the dark walnut skunk stripe running down the center" width={1280} /><figcaption>A 1959 Telecaster, one-piece maple. The dark walnut stripe runs the length of the back, capping the truss rod channel.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("1970-fender-telecaster-maple-cap.jpg")} alt="The back of a 1970 Fender Telecaster maple cap neck, clean maple with no skunk stripe" width={1100} /><figcaption>A 1970 Telecaster, maple cap. Same wood, same look from the front, and no stripe at all because the truss rod went in from the other side.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1959-fender-telecaster-skunk-stripe.jpg")} alt="The back of a 1959 Fender Telecaster one-piece maple neck showing the dark walnut skunk stripe running down the center" width={1280} sizes={FENDER_680} /><figcaption>A 1959 Telecaster, one-piece maple. The dark walnut stripe runs the length of the back, capping the truss rod channel.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1970-fender-telecaster-maple-cap.jpg")} alt="The back of a 1970 Fender Telecaster maple cap neck, clean maple with no skunk stripe" width={1100} sizes={FENDER_680} /><figcaption>A 1970 Telecaster, maple cap. Same wood, same look from the front, and no stripe at all because the truss rod went in from the other side.</figcaption></figure>
         </div>
         <p>So a stripe on a claimed 1965 to 1968 maple-board Tele is wrong, and no stripe on a claimed 1950s one is equally wrong.</p>
         <p><b>The stripe comes back in 1969, and a striped neck from 1969 onward is correct.</b> Fender returned to the one-piece maple neck that year and went back to routing the truss rod channel from behind, then standardised that tooling across the line, so rosewood-board necks built from 1969 carry a walnut stripe as well. Plenty of people date the return to 1971 and the bullet truss rod instead. The bullet is two years later and adjusts at the headstock rather than the heel, so it is a separate change that happens to need the same rear channel. The practical effect is that a stripe rules out roughly 1965 to 1968 and nothing else.</p>
@@ -611,7 +612,7 @@ const breadcrumbSchema = {
         <p><b>Color separates the models here, not the eras, and the standard Telecaster is the odd one out.</b> A standard Tele wears a <b>silver</b> spaghetti decal. The <b>Esquire</b> and the <b>Telecaster Custom</b> both wear <b>gold</b> ones, as do the Stratocaster and the Jazzmaster. So silver is specific to the standard Telecaster rather than being the normal Fender color, and gold on an Esquire is correct rather than a sign somebody has fitted a Custom's decal. Read the color as naming the model and the weight of the script as naming the era.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(T59, "1959-fender-telecaster-blonde-headstock-scaled.jpg")} alt="The headstock of a 1959 Fender Telecaster with the silver spaghetti logo and two patent numbers below the model name" width={1600} />
+            <LicensedImage src={bmeta(T59, "1959-fender-telecaster-blonde-headstock-scaled.jpg")} alt="The headstock of a 1959 Fender Telecaster with the silver spaghetti logo and two patent numbers below the model name" width={1600} sizes={FENDER_680} />
             <figcaption>A 1959 headstock. The spaghetti decal sits on top of the finish with no clear coat over it, so you can catch its edge with a fingernail at a low angle.</figcaption>
           </figure>
         </div>
@@ -632,17 +633,17 @@ const breadcrumbSchema = {
           <tbody>{tunerRows.map((r) => (<tr><td data-label="What the housing says"><b>{r[0]}</b></td><td data-label="Years" class="yr">{r[1]}</td><td data-label="How to read it">{r[2]}</td></tr>))}</tbody>
         </table></div>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={bmeta(T52, "1952-fender-telecaster-kluson-no-line-tuners-1024x683.jpg")} alt="No-line Kluson tuners on a 1952 Fender Telecaster, with completely smooth housing backs" width={1024} /><figcaption>No line, on a 1952. The housing back is smooth, with nothing stamped on it at all.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("kluson-deluxe-single-line-tuner-1956-1964-on-vintage-fender-telecaster.jpg")} alt="A single-line Kluson Deluxe tuner on a vintage Fender Telecaster" width={1100} /><figcaption>Single line, from about mid-1956. KLUSON DELUXE runs down the housing in one column.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("kluson-deluxe-double-line-tuner-1964-1967-on-fender-telecaster.jpg")} alt="A double-line Kluson Deluxe tuner on a Fender Telecaster" width={1100} /><figcaption>Double line, from about mid-1964. The same words, split into two columns.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={bmeta(T52, "1952-fender-telecaster-kluson-no-line-tuners-1024x683.jpg")} alt="No-line Kluson tuners on a 1952 Fender Telecaster, with completely smooth housing backs" width={1024} sizes={FENDER_680} /><figcaption>No line, on a 1952. The housing back is smooth, with nothing stamped on it at all.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("kluson-deluxe-single-line-tuner-1956-1964-on-vintage-fender-telecaster.jpg")} alt="A single-line Kluson Deluxe tuner on a vintage Fender Telecaster" width={1100} sizes={FENDER_680} /><figcaption>Single line, from about mid-1956. KLUSON DELUXE runs down the housing in one column.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("kluson-deluxe-double-line-tuner-1964-1967-on-fender-telecaster.jpg")} alt="A double-line Kluson Deluxe tuner on a Fender Telecaster" width={1100} sizes={FENDER_680} /><figcaption>Double line, from about mid-1964. The same words, split into two columns.</figcaption></figure>
         </div>
         <div class="tip">
           <p><b>Don't hang a year on a Kluson stamp.</b> The single-line to double-line changeover is genuinely disputed among researchers, with published dates ranging from the late 1950s to about 1964, and nobody has settled it. Double lines on a claimed 1962 are a reason to check the neck date and the pot codes, not a reason to walk away. What is not in dispute: PAT. APPLD. on the underside of a Kluson points to a pre-1958 build, because a full patent number replaced it around then.</p>
         </div>
         <p>The string tree is a smaller clue in the same place. Before about the middle of 1956 it is a small round metal guide; from then it is the wider butterfly, or wing, tree. It is an easy part to replace, so treat it as supporting evidence rather than proof.</p>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={bmeta(T52, "fender-telecaster-vintage-round-string-tree-1024x683.jpg")} alt="The small round string guide on the headstock of a 1952 Fender Telecaster" width={1024} /><figcaption>The round guide, before mid-1956.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("vintage-fender-butterfly-string-tree-1.jpg")} alt="A butterfly or wing string tree on a vintage Fender headstock" width={1100} /><figcaption>The butterfly tree, mid-1956 onward.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={bmeta(T52, "fender-telecaster-vintage-round-string-tree-1024x683.jpg")} alt="The small round string guide on the headstock of a 1952 Fender Telecaster" width={1024} sizes={FENDER_680} /><figcaption>The round guide, before mid-1956.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("vintage-fender-butterfly-string-tree-1.jpg")} alt="A butterfly or wing string tree on a vintage Fender headstock" width={1100} sizes={FENDER_680} /><figcaption>The butterfly tree, mid-1956 onward.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -657,7 +658,7 @@ const breadcrumbSchema = {
         <p>Unlike everything above it, this one is a date rather than a window. Fender wrote the month and year on the butt end of the neck heel, so the neck has to come off the body to read it. On a genuine old one the pencil or ink has aged into the grain.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={bmeta(T52, "1952-fender-telecaster-neck-heel-date-and-truss-rod-screw-1024x683.jpg")} alt="The neck heel of a 1952 Fender Telecaster showing the penciled date and the slot-head truss rod adjustment screw" width={1024} />
+            <LicensedImage src={bmeta(T52, "1952-fender-telecaster-neck-heel-date-and-truss-rod-screw-1024x683.jpg")} alt="The neck heel of a 1952 Fender Telecaster showing the penciled date and the slot-head truss rod adjustment screw" width={1024} sizes={FENDER_680} />
             <figcaption>A 1952 heel. The penciled date sits on the butt end, and the truss rod screw beside it is a slot head, which is correct for the year.</figcaption>
           </figure>
         </div>
@@ -693,11 +694,11 @@ const breadcrumbSchema = {
         <p><b>On a Telecaster, check the bridge pickup route first.</b> Then the control cavity. The date can be penciled or written in ink, and on some guitars it is not on the wood at all but on a strip of masking tape stuck inside the cavity, sometimes with a worker's name alongside it.</p>
         <div class="figrow gallery">
           <figure class="sfig">
-            <LicensedImage src={meta("1956-fender-telecaster-blonde-21.jpg")} alt="A handwritten body date inside the bridge pickup route of a 1956 Fender Telecaster" width={1280} />
+            <LicensedImage src={meta("1956-fender-telecaster-blonde-21.jpg")} alt="A handwritten body date inside the bridge pickup route of a 1956 Fender Telecaster" width={1280} sizes={FENDER_680} />
             <figcaption>A 1956 Telecaster with the date written in the bridge pickup route. This is the first place to look on a Tele.</figcaption>
           </figure>
           <figure class="sfig">
-            <LicensedImage src={meta("1956-fender-telecaster-blonde-24.jpg")} alt="A strip of masking tape inside the control cavity of a 1956 Fender Telecaster carrying a worker's name and a date" width={1280} />
+            <LicensedImage src={meta("1956-fender-telecaster-blonde-24.jpg")} alt="A strip of masking tape inside the control cavity of a 1956 Fender Telecaster carrying a worker's name and a date" width={1280} sizes={FENDER_680} />
             <figcaption>The same guitar's control cavity, where a strip of masking tape carries a worker's name and a date. Not every Fender body date is written on the body itself.</figcaption>
           </figure>
         </div>
@@ -719,9 +720,9 @@ const breadcrumbSchema = {
           <tbody>{plateRows.map((r) => (<tr><td data-label="Where it sits"><b>{r[0]}</b></td><td data-label="Years" class="yr">{r[1]}</td><td data-label="What it looks like">{r[2]}</td></tr>))}</tbody>
         </table></div>
         <div class="figrow gallery">
-          <figure class="sfig"><LicensedImage src={meta("fender-bridge-plate-serial-number-scaled.jpg")} alt="A Fender Telecaster bridge plate with the serial number stamped into the metal, 1950 to 1954" width={1280} /><figcaption>The bridge plate serial, 1950 to about 1954. This is where the number lives on the earliest and most valuable Telecasters and Esquires.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("1957-fender-esquire-blonde.jpg")} alt="The neck plate of a 1957 Fender Esquire with the serial number stamped at the top edge" width={1280} /><figcaption>A 1957 Esquire, after the number moved to the neck plate. The Esquire and the Telecaster share their serial scheme, their model code, and most of their timeline. The headstock decal is one of the few places they part company, since an Esquire's is gold where a standard Telecaster's is silver.</figcaption></figure>
-          <figure class="sfig"><LicensedImage src={meta("1967-fender-f-plate-serial-number.jpg")} alt="A 1967 Fender big-F neck plate with a six-digit serial number stamped above a large stylized F" width={1280} /><figcaption>The big-F plate, from about the third quarter of 1965. The six digits sit above the large stylized F, not below it.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("fender-bridge-plate-serial-number-scaled.jpg")} alt="A Fender Telecaster bridge plate with the serial number stamped into the metal, 1950 to 1954" width={1280} sizes={FENDER_680} /><figcaption>The bridge plate serial, 1950 to about 1954. This is where the number lives on the earliest and most valuable Telecasters and Esquires.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1957-fender-esquire-blonde.jpg")} alt="The neck plate of a 1957 Fender Esquire with the serial number stamped at the top edge" width={1280} sizes={FENDER_680} /><figcaption>A 1957 Esquire, after the number moved to the neck plate. The Esquire and the Telecaster share their serial scheme, their model code, and most of their timeline. The headstock decal is one of the few places they part company, since an Esquire's is gold where a standard Telecaster's is silver.</figcaption></figure>
+          <figure class="sfig"><LicensedImage src={meta("1967-fender-f-plate-serial-number.jpg")} alt="A 1967 Fender big-F neck plate with a six-digit serial number stamped above a large stylized F" width={1280} sizes={FENDER_680} /><figcaption>The big-F plate, from about the third quarter of 1965. The six digits sit above the large stylized F, not below it.</figcaption></figure>
         </div>
         <p class="note-sm">There is no Telecaster serial chart on this page because Fender serials are not model-specific. A 1963 neck plate reads exactly the same whether it ended up under a Telecaster, a Stratocaster, or a Jazz Bass, so the charts live once on the <a class="spoke" href={HUB_HREF}>full Fender serial number guide</a> rather than being copied onto every model page. The free lookup and every prefix from the 1950s through the modern reissues and imports are there too.</p>
       </div>

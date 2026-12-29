@@ -1,4 +1,5 @@
 ---
+import { COMPARISON_SINGLE, COMPARISON_PAIR } from "./content-photo-sizes";
 import Layout from "../layouts/Layout.astro";
 import MartinModelLinks from "./MartinModelLinks.astro";
 const martinComparisonModels: Record<string, string[]> = { "neck-block": ["electric", "d18e-d28e"], grain: ["d-21", "d-28", "d-35"], "center-strip": ["d-45", "om-45", "small-early", "classical", "archtop"] };
@@ -126,7 +127,7 @@ const faqSchema = {
               {section.images.map((item) => (
                 <figure class:list={["comparison", { portrait: section.portrait }]}>
                   <button class="comparison-zoom" type="button" aria-haspopup="dialog" aria-label={`Enlarge photo: ${item.title}`}>
-                    <LicensedImage src={item.src} alt={item.alt} width={1100} loading="lazy" class="comparison-image" sizes="(max-width: 700px) 92vw, (max-width: 980px) 78vw, 470px" />
+                    <LicensedImage src={item.src} alt={item.alt} width={1100} loading="lazy" class="comparison-image" sizes={section.portrait || section.images.length === 1 ? COMPARISON_SINGLE : COMPARISON_PAIR} />
                     <span class="comparison-zoom-label">Enlarge photo +</span>
                   </button>
                   <figcaption><strong>{item.title}</strong><span>{item.note}</span></figcaption>

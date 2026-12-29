@@ -95,7 +95,11 @@ Pickup position on 1954 Juniors sits closer to the bridge than on any later year
 
 Controls are about as minimal as electric guitar wiring gets: one master volume, one master tone, both running 500K audio-taper potentiometers with "speed" or "hatbox" style knobs. The tone cap is a "Grey Tiger" waxed-paper capacitor. Pull the control cavity cover on a 1954 Junior and you should see one of these. They look like small striped cylinders. If you see anything else, especially a black Bumblebee with its colored stripes or a modern orange-drop, the electronics have been worked on. The bridge and tailpiece are a single nickel-plated lightweight aluminium wraparound. Strings load through the back of the bar, wrap up and over the saddle ridge, then run to the tuners. That direct coupling between strings and body is where a big part of the sustain comes from.
 
-<figure>![Grey Tiger waxed-paper capacitor on a 1955 Gibson Les Paul Junior](../../assets/blog/gibson-les-paul-junior-guide/1955-gibson-les-paul-junior-grey-tiger.jpg)</figure>
+<figure>
+
+![Grey Tiger waxed-paper capacitor on a 1955 Gibson Les Paul Junior](../../assets/blog/gibson-les-paul-junior-guide/1955-gibson-les-paul-junior-grey-tiger.jpg)
+
+</figure>
 
 Bonnet-style knobs (taller, barrel-shaped) on a guitar being sold as a 1954 or early-1955 Junior is a problem. Speed and hatbox knobs are correct for all of 1954 and most of 1955. The switch to bonnet knobs happened in 1956. If the knobs are bonnet style on a guitar being represented as earlier, either the knobs have been swapped or the instrument is being misdated.
 
@@ -117,13 +121,21 @@ Gibson built TV Yellow Juniors in much smaller numbers than sunbursts across the
 
 Second, the knobs changed shape. Out went the low, flat "speed" knobs. In came the taller, barrel-shaped "bonnet" knobs with a wider grip area on top. Bonnet knobs stayed on the Junior from 1956 through the end of original production and on into the SG era.
 
-<figure>![Early bridge placement on a 1955 Gibson Les Paul Junior, pickup positioned closer to bridge than later models](../../assets/blog/gibson-les-paul-junior-guide/1955-gibson-les-paul-junior-bridge-placement.jpg)</figure>
+<figure>
+
+![Early bridge placement on a 1955 Gibson Les Paul Junior, pickup positioned closer to bridge than later models](../../assets/blog/gibson-les-paul-junior-guide/1955-gibson-les-paul-junior-bridge-placement.jpg)
+
+</figure>
 
 ### The Bumblebee Capacitor
 
 1956 also saw the tone capacitor change from the Grey Tiger waxed-paper unit to the "Bumblebee," a black-bodied capacitor named for the colored stripes banded around it. Original Bumblebees are valuable to collectors for two separate reasons. The obvious one is authentication. The less obvious one is that a meaningful number of players prefer how a Bumblebee responds across the tone control's sweep compared to modern replacement caps. Whether that preference is measurable or psychological is debated, but the demand is real and the parts trade for significant money on their own.
 
-<figure>![Bumblebee capacitors on a 1958 Gibson Les Paul Special, same cap used on Juniors from 1956](../../assets/blog/gibson-les-paul-junior-guide/1958-les-paul-special-bumblebee-capacitors-scaled.jpg)</figure>
+<figure>
+
+![Bumblebee capacitors on a 1958 Gibson Les Paul Special, same cap used on Juniors from 1956](../../assets/blog/gibson-les-paul-junior-guide/1958-les-paul-special-bumblebee-capacitors-scaled.jpg)
+
+</figure>
 
 ### Magnet Transition: Alnico 3 To Alnico 5
 
@@ -167,7 +179,11 @@ A small number of double-cutaway Juniors, maybe a few dozen confirmed in the wil
 
 One additional pickguard detail worth knowing: black pickguards aren't exclusive to black-finish Juniors. A small number of cherry-finish double-cutaway Juniors, primarily from 1959, are known to have left the factory with original black pickguards rather than the standard configuration. Rare but documented. If you encounter one, authenticate the pickguard against the rest of the instrument rather than rejecting it on sight. The same checks apply: UV response on both finish and pickguard, examination of finish edges under the pickguard for overspray or ghost lines, hardware patina consistent across the whole guitar.
 
-<figure>![1959 Gibson Les Paul Junior with original black pickguard, a documented factory variation on cherry-finish double-cutaway models](../../assets/blog/gibson-les-paul-junior-guide/1959-gibson-les-paul-junior-black-pickguard-example-scaled.jpg)</figure>
+<figure>
+
+![1959 Gibson Les Paul Junior with original black pickguard, a documented factory variation on cherry-finish double-cutaway models](../../assets/blog/gibson-les-paul-junior-guide/1959-gibson-les-paul-junior-black-pickguard-example-scaled.jpg)
+
+</figure>
 
 Most collectors and players land on the 1958 to 1960 double-cutaway as the sweet spot of the Junior's evolution. You get the slab mahogany body and everything that delivers tonally, plus the upper-fret access the single-cutaway lacked. TV Yellow double-cutaways command the highest prices of any standard-production Junior in most market conditions.
 
@@ -179,7 +195,11 @@ In 1961 Gibson redesigned its entire solidbody line. The new shape, what we now 
 
 That body change shifts the Junior's character noticeably. A lighter, thinner mahogany body produces a brighter, more aggressive tone with faster attack and less of the midrange warmth and bass weight you get from the earlier slab. The neck joint moved even further into the body, opening up unrestricted upper-fret access. Lead players generally took to the new design quickly. Players who'd been buying Juniors specifically for the thick, warm slab tone were more divided about the trade.
 
-<figure>![1960s Gibson SG Junior, the thinner, lighter SG-style body introduced in 1961, still branded as Les Paul Junior](../../assets/blog/gibson-les-paul-junior-guide/1960s-sg-junior-scaled.jpg)</figure>
+<figure>
+
+![1960s Gibson SG Junior, the thinner, lighter SG-style body introduced in 1961, still branded as Les Paul Junior](../../assets/blog/gibson-les-paul-junior-guide/1960s-sg-junior-scaled.jpg)
+
+</figure>
 
 ### Neck Profile Changes
 
@@ -226,7 +246,11 @@ Individual polepiece height is the setup detail most players ignore and most nee
 
 The wraparound combines bridge and tailpiece functions in a single piece that loops back over a metal anchor bar attached to the body. It's one of the things people argue about. The argument has merit. Direct coupling of strings to body produces the kind of sustain that more elaborate bridge systems can't quite match, and a lot of builders and players prefer the result.
 
-<figure>![Lightning bar wraparound bridge on a 1960s SG Junior, the direct-coupling design that contributes to the Junior's percussive attack](../../assets/blog/gibson-les-paul-junior-guide/1960s-sg-junior-lightning-bridge-scaled.jpg)</figure>
+<figure>
+
+![Lightning bar wraparound bridge on a 1960s SG Junior, the direct-coupling design that contributes to the Junior's percussive attack](../../assets/blog/gibson-les-paul-junior-guide/1960s-sg-junior-lightning-bridge-scaled.jpg)
+
+</figure>
 
 ### Intonation Limitations And Reality
 
@@ -254,9 +278,17 @@ Under a 365nm UV lamp, original nitrocellulose lacquer fluoresces differently th
 
 Cherry Red on double-cutaway and SG-style Juniors is famous for fading, sometimes dramatically. The specific red dyes Gibson used in this period don't tolerate UV well. A Junior that sat in a sunlit display case or near a window for thirty years can fade from cherry to a deep brown or walnut color. Areas protected by the pickguard, control covers, and the player's body during normal use retain more of the original red, which produces a ghost image of brighter red surrounded by faded sections. That patterning is itself authentication evidence. It tells you the guitar got played and saw real light over decades. A cherry Junior in bright, completely uniform cherry condition should be examined carefully under UV before you assume the finish is original.
 
-<figure>![Cherry finish close-up on a vintage Gibson Les Paul, showing the translucent red over mahogany grain characteristic of the period](../../assets/blog/gibson-les-paul-junior-guide/gibson-les-paul-spcial-cherry-finish.jpg)</figure>
+<figure>
 
-<figure>![Black output jack plate on a 1959 Gibson Les Paul Junior, a period-correct detail worth checking during authentication](../../assets/blog/gibson-les-paul-junior-guide/1959-gibson-les-paul-junior-output-jack-scaled.jpg)</figure>
+![Cherry finish close-up on a vintage Gibson Les Paul, showing the translucent red over mahogany grain characteristic of the period](../../assets/blog/gibson-les-paul-junior-guide/gibson-les-paul-spcial-cherry-finish.jpg)
+
+</figure>
+
+<figure>
+
+![Black output jack plate on a 1959 Gibson Les Paul Junior, a period-correct detail worth checking during authentication](../../assets/blog/gibson-les-paul-junior-guide/1959-gibson-les-paul-junior-output-jack-scaled.jpg)
+
+</figure>
 
 ### Identifying Refinished Guitars
 
@@ -328,9 +360,17 @@ Gibson's serial number system and Factory Order Numbers apply across the whole J
 
 Gibson used an ink-stamped serial number system on the back of the headstock during this period. Numbers were applied sequentially but not always in strict chronological order, because batches of instruments were sometimes assembled from components built at different times. The Factory Order Number, stamped inside the control cavity or visible at the neck joint, gives you a second dating reference. Cross-referencing the two against published Gibson serial number databases can narrow production dates considerably.
 
-<figure>![1959 Gibson Les Paul Junior headstock, silk-screened Gibson logo and Les Paul Junior designation in gold ink](../../assets/blog/gibson-les-paul-junior-guide/1959-gibson-les-paul-junior-headstock-scaled.jpg)</figure>
+<figure>
 
-<figure>![Back of headstock on a 1959 Gibson Les Paul Junior, black ink-stamped serial number](../../assets/blog/gibson-les-paul-junior-guide/1959-gibson-les-paul-junior-back-of-headstock-scaled.jpg)</figure>
+![1959 Gibson Les Paul Junior headstock, silk-screened Gibson logo and Les Paul Junior designation in gold ink](../../assets/blog/gibson-les-paul-junior-guide/1959-gibson-les-paul-junior-headstock-scaled.jpg)
+
+</figure>
+
+<figure>
+
+![Back of headstock on a 1959 Gibson Les Paul Junior, black ink-stamped serial number](../../assets/blog/gibson-les-paul-junior-guide/1959-gibson-les-paul-junior-back-of-headstock-scaled.jpg)
+
+</figure>
 
 The principle behind all of this: always cross-reference the headstock serial number with the FON from the control cavity or neck joint. If the two codes suggest inconsistent production dates, that's not necessarily a deal-breaker, but it warrants investigation of components and construction details before you draw any conclusions about the instrument's authenticity.
 
@@ -391,7 +431,11 @@ Through the 1980s, 1990s, and into the 2000s, players across multiple genres kep
 
 Record which hardware, electronics and finish remain original, and keep any removed parts with the guitar. Repair records, receipts and older photographs can help establish its history, but they need to be checked against the instrument itself.
 
-<figure>![Original brown chipboard case for a 1958 Gibson Les Paul Junior, showing the brown patterned exterior, handle and metal latches](../../assets/blog/gibson-les-paul-junior-guide/1958-gibson-les-paul-junior-chipboard-case-scaled.jpg)</figure>
+<figure>
+
+![Original brown chipboard case for a 1958 Gibson Les Paul Junior, showing the brown patterned exterior, handle and metal latches](../../assets/blog/gibson-les-paul-junior-guide/1958-gibson-les-paul-junior-chipboard-case-scaled.jpg)
+
+</figure>
 
 <h2 id="lpj-reissues">Modern Reissues: How They Compare To The Originals</h2>
 

@@ -2,6 +2,7 @@
 import { getImage } from "astro:assets";
 import { resolveImage } from "../lib/images";
 import Layout from "../layouts/Layout.astro";
+import VintageGuitarPodcastQuote from "../components/VintageGuitarPodcastQuote.astro";
 import { SITE_URL } from "../config/site";
 import { buildImageGraph } from "../lib/imageLicense";
 import rawPageMarkup from "../page-data/sell-fender-redesign.html?raw";
@@ -292,6 +293,16 @@ pageMarkup = pageMarkup.replace(
 );
 
 
+// The Vintage Guitar podcast quote band renders as a component directly above the
+// appraisal form, so the raw markup is split at that section.
+const appraisalSectionStart = '<section class="appraisal section-pad" id="appraisal">';
+const appraisalSplit = pageMarkup.indexOf(appraisalSectionStart);
+if (appraisalSplit === -1) {
+  throw new Error("The Fender appraisal section changed; update the podcast quote insertion.");
+}
+const markupBeforeForm = pageMarkup.slice(0, appraisalSplit);
+const markupFromForm = pageMarkup.slice(appraisalSplit);
+
 const pageCss = rawPageCss.replace(/^@import 'tailwindcss';\s*/, "") + `
   :root {
     --font-open-sans: Arial, sans-serif;
@@ -382,7 +393,9 @@ const pageCss = rawPageCss.replace(/^@import 'tailwindcss';\s*/, "") + `
     fetchpriority="high"
   />
   <style slot="head" is:inline set:html={pageCss}></style>
-  <Fragment set:html={pageMarkup} />
+  <Fragment set:html={markupBeforeForm} />
+  <VintageGuitarPodcastQuote />
+  <Fragment set:html={markupFromForm} />
 <section data-fender-batch4 style="max-width:860px;margin:24px auto;padding:24px"><p>For a six-string Fender bass, compare <a href="/post/fender-bass-vi-value-guide/">Bass VI values</a> and the <a href="/post/fender-bass-vi-authentication-guide/">Bass VI identification checks</a>. For the later Telecaster designs, use the <a href="/post/fender-telecaster-thinline-custom-deluxe-value-guide/">Thinline, Custom and Deluxe price charts</a> alongside the <a href="/post/fender-telecaster-thinline-custom-deluxe-authentication-guide/">model authentication guide</a>. The <a href="/post/fender-esquire-authentication-guide/">Esquire authentication guide</a> explains factory wiring and pickup conversions before an appraisal.</p></section>
 <section class="gap2-related-guides" style="max-width:860px;margin:36px auto;padding:24px"><p>For a model-specific comparison, use my <a href="/vintage-fender-stratocaster-value-guide/">Stratocaster value guide</a>, <a href="/vintage-fender-telecaster-value-guide/">Telecaster value guide</a>, <a href="/vintage-fender-esquire-value-guide/">Esquire value guide</a>, <a href="/vintage-fender-jazzmaster-value-guide/">Jazzmaster value guide</a>, <a href="/vintage-fender-jaguar-value-guide/">Jaguar value guide</a>, <a href="/post/fender-mustang-history-value/">Mustang value guide</a>, <a href="/vintage-fender-precision-bass-value-guide/">Precision Bass value guide</a>, <a href="/vintage-fender-jazz-bass-value-guide/">Jazz Bass value guide</a>. Match the year, finish and original parts before choosing a range.</p></section>
 </Layout>

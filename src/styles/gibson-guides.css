@@ -487,36 +487,6 @@ select {
   font-weight: 800;
 }
 
-.format-compare-actions {
-  min-width: 10.5rem;
-}
-
-.format-compare-link {
-  display: inline-flex;
-  min-height: 2.15rem;
-  align-items: center;
-  gap: 0.4rem;
-  border: 1px solid var(--color-wine);
-  border-radius: 999px;
-  background: #f6eee2;
-  padding: 0.35rem 0.7rem;
-  color: var(--color-wine-dark);
-  font-size: 0.75rem;
-  font-weight: 850;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
-}
-
-.format-compare-link + .format-compare-link { margin-left: 0.35rem; }
-.format-compare-link::after { content: "→"; color: var(--color-wine); font-size: 0.9rem; }
-.format-compare-link:hover {
-  border-color: var(--color-wine-dark);
-  background: var(--color-wine-dark);
-  color: white;
-  transform: translateY(-1px);
-}
-.format-compare-link:hover::after { color: var(--color-gold-light); }
 
 .dense-table {
   font-variant-numeric: tabular-nums;
@@ -613,24 +583,6 @@ select {
   font-size: 0.82rem;
 }
 
-.location-card {
-  overflow: hidden;
-  border: 1px solid rgba(213, 180, 119, 0.28);
-  border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.055);
-}
-
-.location-card img {
-  width: 100%;
-  max-width: 360px;
-  height: auto;
-  margin-inline: auto;
-  aspect-ratio: 3 / 2;
-  border-bottom: 1px solid rgba(213, 180, 119, 0.25);
-  object-fit: cover;
-  filter: sepia(0.12) saturate(0.82);
-}
-
 .legacy-anchor { display: block; height: 0; scroll-margin-top: 1.5rem; }
 .chart-note a, .chart-heading p a, #model-year-serials a { color: var(--color-wine-dark); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
 
@@ -647,84 +599,35 @@ select {
   outline-offset: 3px;
 }
 
-.location-card div {
-  position: relative;
-  padding: 1.4rem;
-}
-
-.location-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  color: white;
-}
-
-.location-card p {
-  margin-top: 0.45rem;
-  color: rgba(244, 240, 232, 0.62);
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-
-.answer-card {
+.location-mini {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem;
   border: 1px solid var(--color-rule);
-  border-left: 4px solid var(--color-wine);
   border-radius: 1rem;
   background: white;
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  box-shadow: 0 10px 30px rgba(31, 20, 14, 0.04);
 }
 
-.answer-card h3 {
-  color: var(--color-wine-dark);
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
-  line-height: 1.15;
-}
-
-.answer-card p {
-  margin-top: 0.75rem;
-  color: color-mix(in srgb, var(--color-ink) 70%, transparent);
-}
-
-.answer-card .eyebrow {
-  margin-top: 0;
-  color: var(--color-wine);
-}
-
-.video-card {
-  overflow: hidden;
-  border: 1px solid rgba(200, 152, 58, 0.5);
-  border-radius: 1.5rem;
-  background: var(--color-wine-dark);
-  box-shadow: var(--shadow-card);
-}
-
-.video-card__copy {
-  padding: clamp(1.25rem, 3vw, 2rem);
-}
-
-.video-card__copy h3 {
-  margin-top: 0.35rem;
-  color: white;
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-  line-height: 1.05;
-}
-
-.video-card__copy > p:last-child {
-  margin-top: 0.8rem;
-  color: rgba(245, 240, 232, 0.7);
-}
-
-.video-card__embed {
-  border-top: 1px solid rgba(200, 152, 58, 0.35);
-  background: #120e0c;
-}
-
-.video-card__embed lite-youtube {
+.location-mini img {
   width: 100%;
-  max-width: none;
-  aspect-ratio: 16 / 9;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 0.6rem;
+  object-fit: cover;
+}
+
+.location-mini h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-wine-dark);
+}
+
+.location-mini p {
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .hub-tile {
@@ -977,13 +880,6 @@ select {
     letter-spacing: 0.075em;
     line-height: 1.35;
     text-transform: uppercase;
-  }
-  .format-compare-actions { min-width: 0; }
-  .format-compare-link {
-    min-height: 2.75rem;
-    margin-top: 0.2rem;
-    padding: 0.55rem 0.85rem;
-    font-size: 0.8rem;
   }
   .chart-heading > div { padding-left: 3rem; }
 }

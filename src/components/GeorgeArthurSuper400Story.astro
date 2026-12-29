@@ -1,0 +1,378 @@
+---
+import type { ImageMetadata } from "astro";
+import { STORY_HERO } from "./story-photo-sizes";
+import LicensedImage from "./primitives/LicensedImage.astro";
+import { socials } from "../config/site";
+
+interface Props {
+  /** The full YouTube video, from the post's `video` frontmatter. Optional until it is published. */
+  video?: { id: string; title: string };
+}
+const { video } = Astro.props;
+
+const DIR = "../assets/blog/george-arthur-1947-gibson-super-400/";
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/blog/george-arthur-1947-gibson-super-400/*.jpg", { eager: true });
+const img = (name: string): ImageMetadata => {
+  const hit = files[`${DIR}${name}.jpg`];
+  if (!hit) throw new Error(`George Arthur story: missing photo "${name}"`);
+  return hit.default;
+};
+
+// Slot widths. The article column is min(1180px, 88vw); the scrapbook runs 3, 2 or 1 columns.
+const WIDE = "(max-width: 1283px) 92vw, 1180px";
+const SCRAP3 = "(max-width: 600px) 88vw, (max-width: 900px) calc(44vw - 8px), (max-width: 1340px) calc(29.33vw - 11px), 382px";
+const SCRAP2 = "(max-width: 600px) 88vw, (max-width: 1340px) calc(44vw - 8px), 582px";
+const ASIDE = "(max-width: 700px) 62vw, 300px";
+// Two sizes per photo, not the generated eight. This page has 55 photos and the deploy
+// has a file limit, so every extra size counts. 640 covers a standard screen, 1200 a sharp one.
+const TWO = [640, 1200];
+
+type Shot = { name: string; alt: string; caption: string };
+
+// Joe's own stills of the guitar (frames from his footage). These carry the image license.
+const guitarPair: Shot[] = [
+  { name: "1947-gibson-leather-cover-inscription-charlie-wiggins-sticks-mcdonald", alt: "Banner tooled into the leather guitar cover reading Specially Designed And Hand Carved Cover For Charlie Wiggins By Sticks McDonald, 53", caption: "The banner tooled into the back of the cover." },
+  { name: "1947-gibson-tooled-leather-cover-and-strap", alt: "Tooled leather cover and matching strap wrapped around the sunburst top of the 1947 Gibson Super 400", caption: "The tooled cover and strap around the sunburst top." },
+];
+const guitarTrio: Shot[] = [
+  { name: "1947-gibson-super-400-headstock", alt: "Headstock of the 1947 Gibson Super 400 with the Gibson logo and split-diamond inlay", caption: "The headstock." },
+  { name: "1947-gibson-super-400-tailpiece", alt: "Tailpiece and bridge of the 1947 Gibson Super 400 with the edge of the leather cover", caption: "The tailpiece and bridge." },
+  { name: "1947-gibson-super-400-back", alt: "Sunburst back of the 1947 Gibson Super 400 with the leather cover removed", caption: "The back, with the cover off." },
+];
+
+// The family's scrapbook. Third-party photos and clippings: shown without the image license.
+const early: Shot[] = [
+  { name: "young-george-arthur-with-flat-top-guitar", alt: "A young George Arthur in a work shirt holding a flat-top guitar", caption: "A young George Arthur." },
+  { name: "wdz-kitchen-barn-dance-gang", alt: "Group photo of radio performers with guitars, printed with the title The WDZ Kitchen Barn Dance Gang", caption: "The WDZ “Kitchen Barn Dance” Gang. The names written along the bottom start the back row with George Arthur." },
+  { name: "the-harvesters-wdz-clipping", alt: "Newspaper clipping with a photo of four musicians called The Harvesters at WDZ", caption: "A clipping on The Harvesters at WDZ. Left to right: Bob Simmons, Troy Gibbs, George Arthur and John Barton." },
+  { name: "wdz-pay-stub-october-1941", alt: "WDZ Broadcasting Company pay stub made out to George Arthur and stamped October 31, 1941", caption: "A WDZ pay stub from October 31, 1941. Total wages: $30.00. After deductions the check was $18.20." },
+  { name: "wdz-booking-list-1941", alt: "Letter on WDZ Broadcasting Company letterhead dated March 13, 1942 listing a year of bookings by town", caption: "A WDZ letter dated March 13, 1942, listing George's bookings for the year before, town by town." },
+];
+const indy: Shot[] = [
+  { name: "george-arthur-wibc-microphone-portrait", alt: "George Arthur in a plaid shirt behind a WIBC microphone", caption: "George at a WIBC microphone." },
+  { name: "george-arthur-wibc-mutual-microphone-guitar", alt: "George Arthur in overalls playing a flat-top guitar beside a WIBC Mutual microphone", caption: "With a flat-top at the WIBC Mutual microphone." },
+  { name: "wibc-old-time-jamboree-schedule", alt: "WIBC card headed The Friendly Voice Of Indiana listing acts and air times, including George Arthur", caption: "A WIBC card listing the station's acts and their air times. George Arthur is on it." },
+  { name: "signed-photo-to-george-arthur", alt: "Signed publicity photo of a young man holding an archtop guitar, inscribed in ink across the corner", caption: "The signed photo. As best I can read it: “To my good friend, George Arthur. Best of luck, Chester Atkins.”" },
+];
+const sisters: Shot[] = [
+  { name: "judy-and-jen-gingham-dresses", alt: "Judy and Jen seated together in matching gingham dresses", caption: "Judy and Jen in matching gingham." },
+  { name: "judy-and-jen-signed-photo-with-guitar", alt: "Signed publicity photo of Judy and Jen in western outfits and hats, one holding an archtop guitar", caption: "A signed publicity photo of the sisters." },
+  { name: "judy-and-jen-portrait-with-bows", alt: "Portrait of Judy and Jen with bows in their hair", caption: "Judy and Jen." },
+  { name: "judy-and-jen-1942-fiddle-contest-clipping", alt: "Newspaper clipping dated January 12, 1942 showing two sisters beside a fiddler", caption: "A clipping dated January 12, 1942. The caption names the sisters as Jennie and Judith Herrell of East St. Louis." },
+  { name: "judy-and-jen-radio-script-1940", alt: "Typed radio script for Judy and Jen with a handwritten note across the top", caption: "A 1940 radio script from WTMV. The note in pen reads “One of our first radio shows.”" },
+  { name: "national-hillbilly-news-august-1946-judy-and-jen", alt: "Cover of National Hillbilly News for August 1946 with Judy and Jen on the front", caption: "The cover of National Hillbilly News, August 1946." },
+  { name: "judy-and-jen-at-the-microphone", alt: "Judy and Jen singing into a microphone, one playing a guitar", caption: "At the microphone." },
+  { name: "harmony-sisters-wlw-clipping", alt: "Newspaper clipping headed Harmony Sisters with a photo of Judy and Jen", caption: "A WLW clipping headed “Harmony Sisters.”" },
+  { name: "vogue-picture-record-ad", alt: "Magazine ad headed These Celebrated Artists Now Recording For Vogue, The Picture Record, with small portraits of the artists", caption: "A Vogue picture record ad from The Billboard, February 23, 1946. Judy and Jen are in the bottom row." },
+];
+const hop: Shot[] = [
+  { name: "wowo-hoosier-hop-shrine-theatre-cast", alt: "Large cast photo on a barn stage set, lettered WOWO Hoosier Hop, Shrine Theatre, Fort Wayne, Ind.", caption: "The Hoosier Hop cast at the Shrine Theatre in Fort Wayne." },
+  { name: "stars-of-the-famous-hoosier-hop-flyer", alt: "Flyer headed Stars Of The Famous Hoosier Hop, Coast To Coast ABC, Every Monday Night, 165 Stations", caption: "A Hoosier Hop flyer: coast to coast on ABC, every Monday night, 165 stations." },
+  { name: "blackhawk-valley-boys-portrait", alt: "Publicity portrait of four men in matching embroidered western shirts", caption: "A Blackhawk Valley Boys publicity photo." },
+  { name: "radio-inn-blackhawk-valley-boys-ad", alt: "Newspaper ad for a grand opening at the Radio Inn in Fort Wayne featuring the Blackhawk Valley Boys", caption: "A Fort Wayne ad for the Blackhawk Valley Boys at the Radio Inn. Their radio show on WANE is billed “Featuring George Arthur.”" },
+  { name: "quartet-white-dinner-jackets", alt: "Four musicians in white dinner jackets and bow ties with an archtop guitar, accordion and upright bass", caption: "A quartet portrait in white dinner jackets." },
+  { name: "wowo-hoosier-hop-star-ad", alt: "Newspaper ad for the WOWO Hoosier Hop at the Shrine with each act pictured inside a star", caption: "A Hoosier Hop ad. George Arthur, Judy and Jen, and the Blackhawk Valley Boys each get a star." },
+  { name: "shrine-theatre-hoosier-hop-cartoon-ad", alt: "Cartoon newspaper ad for the famous WOWO Hoosier Hop at the Shrine, drawn as a barn full of performers", caption: "Another Hoosier Hop ad, drawn as a barn full of performers." },
+  { name: "hoosier-hop-gang-campfire", alt: "Large group of performers in western clothes gathered around a campfire stage set", caption: "The Hoosier Hop gang around a campfire set." },
+];
+const road: Shot[] = [
+  { name: "wnax-missouri-valley-barn-dance-cast", alt: "Cast photo on a stage under a banner reading WNAX Missouri Valley Barn Dance", caption: "The WNAX Missouri Valley Barn Dance cast in Yankton, with names written along the bottom." },
+  { name: "sunshine-sue-jen-grandpa-jones-judy-ramona", alt: "Group photo of barn dance performers with handwritten names along the bottom edge", caption: "Signed along the bottom: Sunshine Sue, Jen, Grandpa Jones, Judy and Ramona." },
+  { name: "george-judy-jen-join-wlw-clipping", alt: "Newspaper clipping headlined George, Judy, Jen Join WLW Cradle Of Stars with a photo of the trio", caption: "The WLW clipping announcing that George, Judy and Jen had joined the station." },
+  { name: "george-judy-and-jen-wlw-garden-clipping", alt: "Newspaper clipping with a photo of George, Judy and Jen outdoors", caption: "George, Judy and Jen in another WLW clipping." },
+  { name: "george-arthur-with-guitar-and-three-performers", alt: "George Arthur in a western shirt and hat holding a guitar, seated with two women and a man in a white hat", caption: "George, at left, with three other performers." },
+  { name: "george-arthur-archtop-at-the-piano", alt: "George Arthur in a western shirt and hat playing a sunburst archtop guitar beside a piano", caption: "George with an archtop, seated by a piano." },
+  { name: "george-arthur-and-bandmate-with-archtop", alt: "George Arthur holding a sunburst archtop guitar with another man in a western hat standing behind him", caption: "George, at left, with a bandmate." },
+  { name: "george-arthur-western-shirt-archtop", alt: "George Arthur smiling in a western shirt and hat, playing an archtop guitar", caption: "George in a western shirt and hat." },
+  { name: "rangers-from-wlw-tv-mule-wagon", alt: "Performers in western hats riding a mule-drawn wagon with a sign reading The Rangers From WLW-TV Hayride", caption: "A mule wagon with a sign reading “The Rangers From WLW-TV Hayride.”" },
+  { name: "wlw-personal-appearance-memo-1953", alt: "Typed memo scheduling a personal appearance on February 11, 1953 in West Milton, Ohio", caption: "A 1953 memo scheduling a personal appearance in West Milton, Ohio. Judy and Jen are on the list." },
+  { name: "at-an-orphanage-in-iowa", alt: "Performers seated with a group of children, with a handwritten note beneath the photo", caption: "Written underneath: “At an orphanage in Iowa.”" },
+  { name: "buck-lake-indiana-stage", alt: "Four musicians on a small outdoor stage, with a handwritten note across the top of the print", caption: "Written across the top: “Buck Lake, in Indiana.”" },
+  { name: "outdoor-stage-show", alt: "A singer with an accordion at a microphone on an outdoor stage with two guitar players behind her", caption: "An outdoor stage show." },
+  { name: "george-arthur-signed-snapshot-blonde-archtop", alt: "George Arthur seated in a plaid shirt with a blonde archtop guitar at his feet, signed George in blue ink", caption: "A snapshot signed “George.”" },
+];
+const marion: Shot[] = [
+  { name: "george-arthur-show-dance-ads", alt: "Newspaper ads for dances with The George Arthur Show at the American Legion", caption: "Newspaper ads for dances with The George Arthur Show." },
+  { name: "country-gentlemen-last-chance-dance-ad", alt: "Dance ad for the VFW post in Gas City, Indiana with music by The Country Gentlemen", caption: "The Country Gentlemen: George Arthur, Claude Fuwell and Rollie Coe." },
+  { name: "george-arthur-wbat-profile-walt-riddle", alt: "Printed profile of George Arthur with his photo, signed Walt Riddle", caption: "A WBAT profile of George, signed Walt Riddle." },
+  { name: "george-arthur-in-action-at-the-mike-wbat", alt: "Newspaper photo of George Arthur playing guitar at a radio microphone", caption: "A newspaper photo captioned “George Arthur in action at the mike.”" },
+  { name: "no-more-pickin-and-singin-retirement-clipping", alt: "Newspaper clipping headlined No More Pickin' And Singin' with a photo of George Arthur in a sport coat holding his Gibson", caption: "The newspaper story about his retirement, with George and his Gibson." },
+];
+
+const facts = [
+  ["Model", "Gibson Super 400"],
+  ["Year", "1947"],
+  ["Label", "Style S-400, No. A-1210"],
+  ["Owner", "George Arthur"],
+  ["Home Station", "WBAT, Marion, Indiana"],
+  ["Recordings", "15, About 83 Minutes"],
+] as const;
+
+type Recording = { file: string; title: string; length: string; parts?: string[] };
+const shows: Recording[] = [
+  { file: "home-in-indiana-jokes", title: "Home In Indiana And Jokes", length: "2:06" },
+  { file: "cooking-jokes-baby-baby-fire-truck-joke-i-gotta-rainbow-tall-girl", title: "Cooking Jokes And Baby Baby", length: "6:46", parts: ["Cooking Jokes", "Baby Baby", "Fire Truck Joke", "I Gotta Rainbow", "Tall Girl"] },
+  { file: "hoosier-hop-indiana-home-farm-humor-saint-peter", title: "Hoosier Hop", length: "12:56", parts: ["Indiana Home", "Farm Humor", "Saint Peter", "A Thousand Miles", "My Valley Home"] },
+  { file: "in-the-blue-canadian-rockies-tennessee-waltz-and-more", title: "In The Blue Canadian Rockies", length: "15:33", parts: ["In The Blue Canadian Rockies", "Second Hand Heart", "By The Sleepy Rio Grande", "Tennessee Waltz (Solo)", "Last Night (With Ad)", "My Heart Cries For You", "Precious Lord Linger Near", "I'm Packing"] },
+  { file: "covered-wagon-joke-i-overlooked-an-orchid-back-home-again", title: "Covered Wagon Joke", length: "16:04", parts: ["Covered Wagon Joke", "I Overlooked An Orchid", "Down Indiana Way", "Take My Hand Precious Lord", "Rocking Alone In Her Old Rocking Chair", "May The Good Lord Bless And Keep You", "Back Home Again"] },
+];
+const songs: Recording[] = [
+  { file: "a-penny-for-your-thoughts-solo", title: "A Penny For Your Thoughts (Solo)", length: "2:43" },
+  { file: "angels-never-leave-heaven", title: "Angels Never Leave Heaven", length: "2:43" },
+  { file: "dont-let-me-love-you", title: "Don't Let Me Love You", length: "2:47" },
+  { file: "in-an-old-dusty-attic", title: "In An Old Dusty Attic", length: "3:07" },
+  { file: "in-the-saddle", title: "In The Saddle", length: "3:02" },
+  { file: "just-an-old-sombrero", title: "Just An Old Sombrero", length: "3:10" },
+  { file: "little-green-valley", title: "Little Green Valley", length: "3:18" },
+  { file: "lucky-old-sun", title: "Lucky Old Sun", length: "3:17" },
+  { file: "melancholy-baby", title: "Melancholy Baby", length: "2:43" },
+  { file: "what-will-the-bird-do", title: "What Will The Bird Do?", length: "3:04" },
+];
+const youtube = socials.find((s) => s.id === "youtube")?.href;
+---
+
+<article class="gas">
+  <section class="gas-hero">
+    <div class="gas-hero-copy">
+      <nav class="gas-eyebrow" aria-label="Article category"><a href="/category/museum-original-owners/">JVG Museum · Original Owners Blog</a> · 1947 Gibson Super 400</nav>
+      <h1>George Arthur And <span>Mr. Gibson</span></h1>
+      <p class="gas-dek">For 25 years he woke up Marion, Indiana on WBAT with a 1947 Gibson Super 400 he called Mr. Gibson. His family sent me the photos, the story and the recordings. Here's all of it.</p>
+      <div class="gas-meta"><span>Marion, Indiana</span><span>1947 Gibson Super 400</span><span>15 Recordings</span></div>
+      <div class="gas-actions"><a class="gas-button" href="#story">Read The Story</a>{video && <a class="gas-button gas-button-alt" href="#video">Watch The Video</a>}<a class="gas-button gas-button-alt" href="#recordings">Hear The Recordings</a></div>
+    </div>
+    <figure class="gas-hero-photo">
+      <LicensedImage emitSchema={false} src={img("george-arthur-color-portrait-gibson-super-400-leather-cover")} alt="George Arthur in a dark jacket and white turtleneck playing his Gibson Super 400 in its tooled leather cover" width={1600} widths={[800, 1600]} loading="eager" fetchpriority="high" sizes={STORY_HERO} />
+    </figure>
+  </section>
+
+  <div class="gas-article" id="story">
+    <p class="gas-lead gas-dropcap">I bought this 1947 Gibson Super 400 from Dan and Christy Arthur. It belonged to Dan's father, George Arthur, a singing guitar player who worked radio barn dances and morning shows across the Midwest for about 40 years. George called the guitar Mr. Gibson.</p>
+    <p>After the guitar got here, the family sent me a scrapbook's worth of photos, a written history and 15 of George's old radio recordings. I made a video about him and could only fit a few minutes of those recordings into it. This page has everything else: the photos, the family's story and every recording from start to finish.</p>
+
+    <dl class="gas-facts">
+      {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+
+    <h2>The Guitar He Called Mr. Gibson</h2>
+    <figure class="gas-aside">
+      <LicensedImage src={img("1947-gibson-super-400-label-a-1210")} alt="Oval Gibson label inside the guitar reading Style S-400, Number A-1210, Gibson Inc., Kalamazoo, Mich." width={640} widths={[640]} loading="lazy" decoding="async" sizes={ASIDE} />
+      <figcaption>The label: Style S-400, number A-1210.</figcaption>
+    </figure>
+    <p>The label inside reads Style S-400, number A-1210. From the family's photos, it looks like George started out on an Epiphone Deluxe and traded it in for a Gibson Super 300. Dan told me he later traded that guitar for this Super 400, and that the tooled leather cover came with it.</p>
+    <p>The cover wraps the back and sides and frames the top. Tooled into the back is a banner that reads “Specially Designed And Hand Carved Cover For Charlie Wiggins By ‘Sticks’ McDonald ’53.”</p>
+    <p>A Marion newspaper story written when George retired says his favorite guitar was a 35-year-old Gibson that he'd played when he was with the Pee Wee King band. The family dates his retirement to 1982, and 35 years before 1982 is 1947. He told the reporter he'd laid his two guitars to rest, though he might still play them around the house “for my own amazement.”</p>
+
+    <figure class="gas-wide">
+      <LicensedImage src={img("1947-gibson-super-400-in-case-with-leather-cover")} alt="The 1947 Gibson Super 400 in its case, sunburst top framed by the tooled leather cover" width={1800} widths={[960, 1800]} loading="lazy" decoding="async" sizes={WIDE} />
+      <figcaption>Mr. Gibson in the case, with the leather cover on.</figcaption>
+    </figure>
+
+    <div class="gas-scrap gas-scrap-2">
+      {guitarPair.map((s) => <figure><LicensedImage src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>{s.caption}</figcaption></figure>)}
+    </div>
+    <div class="gas-scrap">
+      {guitarTrio.map((s) => <figure><LicensedImage src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+    </div>
+    <div class="gas-scrap gas-scrap-2">
+      <figure><LicensedImage emitSchema={false} src={img("george-arthur-on-set-with-guitar")} alt="George Arthur in a western hat and shirt holding the Gibson Super 400 in its tooled leather cover, seated beside another man" width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>George, at right, with the Super 400 in its leather cover.</figcaption></figure>
+      <figure><LicensedImage src={img("1947-gibson-leather-cover-back-in-case")} alt="The back of the tooled leather guitar cover resting in the case" width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>The back of the cover.</figcaption></figure>
+    </div>
+
+    <h2>A Coal Miner's Son From Southern Illinois</h2>
+    <p>A WLW publicity clipping in the scrapbook says George was born in 1919 in Harco, Illinois, and learned to sing and play by working dances with the neighborhood kids. A later radio station profile calls him a native of nearby Harrisburg and the son of a coal miner.</p>
+    <p>The family's history says he started on guitar very young, played dances with neighborhood bands and signed his first radio contract in 1937 at WDZ in Tuscola, Illinois. The WLW clipping tells it a little differently: a first contract in Harrisburg in 1937, then the move to WDZ three years later. Either way, he was on the WDZ payroll by the fall of 1941. His pay stub is still in the scrapbook.</p>
+    <div class="gas-scrap">
+      {early.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+    </div>
+
+    <h2>Indianapolis, Chicago And A Rainy Day</h2>
+    <p>A Marion newspaper profile says George moved to Indianapolis in 1943 and joined WIBC, where he had a 15-minute program of his own: one man and a guitar, all live. The family remembers him as the staff guitarist there. From WIBC he went to WJJD in Chicago.</p>
+    <p>The family passed along one story from Chicago. It was pouring rain, and a man walked into the station and asked the manager if he needed a guitar player. The manager said they already had one. The man sat down anyway and played with George for a while. George said it was Chet Atkins.</p>
+    <p>There's a signed publicity photo in the scrapbook that goes with that story. It's the last one in this set.</p>
+    <div class="gas-scrap gas-scrap-2">
+      {indy.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP2} /><figcaption>{s.caption}</figcaption></figure>)}
+    </div>
+
+    <h2>Judy And Jen, The Harmony Twins</h2>
+    <p>George's wife Judy had a radio career of her own. She and her sister Jen sang as Judy and Jen, billed as the Harmony Twins and sometimes the Harmony Sisters. As the family puts it, “They were sisters but not really twins.”</p>
+    <p>The clippings fill in the rest. Judy and Jen Herrell were born a year apart in Beaver Dam, Kentucky, started singing together in high school in East St. Louis, Illinois and had a contract with WEW in St. Louis by 1941. WIBC in Indianapolis signed them in 1942.</p>
+    <div class="gas-scrap">
+      {sisters.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+    </div>
+
+    <h2>The Hoosier Hop</h2>
+    <p>In 1944 the sisters went to Fort Wayne, Indiana to join the Hoosier Hop, a barn dance show on WOWO that went out over the network. George was there too, singing and playing guitar with the Blackhawk Valley Boys. A flyer in the scrapbook bills the show as coast to coast on ABC every Monday night over 165 stations.</p>
+    <p>That's where George met Judy. The WLW clipping says he married her, left the quartet and joined the sisters' act. The family's history gives the year as 1945. From then on they worked as a trio, with George still doing solo spots.</p>
+    <div class="gas-scrap">
+      {hop.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+    </div>
+
+    <h2>Yankton, Richmond, Cincinnati And Louisville</h2>
+    <p>The trio kept moving. The family's history has them in Yankton, South Dakota in the mid 1940s, which George loved for the hunting and fishing. The scrapbook has the cast photo from the WNAX Missouri Valley Barn Dance to go with it.</p>
+    <p>After Yankton came the Old Dominion Barn Dance at WRVA in Richmond, Virginia, and then WLW in Cincinnati, where George, Judy and Jen were on Midwestern Hayride and a string of other shows. One group photo from these years is signed along the bottom: Sunshine Sue, Jen, Grandpa Jones, Judy and Ramona.</p>
+    <p>A Marion profile says George spent three years at WLW, then went to Louisville for a long engagement with Pee Wee King. After that came the WLS National Barn Dance in Chicago, and then Charlie Gore and the Hoedowners on the Indiana Hoe Down at WFBM in Indianapolis. The family's list of people he played with includes Grandpa Jones, Pee Wee King, Bill Haley, Hoagy Carmichael, Sunshine Sue, and Olsen and Johnson.</p>
+    <p>By then George and Judy had two boys, David and Dan. The family's history says it plainly: they were on the road with the kids for a little while, “but it was kinda hard.”</p>
+    <div class="gas-scrap">
+      {road.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+    </div>
+
+    <h2>Marion, Indiana And The George Arthur Show</h2>
+    <p>The road ended in Marion, Indiana. In the family's telling, George was playing for a radio station in Fort Wayne when the drummer mentioned that General Motors was hiring in Marion. He applied and got the job.</p>
+    <p>He kept the GM job and took a second one at the local station, WBAT, hosting The George Arthur Show every morning. He recorded the show very early, before his shift. A Marion newspaper profile says it ran from 6:30 to 7 on weekday mornings, with two hours on Saturdays. He opened with his own version of “Back Home Again In Indiana” and signed off with “Good-bye, Mother!” The paper called him the WBAT-land alarm clock.</p>
+    <blockquote>I remember hearing Dad on the transistor radio while Mom made us breakfast, hoping to hear a snow closure for school.<cite>From The Family's Written History</cite></blockquote>
+    <p>He also kept playing out. The scrapbook has ads for dances with The George Arthur Show at the American Legion, and one for a trio called The Country Gentlemen at the VFW in Gas City.</p>
+    <p>George retired from General Motors and WBAT in 1982, after 25 years. He and Judy moved to Florida. The family closes their history this way: “Dad and Mom are both missed and loved every day and forever.”</p>
+    <div class="gas-scrap">
+      {marion.map((s) => <figure><LicensedImage emitSchema={false} src={img(s.name)} alt={s.alt} width={1200} widths={TWO} loading="lazy" decoding="async" sizes={SCRAP3} /><figcaption>{s.caption}</figcaption></figure>)}
+    </div>
+  </div>
+
+  <section class="gas-tapes" id="recordings">
+    <div class="gas-tapes-inner">
+      <p class="gas-eyebrow">George Arthur On The Air</p>
+      <h2>All 15 Recordings</h2>
+      <p class="gas-tapes-intro">The family sent 15 recordings, about 83 minutes in all. Five are stretches of a show, with jokes and songs running one into the next. Ten are single songs. The titles are the family's. Press play on any of them.</p>
+
+      <h3>Show Recordings</h3>
+      <ol class="gas-tracklist">
+        {shows.map((r, i) => (
+          <li>
+            <div class="gas-track-head"><span class="gas-track-num">{i + 1}</span><span class="gas-track-title">{r.title}</span><span class="gas-track-len">{r.length}</span></div>
+            {r.parts && <p class="gas-track-parts"><strong>On This Recording:</strong> {r.parts.join(" · ")}</p>}
+            <audio controls preload="none" src={`/audio/george-arthur/${r.file}.mp3`} aria-label={`Play ${r.title}, ${r.length}`}></audio>
+          </li>
+        ))}
+      </ol>
+
+      <h3>Single Songs</h3>
+      <ol class="gas-tracklist gas-tracklist-songs" start={shows.length + 1}>
+        {songs.map((r, i) => (
+          <li>
+            <div class="gas-track-head"><span class="gas-track-num">{shows.length + i + 1}</span><span class="gas-track-title">{r.title}</span><span class="gas-track-len">{r.length}</span></div>
+            <audio controls preload="none" src={`/audio/george-arthur/${r.file}.mp3`} aria-label={`Play ${r.title}, ${r.length}`}></audio>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <div class="gas-article gas-article-after">
+    <h2 id="video">The Video</h2>
+    <p>The video runs just under 18 minutes. It starts with the guitar and its leather cover, then the family's written history is read over their photos, with George's recordings between the chapters. It ends with the song Dan and Christy asked me to play: “Back Home Again In Indiana,” the tune George used to open his show, played on his own guitar.</p>
+    {video ? (
+      <div class="gas-video"><lite-youtube videoid={video.id} playlabel={`Play ${video.title}`}></lite-youtube></div>
+    ) : youtube ? (
+      <p>It's coming to <a href={youtube}>my YouTube channel</a>, and I'll add it to this page when it's up.</p>
+    ) : null}
+
+    <blockquote>Thanks so much Joe for taking care of Dad's guitar (Mr. Gibson, Dad called it). We know it will be played and loved.<cite>Dan And Christy Arthur</cite></blockquote>
+    <p>It will be. Thank you to Dan and Christy for the guitar, the scrapbook, the recordings and the story.</p>
+  </div>
+
+  <section class="gas-closing"><div><p class="gas-eyebrow">Every Guitar Has A Story</p><h2>Have A Vintage Gibson With A Story</h2><p>If you have a vintage Gibson archtop, flat-top or electric, learn how to <a href="/sell-my-gibson-guitar/">sell your vintage Gibson to Joe</a> or start with a free appraisal.</p><a class="gas-button" href="/free-appraisal/">Get A Free Guitar Appraisal</a></div></section>
+</article>
+
+<script is:inline>
+  // One recording at a time: starting a player pauses any other that is running.
+  (function () {
+    var players = document.querySelectorAll(".gas-tapes audio");
+    players.forEach(function (p) {
+      p.addEventListener("play", function () {
+        players.forEach(function (other) { if (other !== p) other.pause(); });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .gas { color:var(--color-brand-brown-warm); background:white; font:18px/1.8 var(--font-sans); overflow:hidden; }
+  .gas :global(img) { display:block; width:100%; height:auto; }
+  .gas figure { margin:0; }
+  .gas-hero { position:relative; display:grid; grid-template-columns:46% 54%; background:var(--color-brand-bone); }
+  .gas-hero::before { content:""; position:absolute; inset:0 0 auto; height:120px; background:var(--color-brand-brown); z-index:1; pointer-events:none; }
+  .gas-hero-copy { padding:304px 4vw 70px; min-width:0; }
+  .gas-eyebrow { color:var(--color-brand-rust-dark); font:600 13px/1.5 var(--font-display); letter-spacing:.13em; text-transform:uppercase; }
+  .gas-eyebrow a { text-decoration:none; }
+  .gas h1 { max-width:680px; margin:26px 0 28px; color:var(--color-brand-brown); font:600 clamp(3.8rem,7vw,6.3rem)/.94 var(--font-display); letter-spacing:-.025em; text-transform:uppercase; overflow-wrap:normal; }
+  .gas h1 span { display:block; color:var(--color-brand-rust-dark); }
+  .gas-dek { max-width:540px; font-size:1.34rem; line-height:1.5; }
+  .gas-hero-photo { min-height:760px; position:relative; background:var(--color-brand-brown); }
+  .gas-hero-photo :global(img) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:38% center; }
+  .gas-hero-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.65),transparent 40%); pointer-events:none; }
+  .gas-meta { display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:34px; color:var(--color-brand-brown-muted); font:600 13px/1.5 var(--font-display); text-transform:uppercase; letter-spacing:.09em; }
+  .gas-actions { display:flex; flex-wrap:wrap; gap:0 14px; }
+  .gas-button { display:inline-block; margin-top:30px; padding:15px 27px; color:white; background:var(--color-brand-rust-dark); text-decoration:none; font:600 14px/1.5 var(--font-display); letter-spacing:.1em; text-transform:uppercase; }
+  .gas-button:hover { background:var(--color-brand-rust-bright); }
+  .gas-button-alt { color:var(--color-brand-brown); background:transparent; box-shadow:inset 0 0 0 2px var(--color-brand-brown); }
+  .gas-button-alt:hover { color:white; background:var(--color-brand-brown); }
+  .gas a:focus-visible { outline:3px solid var(--color-brand-rust-bright); outline-offset:5px; }
+  .gas-article { width:min(760px,88%); margin:90px auto; }
+  .gas-article-after { margin-top:80px; }
+  .gas-article p { margin:0 0 1.55em; }
+  .gas-article p a,.gas-closing p a { color:var(--color-brand-rust-dark); text-decoration:underline; text-underline-offset:3px; font-weight:600; }
+  .gas-lead { font-size:1.5rem; line-height:1.58; }
+  .gas h2 { margin:82px 0 24px; color:var(--color-brand-brown); font:600 clamp(2.6rem,5vw,4.8rem)/1.04 var(--font-display); letter-spacing:-.025em; text-transform:uppercase; }
+  .gas-dropcap::first-letter { float:left; color:var(--color-brand-rust-dark); font:600 5.4rem/.78 var(--font-display); padding:12px 12px 0 0; }
+  .gas-facts { margin:55px 0 70px; display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--color-brand-brown-tan); border-left:1px solid var(--color-brand-brown-tan); }
+  .gas-facts div { padding:18px 20px; border-right:1px solid var(--color-brand-brown-tan); border-bottom:1px solid var(--color-brand-brown-tan); background:var(--color-brand-bone); }
+  .gas-facts dt { color:var(--color-brand-rust-dark); font:600 12px/1.4 var(--font-display); letter-spacing:.1em; text-transform:uppercase; }
+  .gas-facts dd { margin:6px 0 0; font-size:16px; line-height:1.35; }
+  .gas figcaption { margin:11px 0 0; color:var(--color-brand-brown-muted); font:italic 15px/1.55 Georgia,serif; }
+  .gas .gas-wide { width:min(1180px,92vw); max-width:none; margin:64px 0 64px 50%; transform:translateX(-50%); }
+  .gas-wide figcaption { width:min(760px,88vw); margin:13px auto 0; }
+  .gas .gas-aside { float:right; width:300px; margin:8px -110px 22px 34px; }
+  /* The scrapbook: masonry columns so no print gets cropped. */
+  .gas .gas-scrap { width:min(1180px,88vw); margin:60px 0 60px 50%; transform:translateX(-50%); columns:3; column-gap:16px; clear:both; }
+  .gas .gas-scrap-2 { columns:2; }
+  .gas-scrap figure { break-inside:avoid; margin:0 0 26px; }
+  .gas-scrap :global(img) { background:var(--color-brand-bone); }
+  .gas blockquote { margin:64px -60px; padding:16px 0 16px 34px; border-left:5px solid var(--color-brand-rust); color:var(--color-brand-brown); font-size:1.7rem; line-height:1.45; font-style:italic; }
+  .gas blockquote cite { display:block; margin-top:16px; color:var(--color-brand-rust-dark); font:600 13px/1.5 var(--font-display); font-style:normal; letter-spacing:.11em; text-transform:uppercase; }
+  .gas-tapes { padding:96px 0 104px; background:var(--color-brand-brown); color:var(--color-brand-bone); }
+  .gas-tapes-inner { width:min(900px,88%); margin:auto; }
+  .gas-tapes .gas-eyebrow { color:var(--color-brand-brown-tan); }
+  .gas-tapes h2 { margin:16px 0 22px; color:white; }
+  .gas-tapes h3 { margin:54px 0 18px; color:white; font:600 1.9rem/1.1 var(--font-display); letter-spacing:-.01em; text-transform:uppercase; }
+  .gas-tapes-intro { max-width:680px; font-size:1.2rem; line-height:1.6; }
+  .gas-tracklist { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+  .gas-tracklist li { padding:20px 22px 18px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); }
+  .gas-tracklist-songs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .gas-track-head { display:flex; align-items:baseline; gap:14px; }
+  .gas-track-num { flex:none; min-width:1.6em; color:var(--color-brand-brown-tan); font:600 1.25rem/1 var(--font-display); }
+  .gas-track-title { flex:1; min-width:0; color:white; font:600 1.22rem/1.3 var(--font-sans); }
+  .gas-track-len { flex:none; color:var(--color-brand-brown-tan); font:600 14px/1 var(--font-display); letter-spacing:.06em; }
+  .gas-track-parts { margin:10px 0 0; font-size:15px; line-height:1.6; color:var(--color-brand-bone); }
+  .gas-track-parts strong { color:white; font-weight:600; }
+  .gas-tracklist audio { display:block; width:100%; height:40px; margin-top:14px; }
+  .gas-video { margin:34px 0 10px; }
+  .gas-video :global(lite-youtube) { max-width:100%; width:100%; }
+  .gas-closing { padding:100px 0 110px; background:var(--color-brand-brown-tan); text-align:center; }
+  .gas-closing > div { width:min(780px,88%); margin:auto; }
+  .gas-closing h2 { margin:20px 0 22px; }
+  @media(max-width:1023px) {
+    .gas-hero { grid-template-columns:1fr; }
+    .gas-hero::before { display:none; }
+    .gas-hero-copy { order:2; padding:64px 7vw 70px; }
+    .gas-hero-photo { order:1; min-height:620px; }
+    .gas h1 { font-size:clamp(3.4rem,10vw,6rem); }
+    .gas blockquote { margin:56px 0; }
+    .gas .gas-aside { margin-right:0; }
+  }
+  @media(max-width:900px) {
+    .gas .gas-scrap { columns:2; }
+  }
+  @media(max-width:700px) {
+    .gas .gas-aside { float:none; width:62vw; margin:0 auto 30px; }
+    .gas-tracklist-songs { grid-template-columns:1fr; }
+  }
+  @media(max-width:600px) {
+    .gas-hero-photo { min-height:460px; }
+    .gas .gas-scrap,.gas .gas-scrap-2 { columns:1; }
+    .gas h1 { font-size:clamp(2.6rem,10vw,3.8rem); }
+    .gas h2 { font-size:2.6rem; }
+    .gas-article { margin-top:60px; }
+    .gas-facts { grid-template-columns:1fr 1fr; }
+    .gas blockquote { font-size:1.4rem; }
+  }
+  @media(max-width:420px) { .gas-facts { grid-template-columns:1fr; } }
+</style>
