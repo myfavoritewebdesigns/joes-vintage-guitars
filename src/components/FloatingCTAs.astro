@@ -54,6 +54,20 @@ import { hrefs, phoneIconPath, mailIconPath, smsIconPath } from "../config/site"
     }
     .floating-ctas > a + a { border-left: 1px solid #ffffff66; }
     .floating-ctas__label { display: inline; }
+    /* The Gretsch, Guild and Rickenbacker guides style this box cream for the round buttons. */
+    :global(html body) .floating-ctas.floating-ctas {
+      gap: 0;
+      padding: 0 0 env(safe-area-inset-bottom, 0px);
+      border-top: 0;
+      background: var(--color-brand-rust-dark, #682412);
+    }
+    /* Keep the Jump To A Section button and its panel above the bar. */
+    :global(body[data-jvg-quick-contact-visible] :is(.bpost-toc-fab, .fspot-toc-fab)) {
+      bottom: calc(var(--jvg-quick-contact-space) + 12px);
+    }
+    :global(body[data-jvg-quick-contact-visible] :is(.bpost-toc-sheet, .fspot-toc-sheet)) {
+      bottom: calc(var(--jvg-quick-contact-space) + 64px);
+    }
     :global(body[data-jvg-quick-contact-visible]:has(aside[aria-label="Quick contact"]:not([hidden]))) {
       padding-bottom: var(--jvg-quick-contact-space);
     }
@@ -69,7 +83,9 @@ import { hrefs, phoneIconPath, mailIconPath, smsIconPath } from "../config/site"
     const mobile = window.matchMedia('(max-width: 600px)');
     const updateSpace = () => {
       // Measuring the rendered box also detects display:none from page/focus rules.
-      const height = mobile.matches && !aside.hidden ? aside.getBoundingClientRect().height : 0;
+      // A bar that sits in the page flow (Sell My Rickenbacker) covers nothing, so it needs no space.
+      const covers = mobile.matches && !aside.hidden && getComputedStyle(aside).position === 'fixed';
+      const height = covers ? aside.getBoundingClientRect().height : 0;
       document.documentElement.style.setProperty('--jvg-quick-contact-space', `${height}px`);
       document.body.toggleAttribute('data-jvg-quick-contact-visible', height > 0);
     };
