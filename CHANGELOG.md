@@ -6,8 +6,8 @@ against what changed that day. Design decisions and their reasons live in the De
 
 ## 2026-12-29
 
-- **Eight dead guide addresses.** Eight live guides now also answer at their address without `/post/`,
-  such as `/1959-gibson-es-335-authentication-guide/`. Bing still held those addresses and got a 404.
+- **Nine dead guide addresses.** Nine live guides now also answer at their address without `/post/`,
+  such as `/1959-gibson-es-335-authentication-guide/`. Bing still asked for those addresses and got a 404.
   No page changed.
 
 ## 2026-12-28
