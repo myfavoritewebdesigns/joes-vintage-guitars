@@ -4,6 +4,18 @@ Releases to https://www.joesvintageguitarsaz.com, newest first, so a ranking mov
 against what changed that day. Design decisions and their reasons live in the Decision log in
 `CLAUDE.md`.
 
+## 2026-12-29
+
+- **Nine dead guide addresses.** Nine live guides now also answer at their address without `/post/`,
+  such as `/1959-gibson-es-335-authentication-guide/`. Bing still asked for those addresses and got a 404.
+  No page changed.
+
+## 2026-12-28
+
+- **A check on hidden prices.** A release now stops when a price in a page's hidden FAQ data is not
+  on the page itself, the mix-up fixed on the Duo Jet and Firebird posts on December 24. Nothing on
+  the site changed.
+
 ## 2026-12-24
 
 - **Stronger spam checks on the site's three forms.** The contact forms, the photo upload on

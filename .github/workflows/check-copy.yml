@@ -22,5 +22,8 @@ jobs:
       - run: pnpm run test:indexnow
       - run: pnpm run test:image-variants
       - run: pnpm run test:forms
+      - run: pnpm run test:hidden-prices
       - run: pnpm run build
       - run: pnpm run audit:copy
+      # Prices in the hidden FAQ data must also be on the page (scripts/check-hidden-prices.mjs).
+      - run: pnpm run audit:prices

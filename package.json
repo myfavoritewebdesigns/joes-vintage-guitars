@@ -15,10 +15,12 @@
     "extract:html-first": "node scripts/extract-html-first.mjs",
     "audit:a11y": "node scripts/audit-a11y.mjs",
     "audit:copy": "node scripts/check-copy.mjs",
-    "verify": "pnpm run build && pnpm exec astro check && pnpm run audit:copy",
+    "audit:prices": "node scripts/check-hidden-prices.mjs",
+    "verify": "pnpm run build && pnpm exec astro check && pnpm run audit:copy && pnpm run audit:prices",
     "test:indexnow": "node --test scripts/indexnow.test.mjs",
     "test:image-variants": "node --test scripts/prune-unused-image-variants.test.mjs",
-    "test:forms": "node --experimental-strip-types --test tests/form-security.test.ts"
+    "test:forms": "node --experimental-strip-types --test tests/form-security.test.ts",
+    "test:hidden-prices": "node --test scripts/check-hidden-prices.test.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
