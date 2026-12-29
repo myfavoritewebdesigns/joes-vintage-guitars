@@ -46,7 +46,8 @@ const reusedMostYears = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'][M
 const pageDescription = 'Free Gibson serial number lookup for serials and FONs, 1902 to today. 12 real serial photos, reused 1960s ranges and a worked 1966 vs. 1969 ES-335 example.';
 const ogImage = `${siteUrl}/images/og/1955-gibson-les-paul-custom-ink-stamp-serial-number-scaled.jpg`;
 const personId = `${siteUrl}/about-me/#person`;
-const organizationId = `${siteUrl}/#organization`;
+// The one business node lives in Layout.astro with this @id; reference it, never redefine it.
+const organizationId = `${siteUrl}/`;
 // "Where to find the serial" cards. These three 360x240 thumbnails are served
 // from their original public addresses on purpose: they still get Google Images
 // visits, so the page must keep using these exact URLs (CLAUDE.md image-pipeline
@@ -161,22 +162,6 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization',
-      '@id': organizationId,
-      name: "Joe's Vintage Guitars",
-      url: `${siteUrl}/`,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${siteUrl}/images/joes-vintage-guitars-logo.jpg`,
-        width: 1440,
-        height: 1440,
-        creditText: "Joe Dampt, Joe's Vintage Guitars",
-        copyrightNotice: "© Joe's Vintage Guitars. All rights reserved.",
-        license: `${siteUrl}/photo-license/#brand-assets`,
-        acquireLicensePage: `${siteUrl}/photo-license/#brand-assets`,
-      },
-    },
-    {
       '@type': 'Person',
       '@id': personId,
       name: 'Joe Dampt',
@@ -245,6 +230,7 @@ const schema = {
     },
     {
       '@type': 'VideoObject',
+      'publisher': { '@id': 'https://www.joesvintageguitarsaz.com/' },
       '@id': `${canonicalUrl}#serial-location-video`,
       name: 'Where to Find the Serial Number on a Gibson Guitar',
       description: 'Joe Dampt shows where to find serial numbers on Gibson electric and acoustic guitars.',

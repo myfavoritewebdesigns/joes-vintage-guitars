@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/stable-share-images.mjs && node scripts/gen-image-sitemap.mjs && node scripts/gen-indexnow-manifest.mjs && node scripts/prune-unused-image-variants.mjs",
+    "build": "astro build && node scripts/stable-share-images.mjs && node scripts/gen-image-sitemap.mjs && node scripts/gen-xml-sitemaps.mjs && node scripts/gen-video-sitemap.mjs && node scripts/gen-llms.mjs && node scripts/gen-indexnow-manifest.mjs && node scripts/prune-unused-image-variants.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "audit:live-diff": "node scripts/audit-live-diff.mjs",
@@ -16,9 +16,11 @@
     "audit:a11y": "node scripts/audit-a11y.mjs",
     "audit:copy": "node scripts/check-copy.mjs",
     "audit:image-license": "node scripts/verify-image-license.mjs --quiet",
-    "verify": "pnpm run build && pnpm exec astro check && pnpm run audit:copy && pnpm run audit:image-license",
+    "audit:prices": "node scripts/check-hidden-prices.mjs",
+    "verify": "pnpm run build && pnpm exec astro check && pnpm run audit:copy && pnpm run audit:prices && pnpm run audit:image-license",
     "test:indexnow": "node --test scripts/indexnow.test.mjs",
-    "test:image-variants": "node --test scripts/prune-unused-image-variants.test.mjs"
+    "test:image-variants": "node --test scripts/prune-unused-image-variants.test.mjs",
+    "test:hidden-prices": "node --test scripts/check-hidden-prices.test.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

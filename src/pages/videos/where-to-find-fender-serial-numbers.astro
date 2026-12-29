@@ -135,7 +135,8 @@ const DATE_PUBLISHED = "2026-11-13";
 const DATE_MODIFIED = "2026-12-10";
 // What the video is about, tied to Wikipedia so the subjects are unambiguous.
 const ABOUT = [
-  { "@type": "Product", name: "Fender Jaguar", brand: { "@type": "Brand", name: "Fender" }, sameAs: "https://en.wikipedia.org/wiki/Fender_Jaguar" },
+  // Thing, not Product: Google flags a Product with no offer, review or rating.
+  { "@type": "Thing", name: "Fender Jaguar", sameAs: "https://en.wikipedia.org/wiki/Fender_Jaguar" },
   { "@type": "Organization", name: "Fender Musical Instruments Corporation", sameAs: "https://en.wikipedia.org/wiki/Fender_Musical_Instruments_Corporation" },
   { "@type": "Thing", name: "Serial number", sameAs: "https://en.wikipedia.org/wiki/Serial_number" },
   { "@type": "Thing", name: "Potentiometer", sameAs: "https://en.wikipedia.org/wiki/Potentiometer" },
