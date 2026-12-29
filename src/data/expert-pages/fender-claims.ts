@@ -20,6 +20,8 @@ const reviewYears = new Set(reviews.filter(review => review.brand === "fender").
 export const missingFenderReviewYears = Array.from({ length: 9 }, (_, i) => 2018 + i).filter(year => !reviewYears.has(year));
 
 // Josh's 2026-11-16 candidates. Only Joe changes pending claims to confirmed or struck.
+// Reviewed with Joe on the 2026-12-02 call: FC-16, FC-18, FC-19 and FC-20 confirmed. FC-17, FC-22 and FC-24
+// were removed at his request. Do not add them back or reuse their numbers.
 // Placement controls page order; group preserves the review categories in the brief.
 export const fenderClaims: FenderClaim[] = [
   { id: "FC-01", group: "Reviews", text: "I have more documented Fender buyer reviews than any other vintage guitar dealer in the world.", status: "pending", note: `${fender.total} Fender reviews are on file. Confirm more than any other dealer in the world.`, placement: "why-joe" },
@@ -37,11 +39,10 @@ export const fenderClaims: FenderClaim[] = [
   { id: "FC-13", group: "Buying", text: "I've bought more than 100 vintage Fender amps in a single trip.", status: "onfile", note: "Joe's video title: Buying Over 100 Vintage Fender Amps & Rare Guitars In The Middle Of Nowhere In Arizona!", placement: "purchases" },
   { id: "FC-14", group: "Buying", text: "I fly anywhere in the country to buy the right Fender in person.", status: "pending", note: "The 1952 Telecaster trip to Washington is on file. Confirm anywhere in the country.", placement: "purchases" },
   { id: "FC-15", group: "Buying", text: "I bought the largest vintage guitar collection in Arizona history: more than 700 guitars and amplifiers in Tucson.", status: "pending", note: "More than 700 guitars and amplifiers in Tucson is on file. Confirm the largest in Arizona history.", placement: "purchases" },
-  { id: "FC-16", group: "Buying", text: "I've sourced vintage Fenders for Grammy-winning artists.", status: "pending", note: "Instruments sourced for over 10 Grammy winners is on file. Confirm vintage Fenders.", placement: "purchases" },
-  { id: "FC-17", group: "The Bench", text: "I'm one of the only vintage Fender dealers who is also a working luthier.", status: "pending", note: "Confirm working luthier and one of the only vintage Fender dealers with that role.", placement: "bench" },
-  { id: "FC-18", group: "The Bench", text: "Every Fender I appraise is opened and inspected by the same hands that repair it.", status: "pending", note: "Confirm every Fender appraisal includes opening and inspection by you, including the scope of remote appraisals.", placement: "bench" },
-  { id: "FC-19", group: "The Bench", text: "I've personally restored hundreds of pre-CBS Fenders.", status: "pending", note: "1,000+ instruments repaired and restored is on file. Confirm hundreds of pre-CBS Fenders and give the Fender count.", placement: "bench" },
-  { id: "FC-20", group: "The Bench", text: "I catch dozens of fake or misdescribed Fenders every year.", status: "pending", note: "Confirm dozens each year and correct the number if needed.", placement: "bench" },
+  { id: "FC-16", group: "Buying", text: "I've sourced vintage Fenders for Grammy-winning artists.", status: "confirmed", note: "Joe confirmed on the December 2, 2026 call.", placement: "purchases" },
+  { id: "FC-18", group: "The Bench", text: "Every Fender I appraise is opened and inspected by the same hands that repair it.", status: "confirmed", note: "Joe confirmed on the December 2, 2026 call.", placement: "bench" },
+  { id: "FC-19", group: "The Bench", text: "I've personally restored hundreds of pre-CBS Fenders.", status: "confirmed", note: "Joe confirmed on the December 2, 2026 call.", placement: "bench" },
+  { id: "FC-20", group: "The Bench", text: "I catch dozens of fake or misdescribed Fenders every year.", status: "confirmed", note: "Joe confirmed on the December 2, 2026 call.", placement: "bench" },
   { id: "FC-21", group: "The Bench", text: "I've personally repaired or restored these Fenders.", status: "pending", note: "Confirm the personal repair or restoration list, with each instrument checked separately below.", placement: "bench" },
   ...[
     ["a", "a 1950 Broadcaster"],
@@ -65,9 +66,7 @@ export const fenderClaims: FenderClaim[] = [
     id: `FC-21${suffix}`, group: "The Bench", text: instrument.replace(/^an? /, "").replace(/^./, (c) => c.toUpperCase()),
     status: "pending", note: `Confirm your personal repair or restoration work on ${instrument}.`, placement: "bench-list",
   })),
-  { id: "FC-22", group: "Authority", text: "I've been invited to Fender's corporate headquarters.", status: "pending", note: "The files mention a Fender corporate visit. Confirm the invitation and headquarters visit.", placement: "press" },
   { id: "FC-23", group: "Authority", text: "I'm a former traveling expert appraiser for Treasure Seekers Roadshow.", status: "onfile", note: "Joe's About page; JVG-P-0008.", placement: "press" },
-  { id: "FC-24", group: "Authority", text: "I'm the dealer other dealers call for a second opinion on a Fender.", status: "pending", note: "Confirm other dealers call you for Fender second opinions.", placement: "why-joe" },
   { id: "FC-25", group: "Authority", text: "I've been featured by KJZZ 91.5 FM, Phoenix's NPR affiliate.", status: "onfile", note: "Joe's About page and linked KJZZ story; JVG-0108 and JVG-P-0037.", placement: "press" },
 ];
 

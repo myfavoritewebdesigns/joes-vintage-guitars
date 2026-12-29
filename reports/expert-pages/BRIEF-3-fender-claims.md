@@ -41,21 +41,21 @@ Buying
 - FC-16 pending: Has sourced vintage Fenders for Grammy-winning artists. (10+ Grammy winners is on file; Joe confirms Fenders.)
 
 The Bench
-- FC-17 pending: One of the only vintage Fender dealers who is also a working luthier.
+- FC-17 removed at Joe's request, 2026-12-02.
 - FC-18 pending: Every Fender he appraises is opened and inspected by the same hands that repair it.
 - FC-19 pending: Has personally restored hundreds of pre-CBS Fenders. (1,000+ instruments is on file; Joe gives the Fender share.)
 - FC-20 pending: Catches dozens of fake or misdescribed Fenders every year.
 - FC-21 pending, a list claim: Joe has personally repaired or restored these Fenders. Render as a list, each item pending on its own (ids FC-21a onward): 1950 Broadcaster; 1951 Nocaster; blackguard Telecaster (1951 to 1954); 1954 Stratocaster; 1957 maple-neck Stratocaster; slab-board Stratocaster (1959 to 1962); custom color Fenders in Fiesta Red, Lake Placid Blue, Sonic Blue, Burgundy Mist, Shoreline Gold and Sherwood Green; 1958 Jazzmaster; 1962 Jaguar; Bass VI; stack-knob Jazz Bass (1960 to 1961); 1951 to 1957 Precision Bass; 1968 Pink Paisley and Blue Flower Telecaster; tweed Bassman; tweed Deluxe; blackface Deluxe Reverb.
 
 Authority
-- FC-22 pending: Invited to Fender's corporate headquarters. (his files mention a "Fender corporate visit" with no detail.)
+- FC-22 removed at Joe's request, 2026-12-02.
 - FC-23 onfile: Former traveling expert appraiser for Treasure Seekers Roadshow.
-- FC-24 pending: The dealer other dealers call for a second opinion on a Fender.
+- FC-24 removed at Joe's request, 2026-12-02.
 - FC-25 onfile: Featured by KJZZ 91.5 FM, Phoenix's NPR affiliate.
 
 ## Where They Go On The Page
 
-Work each claim into the section it belongs to (opening, repair bench, purchases, reference work, videos, press, reviews), as sentences or short lists, keeping the answer-first style. Add a short "Why Fender Owners Choose Joe Dampt" section near the top, after the opening, that gathers the strongest claims as a list. Do not duplicate a claim word for word in two places. The repair bench section should now lead with the luthier claims and the list of Fenders.
+Work each claim into the section it belongs to (opening, repair bench, purchases, reference work, videos, press, reviews), as sentences or short lists, keeping the answer-first style. Add a short "Why Fender Owners Choose Joe Dampt" section near the top, after the opening, that gathers the strongest claims as a list. Do not duplicate a claim word for word in two places. The repair bench section should now lead with the bench claims and the list of Fenders.
 
 ## The Pending Marker
 
