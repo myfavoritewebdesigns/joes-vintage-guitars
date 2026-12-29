@@ -8,8 +8,9 @@ import { contact, hrefs } from "../config/site";
    Differences from the base page: payment is sent after the
    same-day arrival inspection (not at the FedEx counter), there
    is a 6th step, and the Fair-Play Guarantee section spells out
-   the renegotiate-or-return terms. Keep the FedEx account number
-   and Fraser Drive shipping address EXACTLY as on live.
+   the renegotiate-or-return terms. Joe gives each seller the FedEx
+   account details himself, so they stay out of this file. Keep the
+   Fraser Drive shipping address EXACTLY as on live.
 
    Copy is deliberately short: sellers read this on a phone, often
    standing in a FedEx parking lot. Every fact from the longer
@@ -19,7 +20,6 @@ import { contact, hrefs } from "../config/site";
    ============================================================ */
 
 const SHIP_TO = "47 North Fraser Drive East, Mesa, AZ 85203";
-const FEDEX_ACCT = "541950800";
 ---
 
 <Layout
@@ -67,7 +67,8 @@ const FEDEX_ACCT = "541950800";
       <p>
         Text or email me a photo of your driver’s license along with your preferred email address. The
         license photo is strictly for fraud prevention; it confirms the sale on both sides and protects
-        us both. Your information stays private and is never shared.
+        us both. Your information stays private and is never shared. I’ll write back with the FedEx
+        account number you need in Step 4.
       </p>
 
       <h2><span class="ship-step">Step 2</span> Pack the Inside of the Case</h2>
@@ -122,7 +123,7 @@ const FEDEX_ACCT = "541950800";
       </p>
       <table class="ship-table">
         <tbody>
-          <tr><th>FedEx Account #</th><td>{FEDEX_ACCT}</td></tr>
+          <tr><th>FedEx Account #</th><td>I send you this privately by text or email before you go. Don’t have it yet? Text me at <a href={hrefs.sms}>{contact.phone}</a>.</td></tr>
           <tr><th>Charge to Account</th><td>Packaging + Shipping (you won’t pay a cent)</td></tr>
           <tr><th>Ship To</th><td>{SHIP_TO}</td></tr>
           <tr><th>Return Address</th><td>Your own address, or the address of the FedEx Office Print &amp; Ship Center you’re standing in. Either one works.</td></tr>
@@ -191,7 +192,7 @@ const FEDEX_ACCT = "541950800";
         <li>Called ahead about a guitar box (press 7 if you get the robot)</li>
         <li>Sign checked: it reads FedEx Office Print &amp; Ship Center, word for word</li>
         <li>Photo of the guitar on the counter texted to me</li>
-        <li>FedEx account #{FEDEX_ACCT} and the Mesa, AZ address given</li>
+        <li>FedEx account number, which I send you by text or email, and the Mesa, AZ address given</li>
         <li>Cheapest shipping selected, unless I specified otherwise</li>
         <li>FedEx insurance declined</li>
         <li>Drop-off receipt photo texted to me</li>
@@ -207,8 +208,7 @@ const FEDEX_ACCT = "541950800";
         <p>
           Phone/Text: <a href={hrefs.tel}>{contact.phone}</a><br />
           Email: <a href={hrefs.mailto}>{contact.email}</a><br />
-          Shipping Address: {SHIP_TO}<br />
-          FedEx Account #: {FEDEX_ACCT}
+          Shipping Address: {SHIP_TO}
         </p>
       </div>
     </div>

@@ -4,6 +4,11 @@ Releases to https://www.joesvintageguitarsaz.com, newest first, so a ranking mov
 against what changed that day. Design decisions and their reasons live in the Decision log in
 `CLAUDE.md`.
 
+## Unreleased (draft)
+
+- **Shipping handouts, Step 4.** On the two shipping instruction pages Joe sends to sellers, the FedEx
+  account details now come from Joe by text or email. Both pages are noindex handouts.
+
 ## 2026-12-29
 
 - **Nine dead guide addresses.** Nine live guides now also answer at their address without `/post/`,

@@ -10,10 +10,10 @@ import { contact, hrefs } from "../config/site";
    not linked from nav. If @astrojs/sitemap is ever added,
    exclude /jvg-shipping-process/ there too.
 
-   The FedEx account number and the Fraser Drive shipping address
-   are operational facts — keep them EXACTLY as on the live page.
-   (The shipping address differs from the site-config contact
-   address on purpose; do not swap in contact.address.)
+   Joe gives each seller the FedEx account details himself, so they
+   stay out of this file. The Fraser Drive shipping address differs
+   from the site-config contact address on purpose; do not swap in
+   contact.address.
 
    Copy is deliberately short: sellers read this on a phone, often
    standing in a FedEx parking lot. Every fact from the longer
@@ -22,7 +22,6 @@ import { contact, hrefs } from "../config/site";
    ============================================================ */
 
 const SHIP_TO = "47 North Fraser Drive East, Mesa, AZ 85203";
-const FEDEX_ACCT = "541950800";
 ---
 
 <Layout
@@ -69,7 +68,7 @@ const FEDEX_ACCT = "541950800";
         Text or email me your preferred email address and a photo of your driver’s license. The license
         photo is strictly for fraud prevention; it confirms the sale on both sides. If you’d rather not
         send it, that’s fine. I’ll simply send payment after the guitar arrives and is verified instead
-        of at the counter.
+        of at the counter. I’ll write back with the FedEx account number you need in Step 4.
       </p>
 
       <h2><span class="ship-step">Step 2</span> Pack the Inside of the Case</h2>
@@ -114,7 +113,7 @@ const FEDEX_ACCT = "541950800";
       </p>
       <table class="ship-table">
         <tbody>
-          <tr><th>FedEx Account #</th><td>{FEDEX_ACCT}</td></tr>
+          <tr><th>FedEx Account #</th><td>I send you this privately by text or email before you go. Don’t have it yet? Text me at <a href={hrefs.sms}>{contact.phone}</a>.</td></tr>
           <tr><th>Charge to Account</th><td>Packaging + Shipping (you pay nothing)</td></tr>
           <tr><th>Ship To</th><td>{SHIP_TO}</td></tr>
           <tr><th>Return Address</th><td>Your own address, or the address of the FedEx Office Print &amp; Ship Center you’re standing in. Either one works.</td></tr>
@@ -144,7 +143,7 @@ const FEDEX_ACCT = "541950800";
         <li>Called ahead about a guitar box (press 7 to reach a person)</li>
         <li>Sign checked: it reads FedEx Office Print &amp; Ship Center, word for word</li>
         <li>Photo of the guitar on the counter texted to me</li>
-        <li>FedEx account #{FEDEX_ACCT} given at the counter</li>
+        <li>FedEx account number, which I send you by text or email, given at the counter</li>
         <li>Cheapest shipping selected</li>
         <li>FedEx insurance declined</li>
         <li>Drop-off receipt photo texted to me</li>

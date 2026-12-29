@@ -217,6 +217,8 @@ Stored in `~/.claude/projects/C--Users-noahj/memory/feedback_jvg_design_preferen
 
 ## Decision log
 
+- **2026-12-29, Shipping handouts, Step 4 (draft, awaiting Joe):** `/jvg-shipping-process/` and `/jvg-shipping-process-2/` tell sellers that Joe sends the FedEx account details himself by text or email. Keep those details out of the repo. The Fraser Drive shipping address stays exactly as it is.
+
 - **2026-12-29, Nine guides redirect from their address without `/post/`:** Bing still asked for nine live guides at a top-level address that returned 404 (the Les Paul Junior guide, the 1952 Telecaster, 1957 Goldtop, 1959 and 1966 ES-335, 1966 Stratocaster, gold guard Precision Bass, hardtail Stratocaster and D-18E and D-28E guides). Each now has an exact 301 to its `/post/` page, both slash shapes, above the wildcard block. If one of these guides ever moves to the top level, remove its rule first or it will loop.
 
 - **2026-12-24, Re-price passes must cover the FAQ markup too (published):** The October 29 re-price (#296) missed two hidden copies. The Duo Jet markup wrote its price as "8,000 to 14,000 dollars" with no dollar sign, and the Firebird answer is typed separately in `src/pages/post/[slug].astro`, away from the post file. Both now match the visible answer. On every price change, also check amounts written as words or without a dollar sign, and FAQ answers typed by hand in `[slug].astro` or in a JSON-LD block. Josh approved publishing without Joe's preview because only markup changed. The preview requirement still applies to every other change.
