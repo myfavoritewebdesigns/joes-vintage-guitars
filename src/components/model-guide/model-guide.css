@@ -23,3 +23,15 @@
 @media(max-width:580px){.mg-guide .mg-photo-grid figure.mg-caption-below>img{height:360px}}
 .mg-hero-grid figure.mg-caption-below{height:590px}
 @media(max-width:580px){.mg-hero-grid figure.mg-caption-below{height:390px}}
+/* Super 400 guide (2026-12-07). It carries far more running text than the other kit guides, so this one guide gets paragraph spacing, bulleted lists and a readable line length. Scoped to the one guide; nothing here touches the other kit pages. */
+.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] :is(.mg-prose,.mg-timeline,.mg-columns,.mg-closing>div) :is(p,ul)+:is(p,ul){margin-top:1em}
+.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] .mg-prose>:is(p,ul,h3){max-width:860px}
+.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] .mg-prose :is(p,li){font-size:17px}
+.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] .mg-prose h3{margin:44px 0 12px}
+.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] :is(.mg-prose,.mg-columns) ul{list-style:disc;padding-left:22px;margin-bottom:0}
+.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] :is(.mg-prose,.mg-columns) li{line-height:1.65}
+.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] :is(.mg-prose,.mg-columns) li+li{margin-top:8px}
+.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] .mg-stat h2{font:700 clamp(28px,3vw,38px)/1.1 var(--font-display,Oswald),sans-serif;margin:22px auto 14px;max-width:820px}
+.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] .mg-stat p{max-width:760px;margin:0 auto 18px;font-size:18px}
+.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] .mg-stat a{font-weight:800;text-decoration:underline}
+@media(min-width:951px){.mg-guide[data-model-guide="gibson-super-400-ces-history-authentication-value"] #check .mg-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
